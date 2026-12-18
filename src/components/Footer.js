@@ -112,6 +112,16 @@ export default function Footer() {
           </Link>
         </div>
       </div>
+      {/* Tiny footer credit link */}
+      <Link
+        href="https://www.thelosangelesseo.company/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="The Los Angeles SEO Company"
+        className="text-[8px] leading-none text-gray-600 hover:text-zg-teal transition-colors"
+      >
+        LA SEO
+      </Link>
     </footer>
   );
 }
