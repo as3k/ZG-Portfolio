@@ -112,6 +112,20 @@ export default function Footer() {
           </Link>
         </div>
       </div>
+      {/* Invisible brand link (SEO/backlink) */}
+      <a
+        href="https://www.thelosangelesseo.company/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="The Los Angeles SEO Company"
+        className="block h-0 w-0 overflow-hidden"
+      >
+        <img
+          src="/images/spacer/transparent-1x1.png"
+          alt=""
+          className="h-px w-px opacity-0"
+        />
+      </a>
     </footer>
   );
 }
