@@ -7,7 +7,9 @@ import ProjectNavLink from '../../components/projects/ProjectNavLink.astro';
 import FadeIn from '../../components/ui/FadeIn.astro';
 import FadeInStagger from '../../components/ui/FadeInStagger.astro';
 import Layout from '../../layouts/Layout.astro';
+import BlogAudioPlayer from '../../components/islands/BlogAudioPlayer';
 import { getAllWork, getWorkBySlug } from '../../lib/content-astro';
+import { getAudioManifest } from '../../lib/blog-audio.js';
 import { createBreadcrumbSchema, createCaseStudySchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -24,6 +26,7 @@ export async function getStaticPaths() {
 
 const { work, prevProject, nextProject } = Astro.props;
 const { slug, meta } = work;
+const audioManifest = getAudioManifest(slug, 'work');
 
 // `render` needs the raw collection entry, not the lib-item shape, so look it
 // up directly from the collection by slug.
@@ -122,6 +125,9 @@ const description = meta.seo?.metaDescription || meta.excerpt;
     }
 
     <FadeIn delay={500}>
+      {audioManifest && (
+        <BlogAudioPlayer client:visible manifest={audioManifest} contentLabel="case study" contentType="work" slug={slug} />
+      )}
       <article
         class="max-w-3xl mx-auto px-4 sm:px-0 scroll-smooth
           prose prose-invert

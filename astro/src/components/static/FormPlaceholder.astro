@@ -1,9 +1,15 @@
 ---
 /**
- * Static placeholder for the S7 form islands. Renders the mount root that S7
- * hydrates (`#contact-form-root` with a `data-form` discriminator) plus a
- * no-JS fallback so visitors without JavaScript still get a working path.
+ * Mount point for the S7 contact-family form islands. Renders the
+ * `#contact-form-root` root with a `data-form` discriminator and hydrates the
+ * matching React island with `client:load`, plus a no-JS fallback so visitors
+ * without JavaScript still get a working path. Forms POST to `/api/contact`
+ * (implemented by the S8 API slice).
  */
+import ContactForm from '../islands/ContactForm';
+import FTEForm from '../islands/FTEForm';
+import ConsultingForm from '../islands/ConsultingForm';
+
 interface Props {
   form: 'contact' | 'fte' | 'consulting';
   island: 'ContactForm' | 'FTEForm' | 'ConsultingForm';
@@ -15,15 +21,15 @@ const { form, island, fallback, class: className } = Astro.props;
 ---
 
 <div id="contact-form-root" data-form={form} class={className}>
-  <!-- S7 mounts {island} island here -->
-  <div class="flex flex-col gap-4 p-6 bg-zg-dark-0 rounded-md">
-    <p class="text-body-1 text-gray-400">{fallback}</p>
-    <noscript>
-      <p class="text-body-1 text-gray-300">
-        JavaScript is disabled — email
-        <a href="mailto:zack@zkg.io" class="text-zg-teal hover:text-zg-coral transition-colors">zack@zkg.io</a>
-        and I'll get back to you.
-      </p>
-    </noscript>
-  </div>
+  <!-- S7 island: {island} -->
+  {form === 'contact' && <ContactForm client:load />}
+  {form === 'fte' && <FTEForm client:load />}
+  {form === 'consulting' && <ConsultingForm client:load />}
+  <noscript>
+    <p class="text-body-1 text-gray-300">
+      JavaScript is disabled — email
+      <a href="mailto:zack@zkg.io" class="text-zg-teal hover:text-zg-coral transition-colors">zack@zkg.io</a>
+      and I'll get back to you.
+    </p>
+  </noscript>
 </div>

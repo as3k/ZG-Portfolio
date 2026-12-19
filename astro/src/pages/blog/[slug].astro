@@ -9,7 +9,9 @@
 import Layout from '../../layouts/Layout.astro';
 import BlogHero from '../../components/blog/BlogHero.astro';
 import BlogTableOfContents from '../../components/blog/BlogTableOfContents.astro';
+import BlogAudioPlayer from '../../components/islands/BlogAudioPlayer';
 import { getAllPosts } from '../../lib/content-astro';
+import { getBlogAudioManifest } from '../../lib/blog-audio.js';
 import { extractBlogHeadings } from '../../lib/blog-outline';
 import { createBreadcrumbSchema } from '../../lib/schema';
 import { SITE_NAME, absoluteUrl } from '../../config';
@@ -30,6 +32,7 @@ export async function getStaticPaths() {
 
 const { post, prevPost, nextPost } = Astro.props;
 const { slug, meta, content } = post;
+const audioManifest = getBlogAudioManifest(slug);
 const headings = extractBlogHeadings(content);
 
 // Render the MDX body through the content layer; the lib item only carries
@@ -68,6 +71,10 @@ const articleSchema = {
   schema={[articleSchema, breadcrumbSchema]}
 >
   <BlogHero meta={meta} />
+
+  {audioManifest && (
+    <BlogAudioPlayer client:visible manifest={audioManifest} contentType="blog" slug={slug} />
+  )}
 
   <div>
     <BlogTableOfContents headings={headings} variant="mobile" />
