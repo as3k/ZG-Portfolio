@@ -4,7 +4,7 @@
   "linter": { "enabled": true, "rules": { "recommended": true } },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["src/**/*.{js,jsx,ts,tsx}", "tests/**/*.{js,ts}", "!**/dist", "!**/.astro", "!**/node_modules", "!**/.vercel", "!**/reference", "!**/graphify-out", "!**/docs", "!**/.worktrees", "!**/.claude", "!**/.omc", "!**/.omo", "!**/.opencode"]
+    "includes": ["src/**/*.{js,jsx,ts,tsx}", "tests/**/*.{js,ts}", "scripts/**/*.{js,mjs,ts,tsx}", "!**/dist", "!**/.astro", "!**/node_modules", "!**/.vercel", "!**/reference", "!**/graphify-out", "!**/docs", "!**/.worktrees", "!**/.claude", "!**/.omc", "!**/.omo", "!**/.opencode"]
   },
   "overrides": [{ "includes": ["src/**/*.astro"], "linter": { "enabled": false } }]
 }

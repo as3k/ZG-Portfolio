@@ -12,8 +12,12 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test tests/*.test.ts src/lib/__tests__/*.test.mjs",
-    "lint": "biome check ."
+    "test": "node --experimental-strip-types --test tests/*.test.ts src/lib/__tests__/*.test.mjs scripts/blog-audio.test.mjs",
+    "lint": "biome check .",
+    "audio:generate": "node scripts/generate-blog-audio.mjs",
+    "audio:generate:work": "node scripts/generate-blog-audio.mjs --work",
+    "audio:migrate:blob": "node scripts/migrate-audio-to-blob.mjs",
+    "audio:migrate:blob:work": "node scripts/migrate-audio-to-blob.mjs --work"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
