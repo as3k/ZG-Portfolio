@@ -159,6 +159,39 @@ Port paths/imports; run with `node --test`.
 - **Domain cutover is operator-owned**: same Vercel project (`prj_9Fki7teyJkjLOJv5APMuEE682xcO`), `zacharyguerrero.com` alias moves automatically if deploying to the same project. Verify alias after deploy.
 - Keep Next branch on git history for rollback; main can be switched back to old commit if needed.
 
+## DRY review (component reuse targets)
+
+Audit of current Next code found duplicated patterns to consolidate once, in `src/components/ui/*.astro`, and reuse everywhere:
+
+### High-value shared primitives
+
+| Pattern | Duplication today | New component/prop |
+| --- | --- | --- |
+| Back-link with arrow | 3 identical blocks (`projects/launchbook`, `projects/ren`, `blog/[slug]`) + 5 other "Back to …" one-offs | `<BackLink href="/projects" label="Back to Case Studies" />` — owns the `inline-flex items-center gap-2 text-microcopy-2 text-gray-400 hover:text-zg-teal transition-colors mb-8` class + arrow SVG |
+| Page wrapper | 11× `container my-12 lg:my-16` (+ variants `my-3`, `my-24`, `min-h-[60vh]`…) | `<PageContainer size="default\|narrow\|center" />` |
+| Muted text link | 9× `text-gray-400 hover:text-zg-teal transition-colors` + 3 variants with `group … duration-300 text-body-1-semibold inline-flex items-center gap-2` | `<TextLink href accent>` or shared utility class `.link-muted` in `global.css` for the plain variant; keep component for the `group` variants |
+| Breadcrumb schema | `createBreadcrumbSchema([...])` called 29× across pages, each hand-writing `{name, url}` + hardcoded domain | `<Breadcrumbs trail={["Home", "Case Studies", "LaunchBook"]} />` that emits both the JSON-LD and (optionally) visible crumbs from one array; uses `SITE_URL` |
+| JSON-LD wrapper | 43 `<JsonLd data={…} />` usages | `<Schema schema={…} />` at layout/page level, accepts object or array (same as jimmeadows) |
+| Card surface | `group block bg-zg-dark-0 rounded-lg overflow-hidden hover:ring-2 hover:ring-zg-teal hover:shadow-xl hover:shadow-zg-teal/10 hover:-translate-y-1 transition-all duration-300` ×4 classes repeated; two more card variants | `<Card href as` or `.card-surface` utility; `<ProjectCard>` stays the domain component |
+| Form input/textarea | 4× identical input class block, 3× textarea class block (same tokens, different `min-h`) | `<FormField>` / `<FormInput>` `<FormTextarea>` `<FormSelect>` primitives in `src/components/ui/`, used by all 3 forms |
+| Section heading | `text-heading-4-bold mb-4` ×13, `mb-6` ×6, `text-heading-2-bold md:text-heading-1-bold mb-4` ×5, etc. | `<SectionHeading level={2|3|4} size>` — maps to the existing type scale, one `space-y` prop |
+| Project/media frame | `relative aspect-video rounded-lg overflow-hidden mb-16` + `<Image fill object-cover>` repeated on hero images | `<MediaFrame src alt aspect ratio priority>` (wraps Astro `<Image>`; supports `aspect-video`, `aspect-square`) |
+| Domain string | `https://zacharyguerrero.com` hardcoded in 17 files (24+ occurrences) | Import `SITE_URL` from `src/config.ts` everywhere; only `src/config.ts` defines it |
+| Metadata | 11 `export const metadata` objects each re-writing title/description/openGraph | `<Layout title description ogImage>` props + `src/data/meta.ts` for repeated strings; Astro `Layout.astro` derives canonical/og from `SITE_URL` |
+| Track links | 7 direct `trackExternalLinkClick(...)` calls + 9 `trackFooterNavClick` | Wrap in `<TrackedLink>` (a `<a>` that calls a tracker helper on click) or keep helper calls; component ensures consistent event names |
+| Section icon list | `ServiceCard` + toolkit/process icon rows use same icon+title+desc markup | `<IconFeature icon title description>` |
+
+### Avoid over-abstraction
+
+- Do **not** merge `ProjectCard` / `ArchiveProjectCard` into one mega-component — they carry different data shape and layout; share only the surface utility class.
+- Keep `JsonLd`/`Schema` accepting free-form object; schema builders in `src/lib/schema.ts` (`personSchema`, `websiteSchema`, `breadcrumbSchema`, `articleSchema`).
+- Names: prefer the jimmeadows conventions (`Layout.astro`, `Schema.astro`, `src/components/ui/*.astro`, `src/data/*.ts`).
+- Any component used once stays local to the page; promote into `ui/` only on second use.
+
+### Migration rule
+
+When porting a page, replace inline duplicates with the shared component immediately instead of porting the duplication. Add the shared component in the same commit that introduces its second caller.
+
 ## Risks / open questions
 
 1. **Trailing slash policy** — must pick before Phase 2 (recommend `ignore`, keep no-slash URLs).
