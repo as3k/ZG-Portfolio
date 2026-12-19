@@ -32,7 +32,7 @@ const processSteps: ProcessStepData[] = [
     number: '02',
     title: 'Define & Strategize',
     claim: 'Turn evidence into a clear problem, a workable scope, and success criteria.',
-    body: 'I use journey maps, prioritization, design principles, and technical investigation to define what the feature needs to do. Product, support, engineering, and stakeholders add context that changes the decision.',
+    body: 'Journey maps, prioritization, design principles, and technical investigation tell me what the feature has to do. Product, support, and engineering add context that changes the call.',
     ships: ['User journey maps', 'Design principles', 'Success metrics'],
     isAmplified: false,
   },
@@ -40,7 +40,7 @@ const processSteps: ProcessStepData[] = [
     number: '03',
     title: 'Ideate & Prototype',
     claim: 'Explore the interaction before committing to the implementation.',
-    body: 'I use wireframes, flow diagrams, prototypes, and implementation sketches to test hierarchy, states, and sequencing. Knowing the code changes what is worth exploring and what is likely to break at the edges.',
+    body: 'Wireframes, flow diagrams, prototypes, and implementation sketches test hierarchy, states, and sequencing. Knowing the code changes what is worth exploring and what breaks at the edges.',
     ships: ['Wireframes (multiple directions)', 'Clickable prototype', 'Edge cases identified'],
     isAmplified: false,
   },
@@ -48,7 +48,7 @@ const processSteps: ProcessStepData[] = [
     number: '04',
     title: 'Test & Iterate',
     claim: 'Validate the riskiest assumptions before and after launch.',
-    body: 'I use usability tests, stakeholder walkthroughs, operational feedback, and production signals to understand what changed. The goal is not a ceremony. It is to learn enough to make the next decision better.',
+    body: 'Usability tests, walkthroughs with the people who run the thing, operational feedback, and production signals show what changed. The goal is not a ceremony. It is to learn enough to make the next decision better.',
     detail: 'Independent QA and review agents check the work. The agent that built something is never the only one judging it, and my review is the final gate.',
     ships: ['Test findings with recommendations', 'Updated prototype', 'Confidence to build'],
     isAmplified: false,
@@ -60,7 +60,7 @@ const amplifiedSteps: ProcessStepData[] = [
     number: '05',
     title: 'Build',
     claim: 'Build with the interaction, edge cases, and maintenance path in view.',
-    body: 'I contribute to production interfaces, component architecture, integrations, and tests. Specialized agents handle research, planning, development, QA, review, copywriting, and images. Copywriting agents work inside the brand documents, and I review the work at each gate.',
+    body: 'I build production interfaces, component architecture, integrations, and tests. Agents handle the research, planning, development, QA, review, copywriting, and images. Copywriting agents work inside the brand documents, and I review the work at each gate.',
     detail: 'I choose the model from the task and constraints, then keep it consistent for the session. Human approval gates sit between stages. I review the final work before anything ships.',
     ships: ['Production code', 'Tests', 'Documentation'],
     isAmplified: true,
@@ -69,7 +69,7 @@ const amplifiedSteps: ProcessStepData[] = [
     number: '06',
     title: 'Deploy',
     claim: 'Make delivery part of the feature, not an afterthought.',
-    body: 'Deployment, environment configuration, monitoring, documentation, and rollback planning affect whether a feature is actually usable. I work with the relevant owners to make those paths clear before launch.',
+    body: 'Deployment, environment config, monitoring, documentation, and rollback planning decide whether a feature is actually usable. I work with the relevant owners to make those paths clear before launch.',
     ships: ['Deployed feature', 'Monitoring in place', 'Rollback plan'],
     isAmplified: true,
   },
@@ -77,7 +77,7 @@ const amplifiedSteps: ProcessStepData[] = [
     number: '07',
     title: 'Measure & Optimize',
     claim: 'Use what happened after launch to guide the next iteration.',
-    body: 'I look at the evidence available: product metrics, support feedback, operational results, and direct observation. Then I document what worked, what remains uncertain, and what the team should improve next.',
+    body: 'Product metrics, support feedback, operational results, and direct observation. I write down what worked, what is still uncertain, and what the team should improve next.',
     ships: ['Post-launch analysis', 'Iteration backlog', 'Learnings documented'],
     isAmplified: true,
   },
@@ -87,22 +87,22 @@ const differentiators = [
   {
     title: 'Context stays connected.',
     description:
-      'I stay close to the work from research through implementation, so the product rationale remains available when technical tradeoffs appear.',
+      'I stay close to the work from research through implementation, so the reason behind a product choice is still there when the technical tradeoffs show up.',
   },
   {
     title: 'Judgment before automation.',
     description:
-      'Agents produce work at scale. I define the workflow, decide which model handles each task, review every stage, and remain responsible for whether the work continues or ships. The human never leaves the loop.',
+      'Agents produce work at scale. I define the workflow, pick which model handles each task, review every stage, and stay responsible for whether the work continues or ships. The human never leaves the loop.',
   },
   {
     title: 'Collaboration across disciplines.',
     description:
-      'I work directly with product, engineering, support, operations, and stakeholders to surface the information that shapes the feature.',
+      'I work directly with product, engineering, support, and operations to surface the information that shapes the feature.',
   },
   {
     title: 'Design with reality, not theory.',
     description:
-      'I design with real implementation constraints in mind. Prototypes, code, and system knowledge help expose risk before the work becomes expensive to change.',
+      'Prototypes, code, and system knowledge expose risk before the work becomes expensive to change. I design with the real constraints in view.',
   },
 ];
 
@@ -129,11 +129,11 @@ const expectations = [
   },
   {
     claim: 'I push back when it hurts the user or the architecture.',
-    body: "I'm collaborative but direct. If a requirement creates a bad experience or technical debt that will bite you later, I will explain why and propose alternatives.",
+    body: "I am collaborative and direct. If a requirement creates a bad experience or debt that will bite you later, I will explain why and propose an alternative.",
   },
   {
     claim: 'I ship the full pipeline.',
-    body: 'Design, code, deploy, and monitor. I stay involved through production so the product rationale remains available when implementation tradeoffs appear.',
+    body: 'Design, code, deploy, monitor. I stay involved through production so the reason behind a product choice is still there when the implementation tradeoffs show up.',
   },
 ];
 
@@ -167,7 +167,7 @@ const breadcrumbSchema = createBreadcrumbSchema([
           The sequence is not rigid, but the connection matters: understand the problem, shape the interaction, build with real constraints in view, then learn from what ships.
         </p>
         <p class="text-body-1 text-gray-400">
-          I work across product, design, engineering, support, and operations. My contribution is keeping the context visible as the feature moves between those conversations.
+          I work across product, design, engineering, support, and operations. My job is keeping the context visible as the feature moves between those conversations.
         </p>
       </header>
     </FadeIn>

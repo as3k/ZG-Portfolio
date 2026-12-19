@@ -8,7 +8,7 @@ export const resumeData = {
   website: "zacharyguerrero.com",
   websiteHref: "https://zacharyguerrero.com",
 
-  summary: `Design Engineer and UX Engineer with 10+ years across enterprise SaaS, insurance, and membership platforms. I work where product design and implementation overlap: framing workflows, designing interactions, building interfaces, and staying involved through launch. At Member Splash, I have shipped payment capabilities, redesigned member check-in, and improved the developer environment while working with Customer Success, support, and engineering. I work in React, Vue, Next.js, Python, and PHP. I work with AI agents on research, build, and QA, with my review as the gate before anything ships.`,
+  summary: `I design and build software. 10+ years across enterprise SaaS, insurance, and membership platforms, working where product design and implementation overlap: framing workflows, designing interactions, building interfaces, and staying through launch. At Member Splash I shipped payment capabilities, redesigned member check-in, and improved the developer environment, working alongside Customer Success, support, and engineering. React, Vue, Next.js, Python, PHP. I use AI agents on research, build, and QA. My review is the gate before anything ships.`,
 
   skills: [
     // Design
