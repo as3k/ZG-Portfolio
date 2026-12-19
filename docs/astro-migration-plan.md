@@ -12,17 +12,17 @@ Goal: rebuild the portfolio on the B&F Astro stack (Astro 7 + Tailwind v4 + `@as
 | Adapter | `@astrojs/vercel` ^12 |
 | Sitemap | `@astrojs/sitemap` ^3.7 |
 | Output | `static`; API routes use `export const prerender = false` |
-| Routing | `trailingSlash: 'always'`, `build.format: 'directory'` |
+| Routing | `trailingSlash: 'ignore'`, `build.format: 'directory'` (keep current no-slash URLs) |
 | Fonts | `@fontsource/poppins` (replaces `next/font/google`) |
 | Images | Astro `<Image />` / `sharp` from `astro:assets` (replaces `next/image`) |
 | MDX | Astro content collections + `@astrojs/mdx` (replaces `next-mdx-remote`) |
 | Interactivity | Astro islands (`client:load` / `client:visible`) for the ~8 stateful components; everything else is static `.astro` |
 | Analytics | Rybbit via env (`PUBLIC_RYBBIT_SITE_ID`, `PUBLIC_RYBBIT_SCRIPT_URL`) with the same fallback site id `fafd29329cd3` |
-| Domain | `src/config.ts` `SITE_URL` single source of truth; canonical host stays apex (`https://zacharyguerrero.com`, no www) — see "Domain rule" below |
+| Domain | `src/config.ts` `SITE_URL` single source of truth; canonical host is **www** (`https://www.zacharyguerrero.com`) — see "Domain rule" below |
 
 ## Domain rule
 
-The house canary says B&F client sites use www. This site is **Zachary's personal site** and currently serves apex `https://zacharyguerrero.com` with no www redirect. Decision for this migration: keep apex canonical, put it once in `src/config.ts` `SITE_URL`, derive `site`, canonical, og:url, schema, sitemap from it. Confirm before launch if www should differ.
+Canonical host is **www**: `https://www.zacharyguerrero.com`. `src/config.ts` `SITE_URL` is the ONLY place the domain is defined; `astro.config.ts` `site`, canonical tags, og:url, schema, sitemap all derive from it. Never hardcode the domain in any other file. Apex → www redirect happens at the host (Vercel: make www the primary domain), never in code. Current site serves apex — cutover requires adding `www` as primary domain in Vercel and 301 apex → www.
 
 ## Inventory of what exists today (Next 16)
 
@@ -66,8 +66,8 @@ Classify by interactivity:
 **Static (→ `.astro`, no JS):** Footer, Header nav shell (mobile menu is interactive → island), ProjectCard, ArchiveProjectCard, ProjectBadge, ProjectNavigation, CaseStudyNavigation, ContactMethodCard, ResumeDownloadButton, JsonLd (→ `<Schema>` / `<script type="application/ld+json">`), BlogTableOfContents (interactive scroll-spy → check), MDXComponents.
 
 **Stateful islands (→ React or vanilla island):**
-- `FadeIn` / `FadeInStagger` (framer-motion; can be replaced with CSS + IntersectionObserver — drops framer-motion dep)
-- `AnimatedCounter` (count-up; drop framer-motion, tiny vanilla island)
+- `FadeIn` / `FadeInStagger` (framer-motion → replace with CSS transition + IntersectionObserver; **drop framer-motion**)
+- `AnimatedCounter` (framer-motion spring → vanilla IntersectionObserver + rAF counter; **drop framer-motion**)
 - `LayoutWrapper` (page transition; evaluate if still needed)
 - `IntentGate` (interactive)
 - `ToolkitSection` (check)
@@ -76,7 +76,7 @@ Classify by interactivity:
 - `BlogAudioPlayer` (stateful audio player, 231 lines — biggest island; reads manifest)
 - `forms/ConsultingForm`, `forms/ContactForm`, `forms/FTEForm` (fetch POST to `/api/contact`)
 
-Recommendation: **plain `.astro` everywhere possible; use a React island only for BlogAudioPlayer and the 3 forms** (`@astrojs/react` + `client:load`). FadeIn/AnimatedCounter become tiny inline JS (IntersectionObserver) — removes `framer-motion`.
+Recommendation (approved): **plain `.astro` everywhere possible; use a React island only for BlogAudioPlayer and the 3 forms** (`@astrojs/react` + `client:load`). FadeIn/AnimatedCounter become tiny inline JS (IntersectionObserver); mobile-nav slide/scale becomes CSS transition + cubic-bezier. **Drop `framer-motion` entirely.**
 
 ### Assets & scripts
 
@@ -94,7 +94,7 @@ Recommendation: **plain `.astro` everywhere possible; use a React island only fo
 - `src/app/robots.js` → `public/robots.txt` or `src/pages/robots.txt.ts`.
 - Security headers in `next.config.mjs` → `vercel.json` `headers` (nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy).
 - Rewrites to Rybbit (`/analytics/*` → `NEXT_PUBLIC_RYBBIT_HOST || https://stats.zkg.io`) → `vercel.json` rewrites (keep same paths so the script URL fallback `/analytics/script.js` keeps working).
-- Canonical URLs currently **have no trailing slash** (e.g. `/about`). Astro config sets `trailingSlash: 'always'`. To avoid redirect churn and SEO drift, either (a) set `trailingSlash: 'ignore'` and emit no trailing slash, or (b) add `vercel.json` 308s from no-slash → slash. Recommend (a) ignore + keep current URLs byte-identical.
+- Canonical URLs currently **have no trailing slash** (e.g. `/about`). Decision: `trailingSlash: 'ignore'` and emit no trailing slash — keep current URLs byte-identical, no redirect churn.
 
 ### Env vars (Vercel prod, already in `.env.local`, gitignored)
 
@@ -194,13 +194,13 @@ When porting a page, replace inline duplicates with the shared component immedia
 
 ## Risks / open questions
 
-1. **Trailing slash policy** — must pick before Phase 2 (recommend `ignore`, keep no-slash URLs).
+1. ~~Trailing slash policy~~ — decided: `ignore`, keep no-slash URLs.
 2. **`@vercel/og` vs `astro-og-canvas`** — recommend keeping `@vercel/og` for pixel parity.
-3. **framer-motion removal** — visual parity of FadeIn vs CSS/IO replacement; acceptable to replace.
+3. ~~framer-motion removal~~ — decided: drop framer-motion; CSS + IntersectionObserver for FadeIn/AnimatedCounter, CSS transition for mobile nav.
 4. **`@react-pdf/renderer` inside Astro endpoint** — verify it bundles under the Vercel Node function (it's a server-only lib; should work in `.tsx` endpoint with `export const prerender = false`).
 5. **Resume PDF prebuild** — Astro has no `prebuild`; wire `tsx scripts/generate-resume-pdf.tsx && astro build` in `build` script.
 6. **Audio manifest read** — `src/lib/blog-audio.js` uses `fs` at build time; in Astro it must run in getStaticPaths/build (fine for static) — ensure not imported into client island.
-7. **Domain rule** — apex vs www: this site uses apex; keep apex unless told otherwise.
+7. ~~Domain rule~~ — decided: canonical www (`https://www.zacharyguerrero.com`); add www as Vercel primary domain + apex→www 301 at cutover.
 8. **Dead env vars** — Umami/DB/Payload vars copied to local `.env.local` per "copy over all env vars" but not needed; prune from Vercel project after cutover if desired.
 
 ## Verification checklist (done-when)
