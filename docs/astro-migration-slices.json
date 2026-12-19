@@ -23,6 +23,23 @@
       "type": "slice_finish",
       "slice": "S0-scaffold",
       "detail": "astro build OK, npm test 13/13 pass, commit a1f47b0"
+    },
+    {
+      "at": "2026-12-19T09:21:50Z",
+      "type": "decision",
+      "detail": "Astro build lives in self-contained astro/ subfolder; Next app at root untouched as reference/rollback until cutover"
+    },
+    {
+      "at": "2026-12-19T09:21:50Z",
+      "type": "slice_start",
+      "slice": "S0-scaffold",
+      "detail": "restarted in astro/ subfolder"
+    },
+    {
+      "at": "2026-12-19T09:21:50Z",
+      "type": "slice_finish",
+      "slice": "S0-scaffold",
+      "detail": "in astro/: build OK, 13/13 tests, commit"
     }
   ],
   "slices": [
