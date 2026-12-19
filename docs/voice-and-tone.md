@@ -40,8 +40,11 @@ about how things *should* work, and an honest read on what is broken.
 ## Red flags: never use
 
 - "I help…" Never. Not "I help teams", not "I help businesses", not "I help you".
-  Say what you do: "I design and build", "I ship", "I take the problem". The verb
-  is the offer; "help" makes it sound like you are not the one doing it.
+  The formula ("I help [audience] [outcome] without [pain point]") is a LinkedIn
+  cliché. It reads as a pitch, says nothing about the actual work, and puts the
+  focus on my agenda instead of the reader's problem. Say what I do: "I design
+  and build", "I ship", "I take the problem". The verb is the offer; "help"
+  makes it sound like I am not the one doing it.
 - Words like *leverage*, *synergy*, *best-in-class*, *cutting-edge*,
   *stakeholder alignment*, *robust solutions*.
 - Em dashes. Use a period, a comma, or parentheses.
