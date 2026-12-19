@@ -1,12 +1,13 @@
 ---
 import FadeIn from '../../components/ui/FadeIn.astro';
 import Layout from '../../layouts/Layout.astro';
+import { SITE_URL } from '../../config';
 import { createBreadcrumbSchema } from '../../lib/schema';
 
 const breadcrumbSchema = createBreadcrumbSchema([
-  { name: 'Home', url: 'https://zacharyguerrero.com' },
-  { name: 'Case Studies', url: 'https://zacharyguerrero.com/projects' },
-  { name: 'LaunchBook', url: 'https://zacharyguerrero.com/projects/launchbook' },
+  { name: 'Home', url: `${SITE_URL}` },
+  { name: 'Case Studies', url: `${SITE_URL}/projects` },
+  { name: 'LaunchBook', url: `${SITE_URL}/projects/launchbook` },
 ]);
 ---
 

@@ -262,6 +262,31 @@
       "at": "2026-12-19T09:31:19Z",
       "type": "slice_finish",
       "slice": "S9-og-sitemap"
+    },
+    {
+      "at": "2026-12-19T09:31:21Z",
+      "type": "slice_start",
+      "slice": "S10-parity"
+    },
+    {
+      "at": "2026-12-19T09:31:28Z",
+      "type": "subagent_start",
+      "slice": "S10-parity",
+      "runId": "del_mxu7wj1c_h7si",
+      "agent": "reviewer"
+    },
+    {
+      "at": "2026-12-19T09:33:41Z",
+      "type": "subagent_finish",
+      "slice": "S10-parity",
+      "runId": "del_mxu7wj1c_h7si",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:33:41Z",
+      "type": "slice_finish",
+      "slice": "S10-parity",
+      "detail": "P0 none; fixed P1 breadcrumb apex + blog audio position; P2 404 canonical + /og content-type"
     }
   ],
   "slices": [
@@ -471,5 +496,9 @@
     }
   ],
   "subagents": [],
-  "summary": {}
+  "summary": {
+    "done": true,
+    "finishedAt": "2026-12-19T09:33:41Z",
+    "startedAt": "2026-12-19T09:14:27Z"
+  }
 }

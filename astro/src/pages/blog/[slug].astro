@@ -70,11 +70,13 @@ const articleSchema = {
   active="/blog"
   schema={[articleSchema, breadcrumbSchema]}
 >
-  <BlogHero meta={meta} />
-
-  {audioManifest && (
-    <BlogAudioPlayer client:visible manifest={audioManifest} contentType="blog" slug={slug} />
-  )}
+  <BlogHero meta={meta}>
+    {audioManifest && (
+      <div slot="after-header" class="mx-auto mb-10 max-w-5xl">
+        <BlogAudioPlayer client:visible manifest={audioManifest} contentType="blog" slug={slug} />
+      </div>
+    )}
+  </BlogHero>
 
   <div>
     <BlogTableOfContents headings={headings} variant="mobile" />

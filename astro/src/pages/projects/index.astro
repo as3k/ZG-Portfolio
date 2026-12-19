@@ -4,6 +4,7 @@ import FadeIn from '../../components/ui/FadeIn.astro';
 import FadeInStagger from '../../components/ui/FadeInStagger.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getArchivedProjects, getProjectsPageProjects } from '../../lib/content-astro';
+import { SITE_URL } from '../../config';
 import { createBreadcrumbSchema, createCollectionPageSchema } from '../../lib/schema';
 
 const allProjects = await getProjectsPageProjects();
@@ -24,8 +25,8 @@ const archived = await getArchivedProjects();
 
 const collectionSchema = createCollectionPageSchema(allProjects);
 const breadcrumbSchema = createBreadcrumbSchema([
-  { name: 'Home', url: 'https://zacharyguerrero.com' },
-  { name: 'Projects', url: 'https://zacharyguerrero.com/projects' },
+  { name: 'Home', url: `${SITE_URL}` },
+  { name: 'Projects', url: `${SITE_URL}/projects` },
 ]);
 
 const inProgress = [

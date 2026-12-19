@@ -4,14 +4,15 @@ import FadeIn from '../../components/ui/FadeIn.astro';
 import FadeInStagger from '../../components/ui/FadeInStagger.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getArchivedProjects } from '../../lib/content-astro';
+import { SITE_URL } from '../../config';
 import { createBreadcrumbSchema } from '../../lib/schema';
 
 const archivedProjects = await getArchivedProjects();
 
 const breadcrumbSchema = createBreadcrumbSchema([
-  { name: 'Home', url: 'https://zkg.io' },
-  { name: 'Projects', url: 'https://zkg.io/projects' },
-  { name: 'Archive', url: 'https://zkg.io/projects/archive' },
+  { name: 'Home', url: `${SITE_URL}/` },
+  { name: 'Projects', url: `${SITE_URL}/projects` },
+  { name: 'Archive', url: `${SITE_URL}/projects/archive` },
 ]);
 ---
 

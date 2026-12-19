@@ -53,6 +53,8 @@ const hasLinks = (meta.links?.length ?? 0) > 0;
     <p class="mt-5 max-w-2xl text-body-2 text-gray-400">{meta.excerpt}</p>
   </header>
 
+  <slot name="after-header" />
+
   <div class="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-gray-800">
     <img
       src={meta.heroImage}

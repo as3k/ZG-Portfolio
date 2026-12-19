@@ -10,6 +10,7 @@ import Layout from '../../layouts/Layout.astro';
 import BlogAudioPlayer from '../../components/islands/BlogAudioPlayer';
 import { getAllWork, getWorkBySlug } from '../../lib/content-astro';
 import { getAudioManifest } from '../../lib/blog-audio.js';
+import { SITE_URL } from '../../config';
 import { createBreadcrumbSchema, createCaseStudySchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -39,9 +40,9 @@ const { Content } = await render(mdxEntry);
 
 const caseStudySchema = createCaseStudySchema({ slug, meta });
 const breadcrumbSchema = createBreadcrumbSchema([
-  { name: 'Home', url: 'https://zacharyguerrero.com' },
-  { name: 'Projects', url: 'https://zacharyguerrero.com/projects' },
-  { name: meta.title, url: `https://zacharyguerrero.com/projects/${slug}` },
+  { name: 'Home', url: `${SITE_URL}` },
+  { name: 'Projects', url: `${SITE_URL}/projects` },
+  { name: meta.title, url: `${SITE_URL}/projects/${slug}` },
 ]);
 
 const title = meta.seo?.metaTitle || `${meta.title} | Zachary Guerrero`;
