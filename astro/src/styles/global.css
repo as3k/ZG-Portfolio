@@ -81,6 +81,30 @@
   .text-microcopy-2-bold { font-size: 0.875rem; line-height: 150%; font-weight: 800; }
 }
 
+/* Tailwind v3 `container` utility (v4 dropped it): centered, 1rem gutter,
+   capped at each breakpoint's max-width. */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    max-width: 40rem;
+  }
+  @media (width >= 48rem) {
+    max-width: 48rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 64rem;
+  }
+  @media (width >= 80rem) {
+    max-width: 80rem;
+  }
+  @media (width >= 96rem) {
+    max-width: 96rem;
+  }
+}
+
 html {
   background-color: #060a0e;
 }

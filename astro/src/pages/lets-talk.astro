@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/ui/FadeIn.astro';
-import FormPlaceholder from '../components/static/FormPlaceholder.astro';
+import IntentGate from '../components/islands/IntentGate';
 import { absoluteUrl } from '../config';
 import { contactPageSchema, createBreadcrumbSchema } from '../lib/schema';
 
@@ -40,51 +40,12 @@ const lookingFor = [
         </header>
       </FadeIn>
 
-      <!-- Intent gate (static): three intents. S7 rebuilds the interactive gate + form islands; placeholders mark mount points. -->
+      <!-- Intent gate: pick one of three intents to reveal the matching form. -->
       <FadeIn delay={100}>
         <section class="mb-12">
           <h2 class="text-heading-5-semibold mb-6 text-white">Send a Message</h2>
 
-          <div class="space-y-6">
-            <!-- Intent: full-time role -->
-            <div class="bg-zg-dark-0 rounded-lg p-6">
-              <h3 class="text-body-1-semibold text-white mb-1">I want to hire you full-time</h3>
-              <p class="text-microcopy-1 text-gray-400 mb-4">Design Engineer or UX Engineer role at your company</p>
-              <FormPlaceholder
-                form="fte"
-                island="FTEForm"
-                fallback="The role inquiry form loads with JavaScript. In the meantime, email zack@zkg.io with the role details."
-              />
-            </div>
-
-            <!-- Intent: consulting -->
-            <div class="bg-zg-dark-0 rounded-lg p-6">
-              <h3 class="text-body-1-semibold text-white mb-1">I need consulting help</h3>
-              <p class="text-microcopy-1 text-gray-400 mb-3">Unblock a stalled product or fix a broken UX flow</p>
-              <p class="text-body-1 text-gray-400 mb-4">
-                The consulting page walks through how I work and has a form built for that conversation.
-              </p>
-              <a
-                href="/consulting#contact"
-                class="inline-flex items-center gap-2 rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-4 py-2 text-body-1-bold"
-                data-track-event="consulting_inquiry_click"
-                data-track-props='{"location":"lets_talk_intent"}'
-              >
-                Start with The Diagnosis
-              </a>
-            </div>
-
-            <!-- Intent: general -->
-            <div class="bg-zg-dark-0 rounded-lg p-6">
-              <h3 class="text-body-1-semibold text-white mb-1">Something else</h3>
-              <p class="text-microcopy-1 text-gray-400 mb-4">A question, collaboration, or other message</p>
-              <FormPlaceholder
-                form="contact"
-                island="ContactForm"
-                fallback="The contact form loads with JavaScript. In the meantime, email zack@zkg.io to start the conversation."
-              />
-            </div>
-          </div>
+          <IntentGate client:load />
         </section>
       </FadeIn>
 

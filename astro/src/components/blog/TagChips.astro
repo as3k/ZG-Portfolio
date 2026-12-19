@@ -19,7 +19,7 @@ interface Props {
 const { tags, activeTag, includeAll = false } = Astro.props;
 ---
 
-<fieldset class="relative mb-9 flex gap-2 overflow-x-auto border-y border-gray-800 py-3 pr-8">
+<fieldset class="relative mb-9 flex w-full min-w-0 max-w-full basis-0 flex-1 gap-2 overflow-x-auto border-y border-gray-800 py-3 pr-8">
   <legend class="sr-only">Filter articles by topic</legend>
   {
     includeAll && (

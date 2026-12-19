@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { SITE_URL } from './src/config';
 
 export default defineConfig({
+  devToolbar: { enabled: false },
   // Static output: pages stay prerendered; /api/* endpoints marked
   // `prerender = false` compile to on-demand Vercel Functions.
   adapter: vercel(),
