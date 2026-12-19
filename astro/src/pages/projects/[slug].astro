@@ -58,7 +58,7 @@ const description = meta.seo?.metaDescription || meta.excerpt;
     <FadeIn delay={100}>
       <header class="mb-12">
         <div class="flex items-center gap-3 mb-4">
-          <span class="text-utility-micro-2-semibold text-zg-teal uppercase tracking-wider">{meta.category}</span>
+          <span class="text-utility-micro-2-semibold text-zg-teal ">{meta.category}</span>
           <span class="text-gray-600">•</span>
           <span class="text-microcopy-2 text-gray-400">{meta.year}</span>
           {meta.status && (
@@ -82,7 +82,7 @@ const description = meta.seo?.metaDescription || meta.excerpt;
           height="900"
           loading="eager"
           decoding="async"
-          class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+          class="absolute inset-0 h-full w-full object-cover"
         />
       </div>
     </FadeIn>
@@ -90,15 +90,15 @@ const description = meta.seo?.metaDescription || meta.excerpt;
     <FadeIn delay={300}>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 mb-8 border-b border-gray-800">
         <div>
-          <h2 class="text-utility-micro-2-semibold text-gray-400 uppercase tracking-wider mb-2">Client</h2>
+          <h2 class="text-utility-micro-2-semibold text-gray-400  mb-2">Client</h2>
           <p class="text-body-1 text-white">{meta.client}</p>
         </div>
         <div>
-          <h2 class="text-utility-micro-2-semibold text-gray-400 uppercase tracking-wider mb-2">Role</h2>
+          <h2 class="text-utility-micro-2-semibold text-gray-400  mb-2">Role</h2>
           <p class="text-body-1 text-white">{meta.roles?.join(', ')}</p>
         </div>
         <div>
-          <h2 class="text-utility-micro-2-semibold text-gray-400 uppercase tracking-wider mb-2">Technologies</h2>
+          <h2 class="text-utility-micro-2-semibold text-gray-400  mb-2">Technologies</h2>
           <p class="text-body-1 text-white">{meta.technologies?.join(', ')}</p>
         </div>
       </div>
@@ -111,7 +111,7 @@ const description = meta.seo?.metaDescription || meta.excerpt;
             <h2 class="text-heading-5-semibold mb-6">Key Results</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10">
               {meta.metrics.slice(0, 4).map((metric) => (
-                <div class="bg-zg-dark-0 rounded-lg p-4 text-center hover:shadow-lg hover:shadow-zg-teal/5 hover:-translate-y-1 transition-all duration-300">
+                <div class="bg-zg-dark-0 rounded-lg p-4 text-center border border-gray-800 hover:border-zg-teal/40 transition-colors">
                   <div class="text-heading-4-bold text-zg-teal">
                     {metric.value}
                     {metric.unit && <span class="text-heading-6">{metric.unit}</span>}
@@ -168,7 +168,7 @@ const description = meta.seo?.metaDescription || meta.excerpt;
                       height="720"
                       loading="lazy"
                       decoding="async"
-                      class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      class="absolute inset-0 h-full w-full object-cover"
                     />
                   </div>
                 </div>
@@ -195,7 +195,7 @@ const description = meta.seo?.metaDescription || meta.excerpt;
                     height="720"
                     loading="lazy"
                     decoding="async"
-                    class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    class="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
               </div>
@@ -209,7 +209,7 @@ const description = meta.seo?.metaDescription || meta.excerpt;
                     height="720"
                     loading="lazy"
                     decoding="async"
-                    class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    class="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
               </div>

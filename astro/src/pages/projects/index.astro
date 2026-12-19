@@ -171,7 +171,7 @@ const sideProjects = [
             <div data-fade-item>
               <a
                 href={`/projects/${project.slug}`}
-                class="group block bg-zg-dark-0 rounded-lg overflow-hidden hover:ring-2 hover:ring-zg-teal hover:shadow-xl hover:shadow-zg-teal/10 hover:-translate-y-1 transition-all duration-300"
+                class="group block bg-zg-dark-0 rounded-lg overflow-hidden border border-gray-800 hover:border-zg-teal/50 transition-colors"
                 data-track-event="project_card_click"
                 data-track-props={JSON.stringify({ project_slug: project.slug, location: 'projects_page' })}
               >
@@ -184,10 +184,10 @@ const sideProjects = [
                       height="720"
                       loading="lazy"
                       decoding="async"
-                      class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      class="absolute inset-0 h-full w-full object-cover"
                     />
                   ) : (
-                    <div class="w-full h-full bg-gradient-to-br from-zg-teal/5 to-zg-dark-1 flex items-center justify-center">
+                    <div class="w-full h-full bg-zg-dark-1 flex items-center justify-center">
                       <div class="text-center p-8">
                         <div class="w-12 h-12 rounded-full bg-zg-teal/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-zg-teal/20 transition-colors">
                           <svg class="w-6 h-6 text-zg-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -198,8 +198,8 @@ const sideProjects = [
                       </div>
                     </div>
                   )}
-                  <div class="absolute inset-0 bg-gradient-to-t from-zg-dark-1/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
-                    <span class="flex items-center gap-2 text-white text-body-1-semibold translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <div class="absolute inset-0 hidden group-hover:flex flex items-end justify-center pb-6">
+                    <span class="flex items-center gap-2 text-white text-body-1-semibold translate-y-4 group-hover:translate-y-0">
                       View Details
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -288,7 +288,7 @@ const sideProjects = [
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-start gap-4 p-5 bg-zg-dark-0 rounded-lg hover:ring-1 hover:ring-zg-teal/50 hover:-translate-y-0.5 transition-all duration-300"
+                class="group flex items-start gap-4 p-5 bg-zg-dark-0 rounded-lg border border-gray-800 hover:border-zg-teal/50 transition-colors duration-300"
                 data-track-event="external_link_click"
                 data-track-props={JSON.stringify({ destination: project.title, location: 'projects_page' })}
               >

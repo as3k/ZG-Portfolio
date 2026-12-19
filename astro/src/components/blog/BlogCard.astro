@@ -35,7 +35,7 @@ const primaryTag = meta.tags?.[0] || 'notes';
 
 {
   featured ? (
-    <article class="group overflow-hidden rounded-2xl border border-gray-800 bg-zg-dark-0 md:col-span-2">
+    <article class="group overflow-hidden rounded-lg border border-gray-800 bg-zg-dark-0 md:col-span-2">
       <a href={href} class="block aspect-16/10 overflow-hidden" data-track-event="blog_post_click" data-track-props={trackProps}>
         <img
           src={meta.heroImage}
@@ -44,7 +44,7 @@ const primaryTag = meta.tags?.[0] || 'notes';
           height="675"
           loading="eager"
           decoding="async"
-          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+          class="h-full w-full object-cover"
         />
       </a>
       <div class="p-7 sm:p-9 lg:p-10">
@@ -70,7 +70,7 @@ const primaryTag = meta.tags?.[0] || 'notes';
       </div>
     </article>
   ) : (
-    <article class="group overflow-hidden rounded-2xl border border-gray-800 bg-zg-dark-0">
+    <article class="group overflow-hidden rounded-lg border border-gray-800 bg-zg-dark-0">
       <a href={href} class="block" data-track-event="blog_post_click" data-track-props={trackProps}>
         <div class="aspect-16/10 overflow-hidden bg-zg-dark-0">
           <img
@@ -80,7 +80,7 @@ const primaryTag = meta.tags?.[0] || 'notes';
             height="675"
             loading="lazy"
             decoding="async"
-            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+            class="h-full w-full object-cover"
           />
         </div>
         <div class="p-6 sm:p-7">

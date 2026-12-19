@@ -35,7 +35,7 @@ const trackProps = JSON.stringify({
 
 <a
   href={`/projects/${slug}`}
-  class="group block bg-zg-dark-0 rounded-lg overflow-hidden hover:ring-2 hover:ring-zg-teal hover:shadow-xl hover:shadow-zg-teal/10 hover:-translate-y-1 transition-all duration-300"
+  class="group block bg-zg-dark-0 rounded-lg overflow-hidden border border-gray-800 hover:border-zg-teal/50 transition-colors"
   data-track-event="project_card_click"
   data-track-props={trackProps}
 >
@@ -47,15 +47,15 @@ const trackProps = JSON.stringify({
       height="720"
       loading={meta.featured ? 'eager' : 'lazy'}
       decoding="async"
-      class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+      class="absolute inset-0 h-full w-full object-cover"
     />
     {meta.featured && (
       <span class="absolute top-3 right-3 bg-zg-teal text-zg-dark-1 text-microcopy-1-semibold px-2 py-1 rounded">
         Featured
       </span>
     )}
-    <div class="absolute inset-0 bg-gradient-to-t from-zg-dark-1/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
-      <span class="flex items-center gap-2 text-white text-body-1-semibold translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+    <div class="absolute inset-0 hidden group-hover:flex flex items-end justify-center pb-6">
+      <span class="flex items-center gap-2 text-white text-body-1-semibold translate-y-4 group-hover:translate-y-0">
         View Project
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />

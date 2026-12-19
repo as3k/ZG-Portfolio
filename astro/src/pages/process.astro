@@ -60,8 +60,8 @@ const amplifiedSteps: ProcessStepData[] = [
     number: '05',
     title: 'Build',
     claim: 'Build with the interaction, edge cases, and maintenance path in view.',
-    body: 'I contribute to production interfaces, component architecture, integrations, and tests. One AI orchestrator directs specialized subagents across research, SEO research, planning, development, QA, review, copywriting, and image generation. Copywriting agents work within the brand documents.',
-    detail: 'Models are selected from task context and constraints, then kept coherent across a session. Human approval gates separate each stage. I conduct the final review before anything ships.',
+    body: 'I contribute to production interfaces, component architecture, integrations, and tests. One orchestrator directs specialized agents for research, planning, development, QA, review, copywriting, and images. They write inside the brand documents.',
+    detail: 'I choose the model from the task and constraints, then keep it consistent for the session. Human approval gates sit between stages. I review the final work before anything ships.',
     ships: ['Production code', 'Tests', 'Documentation'],
     isAmplified: true,
   },
@@ -199,7 +199,7 @@ const breadcrumbSchema = createBreadcrumbSchema([
 
     <!-- Delivery context -->
     <FadeIn delay={150}>
-      <section class="mb-12 p-8 md:p-10 bg-gradient-to-br from-zg-teal/10 to-zg-dark-0 rounded-lg border border-zg-teal/20">
+      <section class="mb-12 p-8 md:p-10 bg-zg-dark-0 rounded-lg border border-gray-800">
         <h2 class="text-heading-3-bold text-white mb-3">
           Design work changes shape when it meets implementation.
         </h2>
@@ -259,16 +259,16 @@ const breadcrumbSchema = createBreadcrumbSchema([
           <div class="flex gap-4 p-6 bg-zg-dark-0 rounded-lg">
             <div class="flex-shrink-0 w-1.5 h-1.5 mt-2.5 rounded-full bg-zg-teal"></div>
             <div>
-              <h3 class="text-body-1-semibold text-white mb-2">Leverage without abdication.</h3>
+              <h3 class="text-body-1-semibold text-white mb-2">One person holds the whole thread.</h3>
               <p class="text-body-1 text-gray-400">
-                One person carries context from research through implementation, now with agent scale.
+                I carry context from research through implementation, and I use agents for the scale.
               </p>
             </div>
           </div>
           <div class="flex gap-4 p-6 bg-zg-dark-0 rounded-lg">
             <div class="flex-shrink-0 w-1.5 h-1.5 mt-2.5 rounded-full bg-zg-teal"></div>
             <div>
-              <h3 class="text-body-1-semibold text-white mb-2">Review is structural, not aspirational.</h3>
+              <h3 class="text-body-1-semibold text-white mb-2">Review happens before a human says yes.</h3>
               <p class="text-body-1 text-gray-400">
                 Separate QA and review agents check the work before it reaches a human approval gate.
               </p>
@@ -277,9 +277,9 @@ const breadcrumbSchema = createBreadcrumbSchema([
           <div class="flex gap-4 p-6 bg-zg-dark-0 rounded-lg">
             <div class="flex-shrink-0 w-1.5 h-1.5 mt-2.5 rounded-full bg-zg-teal"></div>
             <div>
-              <h3 class="text-body-1-semibold text-white mb-2">Models are selected with context, not habit.</h3>
+              <h3 class="text-body-1-semibold text-white mb-2">Models get picked for the task, not by habit.</h3>
               <p class="text-body-1 text-gray-400">
-                Task context and constraints determine a session's home model, with controlled escalation when the work changes.
+                The task and its constraints decide which model runs the session. It changes when the work does.
               </p>
             </div>
           </div>
