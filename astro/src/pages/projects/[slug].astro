@@ -1,0 +1,260 @@
+---
+import { getCollection, render } from 'astro:content';
+import CaseStudyNavigation from '../../components/projects/CaseStudyNavigation.astro';
+import ProjectBackLink from '../../components/projects/ProjectBackLink.astro';
+import ProjectCTAButtons from '../../components/projects/ProjectCTAButtons.astro';
+import ProjectNavLink from '../../components/projects/ProjectNavLink.astro';
+import FadeIn from '../../components/ui/FadeIn.astro';
+import FadeInStagger from '../../components/ui/FadeInStagger.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getAllWork, getWorkBySlug } from '../../lib/content-astro';
+import { createBreadcrumbSchema, createCaseStudySchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const allProjects = await getAllWork();
+  return allProjects.map((work, index) => ({
+    params: { slug: work.slug },
+    props: {
+      work,
+      prevProject: index > 0 ? allProjects[index - 1] : null,
+      nextProject: index < allProjects.length - 1 ? allProjects[index + 1] : null,
+    },
+  }));
+}
+
+const { work, prevProject, nextProject } = Astro.props;
+const { slug, meta } = work;
+
+// `render` needs the raw collection entry, not the lib-item shape, so look it
+// up directly from the collection by slug.
+const allEntries = await getCollection('work');
+const mdxEntry = allEntries.find((candidate) => (candidate.data.slug ?? candidate.id) === slug);
+if (!mdxEntry) {
+  throw new Error(`No work collection entry found for slug: ${slug}`);
+}
+const { Content } = await render(mdxEntry);
+
+const caseStudySchema = createCaseStudySchema({ slug, meta });
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: 'https://zacharyguerrero.com' },
+  { name: 'Projects', url: 'https://zacharyguerrero.com/projects' },
+  { name: meta.title, url: `https://zacharyguerrero.com/projects/${slug}` },
+]);
+
+const title = meta.seo?.metaTitle || `${meta.title} | Zachary Guerrero`;
+const description = meta.seo?.metaDescription || meta.excerpt;
+---
+
+<Layout title={title} description={description} keywords={meta.seo?.keywords} ogImage={meta.heroImage} ogType="article" schema={[caseStudySchema, breadcrumbSchema]} active="/projects">
+  <div class="container my-12 lg:my-16">
+    <FadeIn>
+      <ProjectBackLink currentSlug={slug} />
+    </FadeIn>
+
+    <FadeIn delay={100}>
+      <header class="mb-12">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-utility-micro-2-semibold text-zg-teal uppercase tracking-wider">{meta.category}</span>
+          <span class="text-gray-600">•</span>
+          <span class="text-microcopy-2 text-gray-400">{meta.year}</span>
+          {meta.status && (
+            <>
+              <span class="text-gray-600">•</span>
+              <span class="text-microcopy-2 text-zg-coral">{meta.status}</span>
+            </>
+          )}
+        </div>
+        <h1 class="text-heading-2-bold md:text-heading-1-bold mb-4">{meta.title}</h1>
+        <p class="text-body-2 text-gray-400 max-w-3xl">{meta.excerpt}</p>
+      </header>
+    </FadeIn>
+
+    <FadeIn delay={200}>
+      <div class="relative aspect-video rounded-lg overflow-hidden mb-16 group">
+        <img
+          src={meta.heroImage}
+          alt={meta.title}
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+          class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+      </div>
+    </FadeIn>
+
+    <FadeIn delay={300}>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 mb-8 border-b border-gray-800">
+        <div>
+          <h2 class="text-utility-micro-2-semibold text-gray-400 uppercase tracking-wider mb-2">Client</h2>
+          <p class="text-body-1 text-white">{meta.client}</p>
+        </div>
+        <div>
+          <h2 class="text-utility-micro-2-semibold text-gray-400 uppercase tracking-wider mb-2">Role</h2>
+          <p class="text-body-1 text-white">{meta.roles?.join(', ')}</p>
+        </div>
+        <div>
+          <h2 class="text-utility-micro-2-semibold text-gray-400 uppercase tracking-wider mb-2">Technologies</h2>
+          <p class="text-body-1 text-white">{meta.technologies?.join(', ')}</p>
+        </div>
+      </div>
+    </FadeIn>
+
+    {
+      meta.metrics && meta.metrics.length > 0 && (
+        <FadeIn delay={400}>
+          <section class="mb-12">
+            <h2 class="text-heading-5-semibold mb-6">Key Results</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10">
+              {meta.metrics.slice(0, 4).map((metric) => (
+                <div class="bg-zg-dark-0 rounded-lg p-4 text-center hover:shadow-lg hover:shadow-zg-teal/5 hover:-translate-y-1 transition-all duration-300">
+                  <div class="text-heading-4-bold text-zg-teal">
+                    {metric.value}
+                    {metric.unit && <span class="text-heading-6">{metric.unit}</span>}
+                  </div>
+                  <div class="text-microcopy-2 text-gray-400 mt-1">{metric.label}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </FadeIn>
+      )
+    }
+
+    <FadeIn delay={500}>
+      <article
+        class="max-w-3xl mx-auto px-4 sm:px-0 scroll-smooth
+          prose prose-invert
+          prose-headings:font-semibold prose-headings:text-white prose-headings:scroll-mt-32
+          prose-h2:text-2xl prose-h2:lg:text-3xl prose-h2:mt-10 prose-h2:mb-4
+          prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+          prose-p:text-base prose-p:lg:text-lg prose-p:text-gray-400 prose-p:leading-relaxed prose-p:mb-5
+          prose-strong:text-white prose-strong:font-semibold
+          prose-a:text-zg-teal prose-a:no-underline hover:prose-a:underline
+          prose-ul:text-gray-400 prose-ul:mb-5
+          prose-ol:text-gray-400 prose-ol:mb-5
+          prose-li:text-base prose-li:lg:text-lg
+          prose-blockquote:border-l-zg-teal prose-blockquote:text-gray-300 prose-blockquote:text-lg prose-blockquote:italic prose-blockquote:pl-5 prose-blockquote:my-8
+          prose-code:text-zg-teal prose-code:bg-zg-dark-0 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+          prose-pre:bg-zg-dark-0 prose-pre:rounded-lg prose-pre:p-4 prose-pre:mb-5
+          prose-hr:border-gray-700 prose-hr:my-10
+        "
+      >
+        <CaseStudyNavigation sections={meta.sectionNav} />
+        <Content />
+      </article>
+    </FadeIn>
+
+    {
+      meta.images && meta.images.length > 0 && (
+        <FadeIn>
+          <section class="mt-16">
+            <h2 class="text-heading-5-semibold mb-6">Project Gallery</h2>
+            <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={100}>
+              {meta.images.map((image) => (
+                <div data-fade-item>
+                  <div class="relative aspect-video rounded-lg overflow-hidden group">
+                    <img
+                      src={image}
+                      alt={`${meta.title} screenshot`}
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                      class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                </div>
+              ))}
+            </FadeInStagger>
+          </section>
+        </FadeIn>
+      )
+    }
+
+    {
+      meta.beforeImage && (
+        <FadeIn>
+          <section class="mt-16">
+            <h2 class="text-heading-5-semibold mb-6">Before &amp; After</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              <div>
+                <p class="text-microcopy-2 text-gray-400 mb-2">Before</p>
+                <div class="relative aspect-video rounded-lg overflow-hidden group">
+                  <img
+                    src={meta.beforeImage}
+                    alt={`${meta.title} - Before`}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              </div>
+              <div>
+                <p class="text-microcopy-2 text-gray-400 mb-2">After</p>
+                <div class="relative aspect-video rounded-lg overflow-hidden group">
+                  <img
+                    src={meta.heroImage}
+                    alt={`${meta.title} - After`}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        </FadeIn>
+      )
+    }
+
+    <FadeIn>
+      <footer class="mt-12 pt-8 border-t border-gray-800">
+        <div class="flex flex-wrap gap-2 mb-12">
+          {(meta.tags ?? []).map((tag) => (
+            <span class="text-microcopy-2 bg-zg-dark-0 text-gray-300 px-3 py-1.5 rounded hover:bg-zg-teal/10 hover:text-zg-teal transition-colors duration-300">
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <nav class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+          {prevProject ? (
+            <ProjectNavLink
+              href={`/projects/${prevProject.slug}`}
+              direction="previous"
+              fromProject={slug}
+              toProject={prevProject.slug}
+            >
+              <span class="text-microcopy-2 text-gray-400 block mb-1">Previous Project</span>
+              <span class="text-body-1-semibold text-white group-hover:text-zg-teal transition-colors">
+                {prevProject.meta.title}
+              </span>
+            </ProjectNavLink>
+          ) : (
+            <div />
+          )}
+          {nextProject && (
+            <ProjectNavLink
+              href={`/projects/${nextProject.slug}`}
+              direction="next"
+              fromProject={slug}
+              toProject={nextProject.slug}
+            >
+              <span class="text-microcopy-2 text-gray-400 block mb-1">Next Project</span>
+              <span class="text-body-1-semibold text-white group-hover:text-zg-teal transition-colors">
+                {nextProject.meta.title}
+              </span>
+            </ProjectNavLink>
+          )}
+        </nav>
+
+        <ProjectCTAButtons />
+      </footer>
+    </FadeIn>
+  </div>
+</Layout>

@@ -13,6 +13,8 @@ const metricSchema = z.object({
   value: z.string(),
   /** Observed values: number | count | percentage | qualitative | range | rating | revenue | speed */
   type: z.string(),
+  /** Display suffix, e.g. "%", "people", " 2026" */
+  unit: z.string().optional(),
 });
 
 const seoSchema = z.object({

@@ -1,0 +1,31 @@
+---
+/**
+ * Status badge for project metadata. Ports the old Next
+ * `src/components/ProjectBadge.js`: shows a Work in Progress (pulsing),
+ * Archived, or Personal Project pill depending on the work meta.
+ */
+interface Props {
+  status?: 'live' | 'in-progress' | 'archived' | undefined;
+  workInProgress?: boolean | undefined;
+  category?: string | undefined;
+}
+
+const { status, workInProgress, category } = Astro.props;
+---
+
+{
+  workInProgress || status === 'in-progress' ? (
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-microcopy-1-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+      Work in Progress
+    </span>
+  ) : status === 'archived' ? (
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-microcopy-1-semibold bg-gray-500/10 text-gray-400 border border-gray-500/30">
+      Archived
+    </span>
+  ) : category === 'Personal Project' ? (
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-microcopy-1-semibold bg-violet-500/10 text-violet-400 border border-violet-500/30">
+      Personal Project
+    </span>
+  ) : null
+}

@@ -90,6 +90,106 @@
       "type": "slice_finish",
       "slice": "S2-ui-primitives",
       "detail": "12 primitives, astro check 0 errors after QA fixes, build OK"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S3-home"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S4-projects"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S5-blog"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S6-static-pages"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S3-home",
+      "runId": "del_mxu7o8le_52ma",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S4-projects",
+      "runId": "del_mxu7odxx_6b1s",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S5-blog",
+      "runId": "del_mxu7owjj_2hxu",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S6-static-pages",
+      "runId": "del_mxu7p2qp_xbgs",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S3-home",
+      "runId": "del_mxu7o8le_52ma",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S3-home",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S4-projects",
+      "runId": "del_mxu7odxx_6b1s",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S4-projects",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S5-blog",
+      "runId": "del_mxu7owjj_2hxu",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S5-blog",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S6-static-pages",
+      "runId": "del_mxu7p2qp_xbgs",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S6-static-pages",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
     }
   ],
   "slices": [

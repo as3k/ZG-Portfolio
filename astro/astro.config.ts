@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
@@ -16,7 +17,7 @@ export default defineConfig({
   // the Vercel adapter emits a host 308 for `/about/` -> `/about`.
   trailingSlash: 'never',
   build: { format: 'directory' },
-  integrations: [react(), sitemap({ lastmod: new Date() })],
+  integrations: [react(), mdx(), sitemap({ lastmod: new Date() })],
   vite: {
     plugins: [tailwindcss()],
   },

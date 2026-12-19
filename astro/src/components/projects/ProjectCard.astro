@@ -1,0 +1,82 @@
+---
+/**
+ * Case-study card used on the projects index. Ports the old Next
+ * `src/components/ProjectCard.js`: link card with hero image, hover overlay,
+ * category/year meta, title, excerpt, and up to three tag chips.
+ *
+ * Click tracking uses `data-track-event`/`data-track-props`, bound globally by
+ * `Layout.astro` (the old component tracked clicks and hovers via JS handlers;
+ * hover tracking is intentionally dropped with the declarative attribute API).
+ */
+interface Props {
+  project: {
+    slug: string;
+    meta: {
+      title: string;
+      excerpt: string;
+      heroImage: string;
+      category?: string;
+      year?: number;
+      featured?: boolean;
+      tags?: string[];
+    };
+  };
+  location?: string;
+}
+
+const { project, location = 'projects_page' } = Astro.props;
+const { slug, meta } = project;
+const trackProps = JSON.stringify({
+  project_slug: slug,
+  location,
+  ...(meta.featured ? { featured: true } : {}),
+});
+---
+
+<a
+  href={`/projects/${slug}`}
+  class="group block bg-zg-dark-0 rounded-lg overflow-hidden hover:ring-2 hover:ring-zg-teal hover:shadow-xl hover:shadow-zg-teal/10 hover:-translate-y-1 transition-all duration-300"
+  data-track-event="project_card_click"
+  data-track-props={trackProps}
+>
+  <div class="relative aspect-video overflow-hidden">
+    <img
+      src={meta.heroImage}
+      alt={meta.title}
+      width="1280"
+      height="720"
+      loading={meta.featured ? 'eager' : 'lazy'}
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+    />
+    {meta.featured && (
+      <span class="absolute top-3 right-3 bg-zg-teal text-zg-dark-1 text-microcopy-1-semibold px-2 py-1 rounded">
+        Featured
+      </span>
+    )}
+    <div class="absolute inset-0 bg-gradient-to-t from-zg-dark-1/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+      <span class="flex items-center gap-2 text-white text-body-1-semibold translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+        View Project
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </span>
+    </div>
+  </div>
+  <div class="p-6">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-microcopy-2 text-gray-400">{meta.category}</span>
+      <span class="text-gray-600">•</span>
+      <span class="text-microcopy-2 text-gray-400">{meta.year}</span>
+    </div>
+    <h2 class="text-heading-5-semibold text-white mb-3 group-hover:text-zg-teal transition-colors duration-300">
+      {meta.title}
+    </h2>
+    <p class="text-body-1 text-gray-400 line-clamp-2">{meta.excerpt}</p>
+    <div class="flex flex-wrap gap-x-2 gap-y-3 mt-4">
+      {(meta.tags ?? []).slice(0, 3).map((tag) => (
+        <span class="text-microcopy-1 bg-zg-dark-1 text-gray-300 px-2 py-1 rounded">{tag}</span>
+      ))}
+    </div>
+  </div>
+</a>

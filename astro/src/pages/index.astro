@@ -1,11 +1,240 @@
 ---
+/**
+ * Home page — Astro port of the old Next `src/app/page.js`.
+ *
+ * Visual order (the wrapper is a flex column, so `order-*` classes decide
+ * placement, exactly like the old page): hero, Shipped Projects, My Focus,
+ * Field Notes, Toolkit, final CTA.
+ */
 import Layout from '../layouts/Layout.astro';
+import PageContainer from '../components/ui/PageContainer.astro';
+import FadeIn from '../components/ui/FadeIn.astro';
+import FadeInStagger from '../components/ui/FadeInStagger.astro';
+import ProjectCard from '../components/home/ProjectCard.astro';
+import ServiceCard from '../components/home/ServiceCard.astro';
+import StatCard from '../components/home/StatCard.astro';
+import FieldNotesSection from '../components/home/FieldNotesSection.astro';
+import ToolkitSection from '../components/home/ToolkitSection.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../config';
+import { getFeaturedWork, getAllPosts } from '../lib/content-astro';
+import { selectHomepagePosts } from '../lib/homepage-blog.js';
+import { CodeBracketIcon, MagnifyingGlassIcon, Square3Stack3DIcon, SwatchIcon } from '@heroicons/react/24/outline';
+
+const featuredWork = await getFeaturedWork();
+const allPosts = await getAllPosts();
+
+// Pinned field note, same as the old homepage.
+const PINNED_FIELD_NOTE_SLUG = 'smart-ai-router-problem';
+const fieldNotes = selectHomepagePosts(allPosts, PINNED_FIELD_NOTE_SLUG);
+
+const services = [
+  {
+    icon: SwatchIcon,
+    title: 'Design Through Implementation',
+    description:
+      'I carry product work from problem framing and interaction design into production interfaces, keeping the rationale intact as constraints emerge.',
+  },
+  {
+    icon: MagnifyingGlassIcon,
+    title: 'Ground Decisions in Evidence',
+    description:
+      'I use the evidence appropriate to the work: operational feedback, user research, implementation investigation, and post-launch signals.',
+  },
+  {
+    icon: Square3Stack3DIcon,
+    title: 'Build Systems That Hold Up',
+    description:
+      'I build reusable components, clear workflows, and maintainable foundations that make future product work easier.',
+  },
+  {
+    icon: CodeBracketIcon,
+    title: 'Work Across Product Boundaries',
+    description:
+      'I collaborate across product, design, support, and engineering, then contribute in code where implementation context matters.',
+  },
+];
 ---
-<Layout>
-  <section class="container mx-auto px-4">
-    <h1 class="text-heading-1-bold text-white">Zachary Guerrero</h1>
-    <p class="text-body-1 text-gray-400 mt-4">
-      Design Engineer and UX Engineer. Astro migration scaffold — full home page ships in slice S3-home.
-    </p>
-  </section>
+
+<Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <PageContainer as="div" class="my-3 lg:my-16 flex flex-col">
+    <!-- Hero Section -->
+    <section class="order-1">
+      <div class="flex flex-col gap-4 lg:gap-6 max-w-3xl">
+        <FadeIn>
+          <img
+            src="/images/zg-coffee-ride-profile-photo.webp"
+            alt="Zachary Guerrero"
+            width="96"
+            height="96"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="w-16 h-16 lg:w-20 lg:h-20 rounded-full object-cover border border-gray-700"
+          />
+          <h1 class="flex flex-col gap-1 lg:gap-2 mt-4 lg:mt-6">
+            <span class="text-body-1-semibold text-zg-teal">Zachary Guerrero · Design Engineer</span>
+            <span class="text-heading-4-bold md:text-heading-2-bold lg:text-heading-1-bold">
+              I design product experiences that survive implementation.
+            </span>
+          </h1>
+        </FadeIn>
+        <FadeIn delay={100}>
+          <div class="space-y-3 lg:space-y-4 text-body-1 lg:text-body-2 text-gray-400">
+            <p>
+              I work where product design and frontend engineering overlap. I investigate the problem, shape the
+              interaction, build the interface, and stay involved through launch and iteration.
+            </p>
+            <p class="hidden md:block">
+              My strongest work connects user needs, operational realities, and implementation constraints. I prototype
+              in Figma, contribute in code, and work closely with the people who support and ship the product.
+            </p>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={200}>
+          <div class="flex flex-wrap gap-4 lg:gap-6 items-center">
+            <a
+              href="/projects/member-splash"
+              class="rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-4 lg:px-5 py-2.5 lg:py-3 text-body-1-bold"
+            >
+              Read the Member Splash case study
+            </a>
+            <a
+              href="/projects"
+              class="group text-gray-400 hover:text-zg-teal transition-colors duration-300 text-body-1-semibold inline-flex items-center gap-2"
+            >
+              View all work
+              <svg
+                class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+          </div>
+        </FadeIn>
+
+        <!-- Stats -->
+        <FadeIn delay={300}>
+          <div class="flex flex-wrap gap-4 md:gap-8 pt-4 lg:pt-6 border-t border-gray-800">
+            <StatCard value="Design + Code" label="Product Delivery" />
+            <StatCard value="UX Engineer" label="Adjacent Role" />
+            <StatCard value="10+ Years" label="Designing & Building" />
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+
+    <!-- My Focus Section -->
+    <section class="order-3 mt-24 lg:mt-32">
+      <FadeIn>
+        <div class="mb-12">
+          <span
+            class="inline-block text-microcopy-2-semibold text-gray-400 border border-gray-700 rounded-full px-4 py-1.5 mb-4 hover:border-zg-teal/50 hover:text-zg-teal/80 transition-colors duration-300"
+          >
+            My Expertise
+          </span>
+          <h2 class="text-heading-3-bold md:text-heading-2-bold max-w-3xl mb-4">
+            Product design and frontend engineering, connected.
+          </h2>
+          <p class="text-body-2 text-gray-400 max-w-2xl">
+            I bring design judgment into implementation, and implementation knowledge back into design. The result is
+            clearer interactions, better edge-case thinking, and product work that is easier for teams to ship and
+            support.
+          </p>
+        </div>
+      </FadeIn>
+
+      <FadeInStagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10" stagger={100}>
+        {
+          services.map((service) => (
+            <div data-fade-item class="h-full">
+              <ServiceCard icon={service.icon} title={service.title} description={service.description} />
+            </div>
+          ))
+        }
+      </FadeInStagger>
+    </section>
+
+    <!-- Project Showcase Section -->
+    <section class="order-2 mt-24 lg:mt-32">
+      <FadeIn>
+        <div class="mb-8">
+          <h2 class="text-heading-3-bold">Shipped Projects</h2>
+        </div>
+      </FadeIn>
+      <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={150}>
+        {
+          featuredWork.map((project) => (
+            <div data-fade-item class={project.slug === 'member-splash' ? 'md:col-span-2' : ''}>
+              <ProjectCard project={project} />
+            </div>
+          ))
+        }
+      </FadeInStagger>
+      <FadeIn delay={400}>
+        <div class="flex justify-center mt-10">
+          <a
+            href="/projects"
+            class="group text-body-1-semibold text-gray-400 hover:text-zg-teal transition-colors duration-300 inline-flex flex-col items-center gap-1"
+          >
+            See all projects
+            <svg
+              class="w-5 h-5 group-hover:translate-y-1 transition-transform duration-300"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+          </a>
+        </div>
+      </FadeIn>
+    </section>
+
+    <FieldNotesSection featured={fieldNotes.featured} recent={fieldNotes.recent} />
+
+    <div class="order-4">
+      <ToolkitSection />
+    </div>
+
+    <!-- Final CTA -->
+    <section class="order-5 mt-24 lg:mt-32">
+      <FadeIn>
+        <div
+          class="rounded-2xl border border-zg-teal/30 bg-zg-dark-0 p-8 lg:p-12 flex flex-col items-center text-center gap-5"
+        >
+          <h2 class="text-heading-3-bold md:text-heading-2-bold text-white max-w-2xl">
+            Have a product that needs design and code in the same hands?
+          </h2>
+          <p class="text-body-2 text-gray-400 max-w-2xl">
+            Tell me about the problem you're trying to solve. I'll help you frame it, design the interaction, and build
+            the interface.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4 mt-2">
+            <a
+              href="/lets-talk"
+              class="rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-4 lg:px-5 py-2.5 lg:py-3 text-body-1-bold"
+              data-track-event="cta_lets_talk_click"
+              data-track-props='{"location":"home_final_cta"}'
+            >
+              Let's Talk
+            </a>
+            <a
+              href="/api/resume"
+              class="rounded-md text-zg-teal ring-2 ring-zg-teal hover:bg-zg-teal hover:text-white active:scale-95 active:brightness-90 transition-all duration-300 px-4 lg:px-5 py-2.5 lg:py-3 text-body-1-bold"
+              data-track-event="resume_download_click"
+              data-track-props='{"location":"home_final_cta","format":"pdf"}'
+            >
+              Download Resume
+            </a>
+          </div>
+        </div>
+      </FadeIn>
+    </section>
+  </PageContainer>
 </Layout>

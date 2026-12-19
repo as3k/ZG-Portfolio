@@ -1,0 +1,19 @@
+---
+/**
+ * Home-page stat. Ported from the inline `StatCard` in the old Next
+ * `src/app/page.js`. The old homepage only used static values ("Design +
+ * Code", "UX Engineer", "10+ Years"), so the animated counter path of the
+ * old component is intentionally not ported.
+ */
+interface Props {
+  value: string;
+  label: string;
+}
+
+const { value, label } = Astro.props;
+---
+
+<div class="flex flex-col">
+  <span class="text-heading-6-bold md:text-heading-4-bold text-white">{value}</span>
+  <span class="text-microcopy-1 md:text-microcopy-2 text-gray-400">{label}</span>
+</div>

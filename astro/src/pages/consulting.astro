@@ -1,0 +1,249 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/ui/FadeIn.astro';
+import FadeInStagger from '../components/ui/FadeInStagger.astro';
+import FormPlaceholder from '../components/static/FormPlaceholder.astro';
+import { absoluteUrl } from '../config';
+import { createBreadcrumbSchema } from '../lib/schema';
+
+const title = 'Consulting | Zachary Guerrero';
+const description =
+  'Product engineering consulting for B2B SaaS teams with stalled velocity and developer-built UX. The Diagnosis, The Rewire, Embedded Product Engineer.';
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: absoluteUrl('/') },
+  { name: 'Consulting', url: absoluteUrl('/consulting') },
+]);
+
+const painPoints = [
+  'Features promised 12+ months ago, still stuck in a branch',
+  "Developer-built UI your users can't figure out",
+  'One or two engineers, no designer, growing backlog',
+  "You know what's broken. You can't fix it without two new hires.",
+];
+
+type Offer = {
+  label: string;
+  price: string;
+  timeline: string;
+  description: string;
+  deliverable: string;
+  guarantee: string | null;
+  convertsTo: string | null;
+  featured: boolean;
+};
+
+const offers: Offer[] = [
+  {
+    label: 'The Diagnosis',
+    price: '$2,500',
+    timeline: '5 business days',
+    description:
+      "I find exactly what's stalling your product: stuck features, broken UX flows, the design-eng gap your team can't bridge on its own.",
+    deliverable: 'Written diagnosis + prioritized fix list + recommended next step',
+    guarantee: 'Specific, actionable plan you can act on immediately. Or your money back.',
+    convertsTo: 'The Rewire',
+    featured: false,
+  },
+  {
+    label: 'The Rewire',
+    price: '$9,500 – $14,000',
+    timeline: '2–4 weeks · fixed scope',
+    description:
+      'I fix the top priorities from the Diagnosis. Design it, build it, ship it to production. Fixed price. No scope creep.',
+    deliverable: 'A shipped feature or flow, with the design rationale carried into implementation.',
+    guarantee: null,
+    convertsTo: 'Embedded',
+    featured: true,
+  },
+  {
+    label: 'Embedded Product Engineer',
+    price: '$6,500/mo',
+    timeline: '15 hrs/week · 3-month min',
+    description:
+      'I contribute across a product area as a senior design engineer: design, implementation, and delivery in close collaboration with your team.',
+    deliverable: 'Ongoing product area ownership. Features scoped, built, and shipped.',
+    guarantee: null,
+    convertsTo: null,
+    featured: false,
+  },
+];
+
+const expectations = [
+  'I ask hard questions upfront. I need to understand the problem before I design or build anything.',
+  'You see work in staging within the first week.',
+  "I push back when something hurts the user or the architecture. I'll explain why and propose an alternative.",
+  'Fixed price means fixed price.',
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="website"
+  active="/consulting"
+  schema={breadcrumbSchema}
+>
+  <div class="container mx-auto px-4 my-12 lg:my-16">
+    <!-- Hero -->
+    <FadeIn>
+      <section class="max-w-3xl mb-20">
+        <span class="inline-block text-microcopy-2-semibold text-gray-400 border border-gray-700 rounded-full px-4 py-1.5 mb-6 hover:border-zg-teal/50 hover:text-zg-teal/80 transition-colors duration-300">
+          Consulting
+        </span>
+        <h1 class="text-heading-2-bold md:text-heading-1-bold text-white mb-4">
+          Your product is stalled.<br />
+          I fix that.
+        </h1>
+        <p class="text-body-2 text-gray-400 mb-8 max-w-2xl">
+          You shipped the MVP. Now features are stuck in branches and key workflows need
+          both product and implementation attention. I help teams investigate the problem,
+          design the experience, and contribute to the production work.
+        </p>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-5 py-3 text-body-1-bold"
+          data-track-event="consulting_inquiry_click"
+          data-track-props='{"location":"consulting_hero"}'
+        >
+          Start with The Diagnosis ($2,500)
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </section>
+    </FadeIn>
+
+    <!-- Who this is for -->
+    <FadeIn delay={100}>
+      <section class="mb-20">
+        <h2 class="text-heading-4-bold text-white mb-6">If this sounds like your team:</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
+          {painPoints.map((point) => (
+            <div class="flex gap-3 bg-zg-dark-0 rounded-lg p-5 border-l-2 border-zg-coral">
+              <p class="text-body-1 text-gray-300">{point}</p>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-body-1 text-gray-400 max-w-2xl">
+          This is one problem: nobody on your team owns design, engineering, and shipping together. That's the gap I fill.
+        </p>
+      </section>
+    </FadeIn>
+
+    <!-- The Offers -->
+    <section class="mb-20">
+      <FadeIn>
+        <h2 class="text-heading-4-bold text-white mb-3">How I Work</h2>
+        <p class="text-body-1 text-gray-400 mb-10 max-w-2xl">Three offers. One ladder. Each one leads to the next.</p>
+      </FadeIn>
+      <FadeInStagger class="grid grid-cols-1 lg:grid-cols-3 gap-6" stagger={100}>
+        {offers.map((offer) => (
+          <div
+            data-fade-item
+            class:list={[
+              'h-full flex flex-col rounded-lg p-8',
+              offer.featured ? 'bg-zg-teal/10 ring-2 ring-zg-teal/50' : 'bg-zg-dark-0',
+            ]}
+          >
+            <div class="mb-5">
+              <span class="text-microcopy-2-semibold text-zg-teal">{offer.label}</span>
+              <p class="text-heading-4-bold text-white mt-1">{offer.price}</p>
+              <p class="text-microcopy-1 text-gray-400 mt-1">{offer.timeline}</p>
+            </div>
+            <p class="text-body-1 text-gray-400 mb-5 flex-1">{offer.description}</p>
+            <div class="space-y-3">
+              <div class="bg-zg-dark-0/80 rounded p-3">
+                <span class="text-microcopy-2 text-gray-400 block mb-1">Deliverable</span>
+                <p class="text-microcopy-2 text-gray-300">{offer.deliverable}</p>
+              </div>
+              {offer.guarantee && (
+                <div class="bg-zg-teal/5 border border-zg-teal/20 rounded p-3">
+                  <span class="text-microcopy-2 text-zg-teal block mb-1">Guarantee</span>
+                  <p class="text-microcopy-2 text-gray-300">{offer.guarantee}</p>
+                </div>
+              )}
+              {offer.convertsTo && (
+                <p class="text-microcopy-2 text-gray-400 text-center pt-1">
+                  {'→ Often becomes '}
+                  <span class="text-zg-teal">{offer.convertsTo}</span>
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </FadeInStagger>
+    </section>
+
+    <!-- Social proof -->
+    <FadeIn delay={100}>
+      <section class="mb-20 p-8 bg-gradient-to-br from-zg-teal/10 to-zg-dark-0 rounded-lg border border-zg-teal/20">
+        <span class="text-microcopy-2 text-zg-teal mb-2 block">From the Work</span>
+        <p class="text-heading-5-semibold text-white mb-3">Years of stalled features. Shipped in weeks.</p>
+        <p class="text-body-1 text-gray-400 max-w-2xl">
+          MemberSplash had features promised for years sitting in dormant branches.
+          Check-in flows, core UX work that never made it to production. I picked them
+          up, rebuilt what needed rebuilding, and shipped them. Full case study coming
+          soon.
+        </p>
+      </section>
+    </FadeIn>
+
+    <!-- What to Expect -->
+    <FadeIn delay={150}>
+      <section class="mb-20">
+        <h2 class="text-heading-4-bold text-white mb-8">What to Expect</h2>
+        <div class="space-y-4 max-w-2xl">
+          {expectations.map((item) => (
+            <div class="flex gap-3">
+              <span class="text-zg-teal font-bold mt-0.5 flex-shrink-0">&rarr;</span>
+              <p class="text-body-1 text-gray-400">{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </FadeIn>
+
+    <!-- CTA -->
+    <FadeIn delay={200}>
+      <section class="bg-zg-dark-0 rounded-lg p-8 md:p-12 mb-12">
+        <h2 class="text-heading-4-bold text-white mb-4">Ready to unblock your product?</h2>
+        <p class="text-body-1 text-gray-400 mb-6 max-w-xl">
+          The Diagnosis is the right starting point. Five days. $2,500. You get a specific action plan you can use. Or your money back.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="#contact"
+            class="rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-5 py-3 text-body-1-bold"
+            data-track-event="consulting_inquiry_click"
+            data-track-props='{"location":"consulting_cta"}'
+          >
+            Start with The Diagnosis
+          </a>
+          <a
+            href="/process"
+            class="rounded-md text-gray-400 hover:text-zg-teal transition-all duration-300 px-5 py-3 text-body-1-bold"
+          >
+            See My Process
+          </a>
+        </div>
+      </section>
+    </FadeIn>
+
+    <!-- Contact Form -->
+    <FadeIn delay={250}>
+      <section id="contact" class="scroll-mt-24">
+        <h2 class="text-heading-4-bold text-white mb-3">Start the conversation</h2>
+        <p class="text-body-1 text-gray-400 mb-8 max-w-xl">
+          Tell me what's going on. I'll read it and respond within 24 hours on weekdays.
+        </p>
+        <FormPlaceholder
+          form="consulting"
+          island="ConsultingForm"
+          fallback="The consulting form loads with JavaScript. In the meantime, email zack@zkg.io to start the conversation."
+          class="max-w-xl"
+        />
+      </section>
+    </FadeIn>
+  </div>
+</Layout>

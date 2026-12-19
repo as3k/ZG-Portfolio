@@ -1,0 +1,50 @@
+---
+/**
+ * Archived case-study card. Ports the old Next `src/components/ArchiveProjectCard.js`:
+ * non-clickable article card with a grayscale hero image, "Archived" badge,
+ * category/year meta, title, and excerpt.
+ */
+interface Props {
+  project: {
+    slug: string;
+    meta: {
+      title: string;
+      excerpt: string;
+      heroImage: string;
+      category?: string;
+      year?: number;
+    };
+  };
+}
+
+const { project } = Astro.props;
+const { meta } = project;
+---
+
+<article class="group block bg-zg-dark-0 rounded-lg overflow-hidden">
+  <div class="relative aspect-video overflow-hidden">
+    <img
+      src={meta.heroImage}
+      alt={meta.title}
+      width="1280"
+      height="720"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+    />
+    <span class="absolute top-3 right-3 bg-gray-700 text-gray-300 text-microcopy-1-semibold px-2 py-1 rounded">
+      Archived
+    </span>
+  </div>
+  <div class="p-6">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-microcopy-2 text-gray-400">{meta.category}</span>
+      <span class="text-gray-700">•</span>
+      <span class="text-microcopy-2 text-gray-400">{meta.year}</span>
+    </div>
+    <h2 class="text-heading-5-semibold text-gray-300 mb-3 group-hover:text-white transition-colors duration-300">
+      {meta.title}
+    </h2>
+    <p class="text-body-1 text-gray-400 line-clamp-2">{meta.excerpt}</p>
+  </div>
+</article>

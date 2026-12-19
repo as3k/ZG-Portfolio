@@ -1,0 +1,76 @@
+---
+import ArchiveProjectCard from '../../components/projects/ArchiveProjectCard.astro';
+import FadeIn from '../../components/ui/FadeIn.astro';
+import FadeInStagger from '../../components/ui/FadeInStagger.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getArchivedProjects } from '../../lib/content-astro';
+import { createBreadcrumbSchema } from '../../lib/schema';
+
+const archivedProjects = await getArchivedProjects();
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: 'https://zkg.io' },
+  { name: 'Projects', url: 'https://zkg.io/projects' },
+  { name: 'Archive', url: 'https://zkg.io/projects/archive' },
+]);
+---
+
+<Layout
+  title="Project Archive | Zachary Guerrero"
+  description="Older projects and work that's no longer representative of my current focus, but they're part of my journey."
+  active="/projects"
+>
+  <div class="container my-12 lg:my-16">
+    <FadeIn>
+      <section class="mb-16">
+        <a
+          href="/projects"
+          class="group inline-flex items-center gap-2 text-gray-400 hover:text-zg-teal transition-colors mb-6"
+        >
+          <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+          </svg>
+          Back to Projects
+        </a>
+        <h1 class="text-heading-2-bold md:text-heading-1-bold mb-4">Project Archive</h1>
+        <p class="text-body-2 text-gray-400 max-w-2xl">
+          These are older projects or work that's no longer representative of my current focus,
+          but they're part of my journey. Some were never launched, others have evolved beyond
+          my initial work.
+        </p>
+      </section>
+    </FadeIn>
+
+    {
+      archivedProjects.length > 0 ? (
+        <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={150}>
+          {archivedProjects.map((project) => (
+            <div data-fade-item>
+              <ArchiveProjectCard project={project} />
+            </div>
+          ))}
+        </FadeInStagger>
+      ) : (
+        <FadeIn>
+          <div class="text-center py-16">
+            <p class="text-body-1 text-gray-400">No archived projects yet.</p>
+          </div>
+        </FadeIn>
+      )
+    }
+
+    <FadeIn delay={300}>
+      <div class="flex justify-center mt-12">
+        <a
+          href="/projects"
+          class="group text-body-1-semibold text-gray-400 hover:text-zg-teal transition-colors duration-300 inline-flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+          </svg>
+          Back to all projects
+        </a>
+      </div>
+    </FadeIn>
+  </div>
+</Layout>

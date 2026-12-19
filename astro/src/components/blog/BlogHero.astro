@@ -1,0 +1,107 @@
+---
+/**
+ * Blog post hero. Ports the old Next post header from
+ * `src/app/blog/[slug]/page.js`: back link, author/date/reading-time meta row,
+ * title, excerpt, cover image, and the tags + external links row.
+ *
+ * The back link carries `data-track-event="blog_back_to_index"`.
+ */
+import { formatBlogDate } from '../../lib/blog-date';
+
+interface Props {
+  meta: {
+    title: string;
+    excerpt: string;
+    heroImage: string;
+    date: string;
+    readingTime: string;
+    tags?: string[];
+    links?: { label: string; href: string }[];
+  };
+}
+
+const { meta } = Astro.props;
+const hasTags = (meta.tags?.length ?? 0) > 0;
+const hasLinks = (meta.links?.length ?? 0) > 0;
+---
+
+<div class="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
+  <div class="mx-auto max-w-5xl">
+    <a
+      href="/blog"
+      class="mb-10 inline-flex items-center gap-2 text-microcopy-2 text-gray-400 transition-colors hover:text-zg-teal"
+      data-track-event="blog_back_to_index"
+    >
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Back to Blog
+    </a>
+  </div>
+
+  <header class="mx-auto mb-10 max-w-5xl lg:mb-12">
+    <div class="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-microcopy-2 text-gray-400">
+      <span class="text-zg-teal">Zachary Guerrero</span>
+      <span aria-hidden="true">·</span>
+      <span>Design Engineer</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={meta.date}>{formatBlogDate(meta.date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{meta.readingTime}</span>
+    </div>
+    <h1 class="max-w-3xl text-heading-2-bold text-white md:text-display-2-bold">{meta.title}</h1>
+    <p class="mt-5 max-w-2xl text-body-2 text-gray-400">{meta.excerpt}</p>
+  </header>
+
+  <div class="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-gray-800">
+    <img
+      src={meta.heroImage}
+      alt={`Cover art for ${meta.title}`}
+      width="1080"
+      height="675"
+      loading="eager"
+      decoding="async"
+      class="h-auto w-full"
+    />
+  </div>
+
+  {
+    (hasTags || hasLinks) && (
+      <div class="mx-auto mb-12 flex max-w-5xl flex-col gap-5 border-b border-gray-800 pb-7 pt-6 lg:mb-16 lg:flex-row lg:items-center lg:justify-between">
+        {hasTags && (
+          <div class="flex flex-wrap gap-2">
+            {meta.tags?.map((tag) => (
+              <span class="rounded-full border border-gray-800 px-3 py-1 text-microcopy-2 text-gray-400">{tag}</span>
+            ))}
+          </div>
+        )}
+        {hasLinks && (
+          <div class="lg:text-right">
+            <p class="text-microcopy-1 text-zg-teal">LINKS</p>
+            <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2 lg:justify-end">
+              {meta.links?.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-body-2-semibold text-zg-teal transition-colors hover:text-zg-teal-light"
+                >
+                  {link.label}
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M6 3h7v7M13 3 3 13"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+</div>
