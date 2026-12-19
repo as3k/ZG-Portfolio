@@ -207,7 +207,7 @@ export default function BlogAudioPlayer({ manifest, contentLabel = 'article', co
   };
 
   return (
-    <section className="mx-auto mb-10 max-w-5xl rounded-2xl border border-gray-800 bg-zg-dark-0 px-4 py-3 sm:px-5" aria-label={`Listen to this ${contentLabel}`}>
+    <section className="mx-auto mb-10 max-w-5xl rounded-lg border border-gray-800 bg-zg-dark-0 px-4 py-3 sm:px-5" aria-label={`Listen to this ${contentLabel}`}>
       <div className="flex items-center gap-3">
         <button
           type="button"
