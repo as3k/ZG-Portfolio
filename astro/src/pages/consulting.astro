@@ -40,7 +40,7 @@ const offers: Offer[] = [
     timeline: '5 business days',
     description:
       "I find exactly what's stalling your product: stuck features, broken UX flows, the design-eng gap your team can't bridge on its own.",
-    deliverable: 'Written diagnosis + prioritized fix list + recommended next step',
+    deliverable: 'Written diagnosis, prioritized fix list, recommended next step',
     guarantee: 'Specific, actionable plan you can act on immediately. Or your money back.',
     convertsTo: 'The Rewire',
     featured: false,
@@ -118,9 +118,9 @@ const expectations = [
     <FadeIn delay={100}>
       <section class="mb-20">
         <h2 class="text-heading-4-bold text-white mb-6">If this sounds like your team:</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 max-w-3xl">
           {painPoints.map((point) => (
-            <div class="flex gap-3 bg-zg-dark-0 rounded-lg p-5 border-l-2 border-zg-coral">
+            <div class="border-t border-gray-800 pt-4">
               <p class="text-body-1 text-gray-300">{point}</p>
             </div>
           ))}
@@ -135,15 +135,15 @@ const expectations = [
     <section class="mb-20">
       <FadeIn>
         <h2 class="text-heading-4-bold text-white mb-3">How I Work</h2>
-        <p class="text-body-1 text-gray-400 mb-10 max-w-2xl">Three offers. One ladder. Each one leads to the next.</p>
+        <p class="text-body-1 text-gray-400 mb-10 max-w-2xl">Three offers. Each one can lead to the next.</p>
       </FadeIn>
       <FadeInStagger class="grid grid-cols-1 lg:grid-cols-3 gap-6" stagger={100}>
         {offers.map((offer) => (
           <div
             data-fade-item
             class:list={[
-              'h-full flex flex-col rounded-lg p-8',
-              offer.featured ? 'bg-zg-teal/10 ring-2 ring-zg-teal/50' : 'bg-zg-dark-0',
+              'h-full flex flex-col rounded-lg bg-zg-dark-0 border p-6',
+              offer.featured ? 'border-zg-teal/60' : 'border-gray-800',
             ]}
           >
             <div class="mb-5">
@@ -151,21 +151,21 @@ const expectations = [
               <p class="text-heading-4-bold text-white mt-1">{offer.price}</p>
               <p class="text-microcopy-1 text-gray-400 mt-1">{offer.timeline}</p>
             </div>
-            <p class="text-body-1 text-gray-400 mb-5 flex-1">{offer.description}</p>
-            <div class="space-y-3">
-              <div class="bg-zg-dark-0/80 rounded p-3">
+            <p class="text-body-1 text-gray-400 mb-5">{offer.description}</p>
+            <div class="mt-auto space-y-4">
+              <div class="border-t border-gray-800 pt-3">
                 <span class="text-microcopy-2 text-gray-400 block mb-1">Deliverable</span>
                 <p class="text-microcopy-2 text-gray-300">{offer.deliverable}</p>
               </div>
               {offer.guarantee && (
-                <div class="bg-zg-teal/5 border border-zg-teal/20 rounded p-3">
+                <div class="border-t border-gray-800 pt-3">
                   <span class="text-microcopy-2 text-zg-teal block mb-1">Guarantee</span>
                   <p class="text-microcopy-2 text-gray-300">{offer.guarantee}</p>
                 </div>
               )}
               {offer.convertsTo && (
-                <p class="text-microcopy-2 text-gray-400 text-center pt-1">
-                  {'→ Often becomes '}
+                <p class="text-microcopy-2 text-gray-400 pt-1">
+                  {'Leads to '}
                   <span class="text-zg-teal">{offer.convertsTo}</span>
                 </p>
               )}
@@ -177,8 +177,8 @@ const expectations = [
 
     <!-- Social proof -->
     <FadeIn delay={100}>
-      <section class="mb-20 p-8 bg-zg-dark-0 rounded-lg border border-gray-800">
-        <span class="text-microcopy-2 text-zg-teal mb-2 block">From the Work</span>
+      <section class="mb-20 p-8 bg-zg-dark-0 rounded-lg">
+        <span class="text-microcopy-2 text-zg-teal mb-2 block">From the work</span>
         <p class="text-heading-5-semibold text-white mb-3">Features stuck for years, shipped in weeks.</p>
         <p class="text-body-1 text-gray-400 max-w-2xl">
           MemberSplash had features promised for years sitting in dormant branches.
@@ -209,7 +209,7 @@ const expectations = [
       <section class="bg-zg-dark-0 rounded-lg p-8 md:p-12 mb-12">
         <h2 class="text-heading-4-bold text-white mb-4">Ready to unblock your product?</h2>
         <p class="text-body-1 text-gray-400 mb-6 max-w-xl">
-          The Diagnosis is the right starting point. Five days. $2,500. You get a specific action plan you can use. Or your money back.
+          The Diagnosis is the starting point. Five days, $2,500, and a specific action plan you can use. Or your money back.
         </p>
         <div class="flex flex-wrap gap-4">
           <a
