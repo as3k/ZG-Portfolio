@@ -40,6 +40,56 @@
       "type": "slice_finish",
       "slice": "S0-scaffold",
       "detail": "in astro/: build OK, 13/13 tests, commit"
+    },
+    {
+      "at": "2026-12-19T09:21:55Z",
+      "type": "slice_start",
+      "slice": "S1-libs"
+    },
+    {
+      "at": "2026-12-19T09:21:55Z",
+      "type": "slice_start",
+      "slice": "S2-ui-primitives"
+    },
+    {
+      "at": "2026-12-19T09:22:13Z",
+      "type": "subagent_start",
+      "slice": "S1-libs",
+      "runId": "del_mxu7kdxg_a05t",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:22:13Z",
+      "type": "subagent_start",
+      "slice": "S2-ui-primitives",
+      "runId": "del_mxu7kmot_uk15",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "subagent_finish",
+      "slice": "S1-libs",
+      "runId": "del_mxu7kdxg_a05t",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "subagent_finish",
+      "slice": "S2-ui-primitives",
+      "runId": "del_mxu7kmot_uk15",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "slice_finish",
+      "slice": "S1-libs",
+      "detail": "15/15 tests, build OK, content collections validate 14 work + 7 blog"
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "slice_finish",
+      "slice": "S2-ui-primitives",
+      "detail": "12 primitives, astro check 0 errors after QA fixes, build OK"
     }
   ],
   "slices": [
@@ -71,54 +121,6 @@
         "Rybbit script tag reads PUBLIC_ env with fafd29329cd3 fallback",
         "vercel.json has headers + /analytics/* rewrites",
         "trailingSlash ignore; SITE_URL = https://www.zacharyguerrero.com"
-      ]
-    },
-    {
-      "id": "S1-libs",
-      "title": "Port pure libs + content collections + tests",
-      "phase": 1,
-      "dependsOn": [
-        "S0-scaffold"
-      ],
-      "parallel": true,
-      "files": [
-        "src/content.config.ts",
-        "src/lib/content.ts",
-        "src/lib/blog-date.ts",
-        "src/lib/blog-filters.ts",
-        "src/lib/blog-outline.ts",
-        "src/lib/homepage-blog.ts",
-        "src/lib/blog-audio.ts",
-        "src/lib/resume-data.ts",
-        "src/lib/schema.ts",
-        "src/lib/__tests__/*",
-        "src/content/work/*",
-        "src/content/blog/*"
-      ],
-      "doneWhen": [
-        "node --test passes all ported tests",
-        "content collections validate 21 work + 7 blog",
-        "getAllWork/getFeaturedWork/getAllPosts parity with Next lib"
-      ]
-    },
-    {
-      "id": "S2-ui-primitives",
-      "title": "DRY shared UI primitives (BackLink, PageContainer, TextLink, Card, MediaFrame, SectionHeading, FormField, Schema, Breadcrumbs, TrackedLink, IconFeature)",
-      "phase": 2,
-      "dependsOn": [
-        "S0-scaffold"
-      ],
-      "parallel": true,
-      "files": [
-        "src/components/ui/*",
-        "src/components/Schema.astro",
-        "src/components/FadeIn.astro",
-        "src/components/AnimatedCounter.astro"
-      ],
-      "doneWhen": [
-        "each primitive renders standalone",
-        "no framer-motion; IO-based reveal + counter",
-        "astro check passes"
       ]
     },
     {

@@ -1,0 +1,102 @@
+---
+interface Props {
+  value: number | string;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  label?: string;
+  class?: string;
+  duration?: number;
+  once?: boolean;
+}
+
+const {
+  value,
+  decimals = 0,
+  prefix = '',
+  suffix = '',
+  label,
+  class: className,
+  duration = 2000,
+  once = true,
+} = Astro.props;
+
+const num = Number(value);
+const finalText = Number.isFinite(num)
+  ? `${prefix}${num.toFixed(decimals)}${suffix}`
+  : `${prefix}${value}${suffix}`;
+---
+
+<span
+  class:list={['tabular-nums', className]}
+  data-counter
+  data-value={Number.isFinite(num) ? String(num) : ''}
+  data-decimals={decimals}
+  data-prefix={prefix}
+  data-suffix={suffix}
+  data-duration={duration}
+  data-once={once ? 'true' : 'false'}
+  aria-label={label}
+>{finalText}</span>
+
+<script is:inline>
+  (function () {
+    if (window.__zgCounterInit) return;
+    window.__zgCounterInit = true;
+    function init() {
+      var els = Array.prototype.slice.call(document.querySelectorAll('[data-counter]'));
+      if (!els.length) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+      var fmt = function (el, current) {
+        var decimals = Number(el.getAttribute('data-decimals')) || 0;
+        return (
+          (el.getAttribute('data-prefix') || '') +
+          current.toFixed(decimals) +
+          (el.getAttribute('data-suffix') || '')
+        );
+      };
+      var animate = function (el) {
+        var target = Number(el.getAttribute('data-value'));
+        if (!Number.isFinite(target)) return;
+        var duration = Number(el.getAttribute('data-duration')) || 2000;
+        var start = null;
+        var step = function (ts) {
+          if (start === null) start = ts;
+          var t = Math.min((ts - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - t, 3); /* cubic ease-out */
+          el.textContent = fmt(el, target * eased);
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = fmt(el, target);
+          }
+        };
+        requestAnimationFrame(step);
+      };
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var el = entry.target;
+            var once = el.getAttribute('data-once') !== 'false';
+            if (entry.isIntersecting) {
+              animate(el);
+              if (once) io.unobserve(el);
+            } else if (!once) {
+              el.textContent = fmt(el, 0);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      els.forEach(function (el) {
+        io.observe(el);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>

@@ -1,0 +1,76 @@
+---
+interface Props {
+  as?: string;
+  class?: string;
+  stagger?: number;
+}
+
+const { as: Tag = 'div', class: className, stagger = 80 } = Astro.props;
+---
+
+<Tag data-fade-in-stagger data-fade-stagger={stagger} class:list={[className]}>
+  <slot />
+</Tag>
+
+<style is:global>
+  /* Hidden state only applies once JS adds .fade-in-ready, so no-JS users
+     (and prefers-reduced-motion) always see the content. */
+  [data-fade-in-stagger] [data-fade-item] {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-fade-in-stagger] [data-fade-item].fade-in-ready {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  [data-fade-in-stagger] [data-fade-item].fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    if (window.__zgFadeStaggerInit) return;
+    window.__zgFadeStaggerInit = true;
+    function init() {
+      var groups = Array.prototype.slice.call(
+        document.querySelectorAll('[data-fade-in-stagger]')
+      );
+      if (!groups.length) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+      groups.forEach(function (group) {
+        Array.prototype.slice
+          .call(group.querySelectorAll('[data-fade-item]'))
+          .forEach(function (child) {
+            child.classList.add('fade-in-ready');
+          });
+      });
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var group = entry.target;
+            var stagger = Number(group.getAttribute('data-fade-stagger')) || 0;
+            Array.prototype.slice
+              .call(group.querySelectorAll('[data-fade-item]'))
+              .forEach(function (child, index) {
+                child.style.transitionDelay = index * stagger + 'ms';
+                child.classList.add('fade-in-visible');
+              });
+            io.unobserve(group);
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+      );
+      groups.forEach(function (group) {
+        io.observe(group);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  aspect?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  alt,
+  aspect = '16/9',
+  class: className,
+  loading = 'lazy',
+  width,
+  height,
+} = Astro.props;
+
+const hasCaption = Astro.slots.has('caption');
+---
+
+<figure class:list={['relative overflow-hidden rounded-xl border border-gray-800 bg-zg-dark-1', className]}>
+  <div class="w-full" style={`aspect-ratio: ${aspect};`}>
+    <img
+      src={src}
+      alt={alt}
+      loading={loading}
+      decoding="async"
+      width={width}
+      height={height}
+      class="h-full w-full object-cover"
+    />
+  </div>
+  {hasCaption && (
+    <figcaption class="border-t border-gray-800 px-4 py-3 text-microcopy-2 text-gray-400">
+      <slot name="caption" />
+    </figcaption>
+  )}
+</figure>

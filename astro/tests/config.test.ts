@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { SITE_URL, absoluteUrl, canonicalPath } from '../src/config.ts';
+import { absoluteUrl, canonicalPath, SITE_URL } from '../src/config.ts';
 
 test('canonical host is www', () => {
   assert.equal(SITE_URL, 'https://www.zacharyguerrero.com');

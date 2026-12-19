@@ -1,0 +1,85 @@
+---
+interface Props {
+  as?: string;
+  delay?: number;
+  class?: string;
+  y?: number;
+  once?: boolean;
+}
+
+const { as: Tag = 'div', delay = 0, class: className, y = 24, once = true } = Astro.props;
+const styleAttr = `--fade-y:${y}px; transition-delay:${delay}ms;`;
+---
+
+{Tag === 'section' ? (
+  <section data-fade-in data-fade-once={once ? 'true' : 'false'} style={styleAttr} class:list={[className]}>
+    <slot />
+  </section>
+) : Tag === 'article' ? (
+  <article data-fade-in data-fade-once={once ? 'true' : 'false'} style={styleAttr} class:list={[className]}>
+    <slot />
+  </article>
+) : Tag === 'li' ? (
+  <li data-fade-in data-fade-once={once ? 'true' : 'false'} style={styleAttr} class:list={[className]}>
+    <slot />
+  </li>
+) : (
+  <div data-fade-in data-fade-once={once ? 'true' : 'false'} style={styleAttr} class:list={[className]}>
+    <slot />
+  </div>
+)}
+
+<style is:global>
+  /* Hidden state only applies once JS adds .fade-in-ready, so no-JS users
+     (and prefers-reduced-motion) always see the content. */
+  [data-fade-in] {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-fade-in].fade-in-ready {
+    opacity: 0;
+    transform: translateY(var(--fade-y, 24px));
+  }
+  [data-fade-in].fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    if (window.__zgFadeInInit) return;
+    window.__zgFadeInInit = true;
+    function init() {
+      var els = Array.prototype.slice.call(document.querySelectorAll('[data-fade-in]'));
+      if (!els.length) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+      els.forEach(function (el) {
+        el.classList.add('fade-in-ready');
+      });
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var el = entry.target;
+            var once = el.getAttribute('data-fade-once') !== 'false';
+            if (entry.isIntersecting) {
+              el.classList.add('fade-in-visible');
+              if (once) io.unobserve(el);
+            } else if (!once) {
+              el.classList.remove('fade-in-visible');
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+      );
+      els.forEach(function (el) {
+        io.observe(el);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
