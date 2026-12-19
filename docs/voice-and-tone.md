@@ -6,15 +6,15 @@ in a room, not like a brochure about him.
 ## The short version
 
 Plain-spoken, specific, opinionated, and warm. He talks to one person at a
-time. He says what he does, who it helps, and what he thinks, without
+time. He says what he does, who it is for, and what he thinks, without
 dressing it up.
 
 ## How he actually talks
 
 His own answer for "what do you do" at a bar:
 
-> I make businesses their own best promoter and help the people searching for
-> them find them first and call them when they need them. Not more calls, the
+> I make businesses their own best promoter. The people searching for them
+> find them first and call them when they need them. Not more calls, the
 > right calls. No more noise, the right voice. Let them find you first in the
 > places you want to work for the jobs that actually pay how you want to be paid.
 
@@ -39,6 +39,9 @@ about how things *should* work, and an honest read on what is broken.
 
 ## Red flags: never use
 
+- "I help…" Never. Not "I help teams", not "I help businesses", not "I help you".
+  Say what you do: "I design and build", "I ship", "I take the problem". The verb
+  is the offer; "help" makes it sound like you are not the one doing it.
 - Words like *leverage*, *synergy*, *best-in-class*, *cutting-edge*,
   *stakeholder alignment*, *robust solutions*.
 - Em dashes. Use a period, a comma, or parentheses.
@@ -128,6 +131,7 @@ the opening), rewrites the boring parts without changing facts, then runs
 MDX content) for the mechanical red flags:
 
 - em dashes
+- "I help" and its variants (`I help teams`, `helping businesses`, `I assist`)
 - third-person self-reference (`Zachary's`, `his brain`, `used by Zachary`,
   `How Zachary Guerrero` in prose)
 - banned corporate language (`leverage`, `synergy`, `best-in-class`,

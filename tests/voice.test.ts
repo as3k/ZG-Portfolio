@@ -62,6 +62,20 @@ test('no third-person self-reference in prose', () => {
   assert.deepEqual(violations, [], `third-person copy found:\n${violations.join('\n')}`);
 });
 
+test('never say "I help" in prose', () => {
+  const banned = [/\bI help\b/i, /\bhelping (teams|clients|businesses|companies|people)\b/i, /\bI assist\b/i];
+  const violations: string[] = [];
+  for (const file of proseFiles()) {
+    const source = stripMeta(readFileSync(file, 'utf8'));
+    source.split('\n').forEach((line, i) => {
+      for (const pattern of banned) {
+        if (pattern.test(line)) violations.push(`${file}:${i + 1} ${pattern}`);
+      }
+    });
+  }
+  assert.deepEqual(violations, [], `"I help" found:\n${violations.join('\n')}`);
+});
+
 test('no banned corporate language in prose', () => {
   const banned = [/\bleverage\b/i, /\bsynergy\b/i, /\bbest-in-class\b/i, /\bcutting-edge\b/i, /\brobust solutions?\b/i, /\bstakeholder alignment\b/i];
   const violations: string[] = [];
