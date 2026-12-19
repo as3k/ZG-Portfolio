@@ -1,0 +1,284 @@
+{
+  "project": "zgportfolio-astro-migration",
+  "branch": "feat/astro-migration",
+  "startedAt": "2026-12-19T09:10:17Z",
+  "events": [
+    {
+      "at": "2026-12-19T09:10:17Z",
+      "type": "build_start",
+      "detail": "slice planning started"
+    },
+    {
+      "at": "2026-12-19T09:14:27Z",
+      "type": "decision",
+      "detail": "trailingSlash 'never' + build.format 'directory' (no-slash canonicals, matches prod /about/ 308 -> /about)"
+    },
+    {
+      "at": "2026-12-19T09:14:27Z",
+      "type": "slice_start",
+      "slice": "S0-scaffold"
+    },
+    {
+      "at": "2026-12-19T09:16:04Z",
+      "type": "slice_finish",
+      "slice": "S0-scaffold",
+      "detail": "astro build OK, npm test 13/13 pass, commit a1f47b0"
+    }
+  ],
+  "slices": [
+    {
+      "id": "S0-scaffold",
+      "title": "Astro scaffold + config + Tailwind v4 theme + env plumbing",
+      "phase": 0,
+      "dependsOn": [],
+      "parallel": false,
+      "files": [
+        "package.json",
+        "astro.config.ts",
+        "tsconfig.json",
+        "src/config.ts",
+        "src/styles/global.css",
+        "vercel.json",
+        ".gitignore",
+        "src/layouts/Layout.astro",
+        "src/pages/index.astro",
+        "src/components/Header.astro",
+        "src/components/Footer.astro",
+        "src/lib/rybbit.ts",
+        "public/robots.txt"
+      ],
+      "doneWhen": [
+        "astro build succeeds",
+        "astro check passes",
+        "home page renders header+footer+skip link",
+        "Rybbit script tag reads PUBLIC_ env with fafd29329cd3 fallback",
+        "vercel.json has headers + /analytics/* rewrites",
+        "trailingSlash ignore; SITE_URL = https://www.zacharyguerrero.com"
+      ]
+    },
+    {
+      "id": "S1-libs",
+      "title": "Port pure libs + content collections + tests",
+      "phase": 1,
+      "dependsOn": [
+        "S0-scaffold"
+      ],
+      "parallel": true,
+      "files": [
+        "src/content.config.ts",
+        "src/lib/content.ts",
+        "src/lib/blog-date.ts",
+        "src/lib/blog-filters.ts",
+        "src/lib/blog-outline.ts",
+        "src/lib/homepage-blog.ts",
+        "src/lib/blog-audio.ts",
+        "src/lib/resume-data.ts",
+        "src/lib/schema.ts",
+        "src/lib/__tests__/*",
+        "src/content/work/*",
+        "src/content/blog/*"
+      ],
+      "doneWhen": [
+        "node --test passes all ported tests",
+        "content collections validate 21 work + 7 blog",
+        "getAllWork/getFeaturedWork/getAllPosts parity with Next lib"
+      ]
+    },
+    {
+      "id": "S2-ui-primitives",
+      "title": "DRY shared UI primitives (BackLink, PageContainer, TextLink, Card, MediaFrame, SectionHeading, FormField, Schema, Breadcrumbs, TrackedLink, IconFeature)",
+      "phase": 2,
+      "dependsOn": [
+        "S0-scaffold"
+      ],
+      "parallel": true,
+      "files": [
+        "src/components/ui/*",
+        "src/components/Schema.astro",
+        "src/components/FadeIn.astro",
+        "src/components/AnimatedCounter.astro"
+      ],
+      "doneWhen": [
+        "each primitive renders standalone",
+        "no framer-motion; IO-based reveal + counter",
+        "astro check passes"
+      ]
+    },
+    {
+      "id": "S3-home",
+      "title": "Home page port (/)",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/index.astro",
+        "src/components/home/*"
+      ],
+      "doneWhen": [
+        "home renders all sections",
+        "JSON-LD person/website/profile",
+        "OG image endpoint wired",
+        "build passes"
+      ]
+    },
+    {
+      "id": "S4-projects",
+      "title": "Projects index + [slug] + archive + launchbook + ren",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/projects/*",
+        "src/components/ProjectCard.astro",
+        "src/components/ArchiveProjectCard.astro",
+        "src/components/ProjectBadge.astro",
+        "src/components/ProjectNavigation.astro",
+        "src/components/CaseStudyNavigation.astro"
+      ],
+      "doneWhen": [
+        "all 21 case studies + archive + 2 hand pages render",
+        "breadcrumbs schema",
+        "build passes"
+      ]
+    },
+    {
+      "id": "S5-blog",
+      "title": "Blog index + [slug] + TOC",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/blog/*",
+        "src/components/BlogTableOfContents.astro",
+        "src/components/BlogIndex.astro"
+      ],
+      "doneWhen": [
+        "7 posts render",
+        "TOC works",
+        "build passes"
+      ]
+    },
+    {
+      "id": "S6-static-pages",
+      "title": "About, Process, Consulting, Now, LetsTalk shell, Resume shell, Privacy, 404",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/about.astro",
+        "src/pages/process.astro",
+        "src/pages/consulting.astro",
+        "src/pages/now.astro",
+        "src/pages/lets-talk.astro",
+        "src/pages/resume.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/404.astro"
+      ],
+      "doneWhen": [
+        "all static routes render",
+        "metadata/canonical per page",
+        "build passes"
+      ]
+    },
+    {
+      "id": "S7-islands",
+      "title": "Interactive islands: BlogAudioPlayer + 3 forms (React via @astrojs/react)",
+      "phase": 3,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives",
+        "S3-home",
+        "S5-blog"
+      ],
+      "parallel": false,
+      "files": [
+        "src/components/islands/BlogAudioPlayer.tsx",
+        "src/components/islands/ContactForm.tsx",
+        "src/components/islands/FTEForm.tsx",
+        "src/components/islands/ConsultingForm.tsx"
+      ],
+      "doneWhen": [
+        "audio plays blob chunks",
+        "3 forms POST /api/contact",
+        "build passes"
+      ]
+    },
+    {
+      "id": "S8-api",
+      "title": "API endpoints: contact (Mailgun), resume (react-pdf), featured-work",
+      "phase": 4,
+      "dependsOn": [
+        "S1-libs",
+        "S6-static-pages"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/api/contact.ts",
+        "src/pages/api/resume.ts",
+        "src/pages/api/featured-work.ts"
+      ],
+      "doneWhen": [
+        "contact POST validates + sends via Mailgun",
+        "resume GET returns PDF",
+        "featured-work returns JSON"
+      ]
+    },
+    {
+      "id": "S9-og-sitemap",
+      "title": "OG images (root, projects, project slug), sitemap, robots, JSON-LD page wiring",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives",
+        "S4-projects"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/og/*",
+        "astro.config.ts sitemap",
+        "src/pages/robots.txt.ts"
+      ],
+      "doneWhen": [
+        "3 OG endpoints return PNG",
+        "sitemap lists same URLs as Next",
+        "robots points to sitemap"
+      ]
+    },
+    {
+      "id": "S10-parity",
+      "title": "Parity verification: route diff, headers, SEO, forms, audio, resume, analytics",
+      "phase": 5,
+      "dependsOn": [
+        "S3-home",
+        "S4-projects",
+        "S5-blog",
+        "S6-static-pages",
+        "S7-islands",
+        "S8-api",
+        "S9-og-sitemap"
+      ],
+      "parallel": false,
+      "files": [
+        "docs/astro-parity-report.md"
+      ],
+      "doneWhen": [
+        "all checklist items in plan pass",
+        "diff report shows only intended changes"
+      ]
+    }
+  ],
+  "subagents": [],
+  "summary": {}
+}

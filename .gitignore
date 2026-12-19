@@ -43,3 +43,9 @@ next-env.d.ts
 .omc/
 graphify-out/
 .worktrees/
+
+# Astro migration lives in astro/ (self-contained); started fresh there
+astro/node_modules
+astro/dist
+astro/.astro
+astro/.vercel

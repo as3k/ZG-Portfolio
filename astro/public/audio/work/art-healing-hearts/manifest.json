@@ -1,0 +1,86 @@
+{
+  "slug": "art-healing-hearts",
+  "contentHash": "6b78c93ba613080b",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 883548,
+  "totalDuration": 146.05,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/000.mp3",
+      "bytes": 18957,
+      "duration": 3.05
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/001.mp3",
+      "bytes": 95565,
+      "duration": 15.825
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/002.mp3",
+      "bytes": 100461,
+      "duration": 16.65
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/003.mp3",
+      "bytes": 16221,
+      "duration": 2.6
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/004.mp3",
+      "bytes": 99021,
+      "duration": 16.4
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/005.mp3",
+      "bytes": 137757,
+      "duration": 22.85
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/006.mp3",
+      "bytes": 17949,
+      "duration": 2.9
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/007.mp3",
+      "bytes": 113709,
+      "duration": 18.85
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/008.mp3",
+      "bytes": 89949,
+      "duration": 14.9
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/009.mp3",
+      "bytes": 9597,
+      "duration": 1.5
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/010.mp3",
+      "bytes": 84045,
+      "duration": 13.9
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/art-healing-hearts/011.mp3",
+      "bytes": 100317,
+      "duration": 16.625
+    }
+  ],
+  "provider": "blob"
+}

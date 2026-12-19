@@ -1,0 +1,134 @@
+{
+  "slug": "what-a-rural-isp-taught-me",
+  "contentHash": "34138f889647e3ea",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 1292964,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/000.mp3",
+      "bytes": 96141,
+      "duration": 15.925
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/001.mp3",
+      "bytes": 92685,
+      "duration": 15.35
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/002.mp3",
+      "bytes": 20685,
+      "duration": 3.35
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/003.mp3",
+      "bytes": 18525,
+      "duration": 3
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/004.mp3",
+      "bytes": 69645,
+      "duration": 11.5
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/005.mp3",
+      "bytes": 200541,
+      "duration": 33.325
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/006.mp3",
+      "bytes": 12765,
+      "duration": 2.025
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/007.mp3",
+      "bytes": 23565,
+      "duration": 3.825
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/008.mp3",
+      "bytes": 64461,
+      "duration": 10.65
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/009.mp3",
+      "bytes": 112557,
+      "duration": 18.65
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/010.mp3",
+      "bytes": 93549,
+      "duration": 15.5
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/011.mp3",
+      "bytes": 71949,
+      "duration": 11.9
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/012.mp3",
+      "bytes": 9453,
+      "duration": 1.475
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/013.mp3",
+      "bytes": 42717,
+      "duration": 7.025
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/014.mp3",
+      "bytes": 104061,
+      "duration": 17.25
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/015.mp3",
+      "bytes": 16221,
+      "duration": 2.6
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/016.mp3",
+      "bytes": 49053,
+      "duration": 8.075
+    },
+    {
+      "index": 17,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/017.mp3",
+      "bytes": 88797,
+      "duration": 14.7
+    },
+    {
+      "index": 18,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/018.mp3",
+      "bytes": 85917,
+      "duration": 14.225
+    },
+    {
+      "index": 19,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/what-a-rural-isp-taught-me/019.mp3",
+      "bytes": 19677,
+      "duration": 3.175
+    }
+  ],
+  "totalDuration": 213.525,
+  "provider": "blob"
+}

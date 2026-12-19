@@ -1,0 +1,116 @@
+{
+  "slug": "high-rapid-networks",
+  "contentHash": "e45b1301ee43d639",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 995613,
+  "totalDuration": 164.275,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/000.mp3",
+      "bytes": 9453,
+      "duration": 1.475
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/001.mp3",
+      "bytes": 92109,
+      "duration": 15.25
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/002.mp3",
+      "bytes": 73245,
+      "duration": 12.1
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/003.mp3",
+      "bytes": 54381,
+      "duration": 8.975
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/004.mp3",
+      "bytes": 11325,
+      "duration": 1.8
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/005.mp3",
+      "bytes": 46029,
+      "duration": 7.575
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/006.mp3",
+      "bytes": 115149,
+      "duration": 19.1
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/007.mp3",
+      "bytes": 14637,
+      "duration": 2.35
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/008.mp3",
+      "bytes": 104781,
+      "duration": 17.375
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/009.mp3",
+      "bytes": 59133,
+      "duration": 9.75
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/010.mp3",
+      "bytes": 15789,
+      "duration": 2.525
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/011.mp3",
+      "bytes": 102333,
+      "duration": 16.95
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/012.mp3",
+      "bytes": 63453,
+      "duration": 10.475
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/013.mp3",
+      "bytes": 11901,
+      "duration": 1.875
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/014.mp3",
+      "bytes": 92685,
+      "duration": 15.35
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/015.mp3",
+      "bytes": 100317,
+      "duration": 16.625
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/high-rapid-networks/016.mp3",
+      "bytes": 28893,
+      "duration": 4.725
+    }
+  ],
+  "provider": "blob"
+}

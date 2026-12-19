@@ -1,0 +1,152 @@
+{
+  "slug": "ship-in-code",
+  "contentHash": "2f6cbadb147149d7",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 1503195,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/000.mp3",
+      "bytes": 57693,
+      "duration": 9.525
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/001.mp3",
+      "bytes": 67197,
+      "duration": 11.1
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/002.mp3",
+      "bytes": 84477,
+      "duration": 13.975
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/003.mp3",
+      "bytes": 20253,
+      "duration": 3.275
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/004.mp3",
+      "bytes": 11613,
+      "duration": 1.825958
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/005.mp3",
+      "bytes": 26877,
+      "duration": 4.375
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/006.mp3",
+      "bytes": 139485,
+      "duration": 23.15
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/007.mp3",
+      "bytes": 74109,
+      "duration": 12.25
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/008.mp3",
+      "bytes": 16509,
+      "duration": 2.65
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/009.mp3",
+      "bytes": 43149,
+      "duration": 7.1
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/010.mp3",
+      "bytes": 114717,
+      "duration": 19.025
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/011.mp3",
+      "bytes": 87789,
+      "duration": 14.525
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/012.mp3",
+      "bytes": 112413,
+      "duration": 18.625958
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/013.mp3",
+      "bytes": 10749,
+      "duration": 1.7
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/014.mp3",
+      "bytes": 80301,
+      "duration": 13.275
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/015.mp3",
+      "bytes": 131421,
+      "duration": 21.8
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/016.mp3",
+      "bytes": 92829,
+      "duration": 15.375
+    },
+    {
+      "index": 17,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/017.mp3",
+      "bytes": 14493,
+      "duration": 2.325
+    },
+    {
+      "index": 18,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/018.mp3",
+      "bytes": 56829,
+      "duration": 9.375
+    },
+    {
+      "index": 19,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/019.mp3",
+      "bytes": 73389,
+      "duration": 12.125
+    },
+    {
+      "index": 20,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/020.mp3",
+      "bytes": 62301,
+      "duration": 10.275
+    },
+    {
+      "index": 21,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/021.mp3",
+      "bytes": 108813,
+      "duration": 18.025958
+    },
+    {
+      "index": 22,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/ship-in-code/022.mp3",
+      "bytes": 15789,
+      "duration": 2.525
+    }
+  ],
+  "totalDuration": 248.202874,
+  "provider": "blob"
+}

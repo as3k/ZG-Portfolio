@@ -1,0 +1,6 @@
+---
+type Props = { schema: object | object[] };
+const { schema } = Astro.props;
+const data = Array.isArray(schema) ? schema : [schema];
+---
+{data.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}

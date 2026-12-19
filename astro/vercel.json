@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/analytics/script.js", "destination": "https://stats.zkg.io/api/script.js" },
+    { "source": "/analytics/replay.js", "destination": "https://stats.zkg.io/api/replay.js" },
+    { "source": "/analytics/metrics.js", "destination": "https://stats.zkg.io/api/metrics.js" },
+    { "source": "/analytics/track", "destination": "https://stats.zkg.io/api/track" },
+    { "source": "/analytics/identify", "destination": "https://stats.zkg.io/api/identify" },
+    { "source": "/analytics/session-replay/record/:siteId", "destination": "https://stats.zkg.io/api/session-replay/record/:siteId" },
+    { "source": "/analytics/site/tracking-config/:siteId", "destination": "https://stats.zkg.io/api/site/tracking-config/:siteId" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" }
+      ]
+    }
+  ]
+}

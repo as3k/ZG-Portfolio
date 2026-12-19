@@ -1,0 +1,140 @@
+{
+  "slug": "the-0-6-second-bet",
+  "contentHash": "7534c6a7f3761d91",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 1395441,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/000.mp3",
+      "bytes": 87501,
+      "duration": 14.475
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/001.mp3",
+      "bytes": 57405,
+      "duration": 9.475
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/002.mp3",
+      "bytes": 17085,
+      "duration": 2.75
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/003.mp3",
+      "bytes": 35229,
+      "duration": 5.775
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/004.mp3",
+      "bytes": 107805,
+      "duration": 17.875
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/005.mp3",
+      "bytes": 40989,
+      "duration": 6.725
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/006.mp3",
+      "bytes": 10893,
+      "duration": 1.725
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/007.mp3",
+      "bytes": 39981,
+      "duration": 6.575
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/008.mp3",
+      "bytes": 283485,
+      "duration": 47.15
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/009.mp3",
+      "bytes": 48909,
+      "duration": 8.05
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/010.mp3",
+      "bytes": 13917,
+      "duration": 2.225
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/011.mp3",
+      "bytes": 99597,
+      "duration": 16.5
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/012.mp3",
+      "bytes": 68637,
+      "duration": 11.35
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/013.mp3",
+      "bytes": 92973,
+      "duration": 15.4
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/014.mp3",
+      "bytes": 19821,
+      "duration": 3.2
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/015.mp3",
+      "bytes": 120477,
+      "duration": 19.975
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/016.mp3",
+      "bytes": 62013,
+      "duration": 10.225958
+    },
+    {
+      "index": 17,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/017.mp3",
+      "bytes": 9453,
+      "duration": 1.475
+    },
+    {
+      "index": 18,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/018.mp3",
+      "bytes": 70077,
+      "duration": 11.575
+    },
+    {
+      "index": 19,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/019.mp3",
+      "bytes": 84333,
+      "duration": 13.95
+    },
+    {
+      "index": 20,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-0-6-second-bet/020.mp3",
+      "bytes": 24861,
+      "duration": 4.05
+    }
+  ],
+  "totalDuration": 230.50095799999997,
+  "provider": "blob"
+}

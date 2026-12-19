@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Schema from '../components/Schema.astro';
+import {
+  absoluteUrl,
+  canonicalPath,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+} from '../config';
+import { personSchema, professionalProfileSchema, websiteSchema } from '../lib/schema';
+
+type Props = {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  schema?: object | object[];
+  noindex?: boolean;
+  chrome?: boolean;
+  active?: string;
+  keywords?: string[];
+};
+
+const {
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  ogImage,
+  ogType = 'website',
+  schema,
+  noindex = false,
+  chrome = true,
+  active = '',
+  keywords,
+} = Astro.props;
+
+const path = canonicalPath(Astro.url.pathname);
+const canonical = path === '/' ? `${absoluteUrl('/')}` : absoluteUrl(path);
+const og = ogImage ?? `${absoluteUrl('/og')}`;
+const rybbitSiteId = import.meta.env.PUBLIC_RYBBIT_SITE_ID || 'fafd29329cd3';
+const rybbitScriptUrl = import.meta.env.PUBLIC_RYBBIT_SCRIPT_URL || '/analytics/script.js';
+const schemas = [
+  personSchema,
+  websiteSchema,
+  professionalProfileSchema,
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+];
+---
+<!doctype html>
+<html lang="en" class="text-gray-200">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    <meta name="author" content={SITE_NAME} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <Schema schema={schemas} />
+    {rybbitScriptUrl && (
+      <script is:inline src={rybbitScriptUrl} data-site-id={rybbitSiteId} defer></script>
+    )}
+    <slot name="head" />
+  </head>
+  <body class="antialiased overflow-x-hidden">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-zg-teal focus:text-white focus:rounded-md focus:text-body-1-semibold"
+    >
+      Skip to content
+    </a>
+    <div
+      id="page-shell"
+      class="relative z-50 flex flex-col min-h-screen transition-transform duration-500 origin-center"
+      style="transform-origin: center 50vh;"
+    >
+      {chrome && <Header active={active} />}
+      <main id="main-content" class="flex flex-col flex-1 mt-8 lg:mt-12">
+        <slot />
+      </main>
+      {chrome && <Footer />}
+    </div>
+    <script>
+      import { bindTrackingEvents } from '../lib/rybbit';
+      bindTrackingEvents();
+      // Rybbit first-party script does not run under strict bundlers with `defer` order issues in dev.
+      // Console welcome message mirrors the previous Next layout.
+      console.groupCollapsed('%cZG. terminal', 'font-size: 13px; font-weight: 700; color: #009ba6;');
+      console.log('%cHello, fellow builder.', 'font-size: 13px; color: #f8fafc;');
+      console.log('%cYou found the console. The portfolio is built with Astro, MDX, and an unreasonable respect for edge cases.', 'font-size: 13px; color: #94a3b8;');
+      console.log('%c$ whoami\nZachary Guerrero — Design Engineer / UX Engineer', 'font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #38bdf8;');
+      console.log('%cWant to compare notes? → zack@zkg.io', 'font-size: 13px; font-weight: 600; color: #009ba6;');
+      console.groupEnd();
+    </script>
+  </body>
+</html>

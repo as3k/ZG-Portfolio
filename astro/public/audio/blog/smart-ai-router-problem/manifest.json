@@ -1,0 +1,368 @@
+{
+  "slug": "smart-ai-router-problem",
+  "contentHash": "bc0fede338eaf71c",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 3299343,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/000.mp3",
+      "bytes": 39549,
+      "duration": 6.5
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/001.mp3",
+      "bytes": 23709,
+      "duration": 3.85
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/002.mp3",
+      "bytes": 74541,
+      "duration": 12.325
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/003.mp3",
+      "bytes": 17661,
+      "duration": 2.85
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/004.mp3",
+      "bytes": 75693,
+      "duration": 12.525
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/005.mp3",
+      "bytes": 79149,
+      "duration": 13.1
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/006.mp3",
+      "bytes": 36957,
+      "duration": 6.05
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/007.mp3",
+      "bytes": 20685,
+      "duration": 3.35
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/008.mp3",
+      "bytes": 64749,
+      "duration": 10.7
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/009.mp3",
+      "bytes": 11325,
+      "duration": 1.8
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/010.mp3",
+      "bytes": 100893,
+      "duration": 16.725
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/011.mp3",
+      "bytes": 21261,
+      "duration": 3.45
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/012.mp3",
+      "bytes": 167565,
+      "duration": 27.825
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/013.mp3",
+      "bytes": 79581,
+      "duration": 13.175
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/014.mp3",
+      "bytes": 80589,
+      "duration": 13.325
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/015.mp3",
+      "bytes": 100173,
+      "duration": 16.6
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/016.mp3",
+      "bytes": 35661,
+      "duration": 5.85
+    },
+    {
+      "index": 17,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/017.mp3",
+      "bytes": 9165,
+      "duration": 1.425
+    },
+    {
+      "index": 18,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/018.mp3",
+      "bytes": 29757,
+      "duration": 4.85
+    },
+    {
+      "index": 19,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/019.mp3",
+      "bytes": 89517,
+      "duration": 14.825
+    },
+    {
+      "index": 20,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/020.mp3",
+      "bytes": 26445,
+      "duration": 4.3
+    },
+    {
+      "index": 21,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/021.mp3",
+      "bytes": 44589,
+      "duration": 7.325
+    },
+    {
+      "index": 22,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/022.mp3",
+      "bytes": 64173,
+      "duration": 10.6
+    },
+    {
+      "index": 23,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/023.mp3",
+      "bytes": 33933,
+      "duration": 5.55
+    },
+    {
+      "index": 24,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/024.mp3",
+      "bytes": 14061,
+      "duration": 2.25
+    },
+    {
+      "index": 25,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/025.mp3",
+      "bytes": 17661,
+      "duration": 2.85
+    },
+    {
+      "index": 26,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/026.mp3",
+      "bytes": 74541,
+      "duration": 12.325
+    },
+    {
+      "index": 27,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/027.mp3",
+      "bytes": 22845,
+      "duration": 3.7
+    },
+    {
+      "index": 28,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/028.mp3",
+      "bytes": 98445,
+      "duration": 16.3
+    },
+    {
+      "index": 29,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/029.mp3",
+      "bytes": 80013,
+      "duration": 13.225958
+    },
+    {
+      "index": 30,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/030.mp3",
+      "bytes": 56253,
+      "duration": 9.275
+    },
+    {
+      "index": 31,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/031.mp3",
+      "bytes": 15357,
+      "duration": 2.45
+    },
+    {
+      "index": 32,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/032.mp3",
+      "bytes": 30477,
+      "duration": 4.975
+    },
+    {
+      "index": 33,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/033.mp3",
+      "bytes": 71949,
+      "duration": 11.9
+    },
+    {
+      "index": 34,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/034.mp3",
+      "bytes": 22845,
+      "duration": 3.7
+    },
+    {
+      "index": 35,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/035.mp3",
+      "bytes": 11613,
+      "duration": 1.825958
+    },
+    {
+      "index": 36,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/036.mp3",
+      "bytes": 119757,
+      "duration": 19.85
+    },
+    {
+      "index": 37,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/037.mp3",
+      "bytes": 11901,
+      "duration": 1.875
+    },
+    {
+      "index": 38,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/038.mp3",
+      "bytes": 22557,
+      "duration": 3.65
+    },
+    {
+      "index": 39,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/039.mp3",
+      "bytes": 19101,
+      "duration": 3.075
+    },
+    {
+      "index": 40,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/040.mp3",
+      "bytes": 61437,
+      "duration": 10.15
+    },
+    {
+      "index": 41,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/041.mp3",
+      "bytes": 22125,
+      "duration": 3.6
+    },
+    {
+      "index": 42,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/042.mp3",
+      "bytes": 32493,
+      "duration": 5.325
+    },
+    {
+      "index": 43,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/043.mp3",
+      "bytes": 89661,
+      "duration": 14.85
+    },
+    {
+      "index": 44,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/044.mp3",
+      "bytes": 88509,
+      "duration": 14.65
+    },
+    {
+      "index": 45,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/045.mp3",
+      "bytes": 94125,
+      "duration": 15.6
+    },
+    {
+      "index": 46,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/046.mp3",
+      "bytes": 155613,
+      "duration": 25.825958
+    },
+    {
+      "index": 47,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/047.mp3",
+      "bytes": 126093,
+      "duration": 20.925
+    },
+    {
+      "index": 48,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/048.mp3",
+      "bytes": 69933,
+      "duration": 11.55
+    },
+    {
+      "index": 49,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/049.mp3",
+      "bytes": 11901,
+      "duration": 1.875
+    },
+    {
+      "index": 50,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/050.mp3",
+      "bytes": 44733,
+      "duration": 7.35
+    },
+    {
+      "index": 51,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/051.mp3",
+      "bytes": 169725,
+      "duration": 28.2
+    },
+    {
+      "index": 52,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/052.mp3",
+      "bytes": 46893,
+      "duration": 7.725
+    },
+    {
+      "index": 53,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/053.mp3",
+      "bytes": 10173,
+      "duration": 1.6
+    },
+    {
+      "index": 54,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/054.mp3",
+      "bytes": 61005,
+      "duration": 10.075
+    },
+    {
+      "index": 55,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/055.mp3",
+      "bytes": 24429,
+      "duration": 3.975
+    },
+    {
+      "index": 56,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/056.mp3",
+      "bytes": 114861,
+      "duration": 19.05
+    },
+    {
+      "index": 57,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/057.mp3",
+      "bytes": 20973,
+      "duration": 3.4
+    },
+    {
+      "index": 58,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/smart-ai-router-problem/058.mp3",
+      "bytes": 37965,
+      "duration": 6.225
+    }
+  ],
+  "totalDuration": 544.052874,
+  "provider": "blob"
+}

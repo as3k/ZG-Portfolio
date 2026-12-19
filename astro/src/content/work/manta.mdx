@@ -1,0 +1,54 @@
+---
+title: "MANTA: A Secure and Memorable Passphrase Generator"
+slug: "manta"
+client: "Personal Project"
+year: 2021
+featured: false
+order: 7
+excerpt: "A browser extension for generating memorable passphrases locally, without sending the generated phrase over the network."
+category: "Personal Project"
+tags: ["Chrome Extension", "Interaction Design", "Privacy", "Personal Project"]
+heroImage: "/images/projects/manta/Manta-Featured-Image.webp"
+images:
+  - "/images/projects/manta/manta-sketches.webp"
+  - "/images/projects/manta/Manta-Featured-Image.webp"
+metrics:
+  - label: "Chrome Web Store Rating"
+    value: "5.0 from 1 rating"
+    type: "rating"
+  - label: "Generation"
+    value: "Local, no runtime network requests"
+    type: "qualitative"
+  - label: "UX"
+    value: "One click, copy, done"
+    type: "qualitative"
+colors:
+  primary: "#1A1A1A"
+  accent: "#4A90E2"
+technologies: ["Chrome Extension API", "JavaScript", "npm"]
+roles: ["Product Designer", "Chrome Extension Developer"]
+links:
+  chromeStore: "https://chromewebstore.google.com/detail/manta-passpharase-generat/fajmkhjbfpdiajdkjepebibjpdnkjlfc"
+seo:
+  metaTitle: "MANTA - Secure Passphrase Generator | Zachary Guerrero"
+  metaDescription: "Personal project: Chrome extension for generating secure, memorable passphrases locally, with no runtime network requests."
+  keywords: ["Chrome extension", "password security", "passphrase generator", "product design", "local generation"]
+---
+
+## A passphrase generator for the awkward moments
+
+Random strings can be excellent credentials, but they are difficult to read, type, or communicate when manual entry is unavoidable. Manta is a small Chrome extension for generating memorable passphrases with one interaction: open it, copy a phrase, and use it where needed.
+
+The design goal was not to claim a universal strength threshold. It was to make a better password practice easy to reach for people who need a phrase they can handle manually.
+
+## Local generation by design
+
+Manta generates passphrases entirely inside the extension. It makes no runtime network requests and does not depend on an external API or backend service to produce a phrase. That was deliberate: generated credentials should not need to leave the application to work.
+
+The interface stays small on purpose. A phrase is ready immediately, and a person can copy it or generate another. There is no configuration flow to get through before the main task.
+
+## A small, shipped utility
+
+The live Chrome Web Store listing shows a 5.0 rating from one rating. That is a useful signal that the extension is published and working, but not broad validation. Manta remains a small supporting project that demonstrates an interaction model, local-first privacy judgment, and a clear engineering boundary.
+
+[Chrome Web Store →](https://chromewebstore.google.com/detail/manta-passpharase-generat/fajmkhjbfpdiajdkjepebibjpdnkjlfc)
