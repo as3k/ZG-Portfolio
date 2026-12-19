@@ -114,6 +114,14 @@ saying it, rewrite it.
 
 > I design and build. The thing I hand over is the thing that ships.
 
+## Editor pass
+
+Run the project command `/voice:edit` (`.claude/commands/voice/edit.md`) on any
+page or section before shipping. It reads this doc, asks three questions per
+block (would I say it out loud / would I yawn / is there a specific detail in
+the opening), rewrites the boring parts without changing facts, then runs
+`npm test` and `npm run check`.
+
 ## Enforced by tests
 
 `tests/voice.test.ts` scans reader-facing prose (Astro pages, React components,
