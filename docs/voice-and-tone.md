@@ -114,8 +114,25 @@ saying it, rewrite it.
 
 > I design and build. The thing I hand over is the thing that ships.
 
+## Enforced by tests
+
+`tests/voice.test.ts` scans reader-facing prose (Astro pages, React components,
+MDX content) for the mechanical red flags:
+
+- em dashes
+- third-person self-reference (`Zachary's`, `his brain`, `used by Zachary`,
+  `How Zachary Guerrero` in prose)
+- banned corporate language (`leverage`, `synergy`, `best-in-class`,
+  `cutting-edge`, `robust solutions`, `stakeholder alignment`)
+
+It runs as part of `npm test`. Titles, alt text, and metadata are exempt
+because they describe the site or page, not the voice.
+
+The test only catches mechanical slips. Judgment calls (is it specific? does
+the opening carry the piece? does it sound like a person talking?) still need
+the litmus test and a read aloud.
+
 ## Where this doc lives
 
-- `docs/voice-and-tone.md` (this file)
-- Any copy change should be checked against the red-flag list and the litmus
-  test.
+- `docs/voice-and-tone.md` (this file); linked from `AGENTS.md` and
+  `CLAUDE.md` conventions.

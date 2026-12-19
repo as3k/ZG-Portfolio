@@ -8,7 +8,7 @@ Guidance for working in this repository (Astro portfolio).
 - `npm run build` – create production build
 - `npm run preview` – serve built app locally
 - `npm run check` – Astro type/content check (`astro check`)
-- `npm test` – Node test runner (`tests/*.test.ts`, `src/lib/__tests__/*.test.mjs`)
+- `npm test` – Node test runner (`tests/*.test.ts`, `src/lib/__tests__/*.test.mjs`, `scripts/blog-audio.test.mjs`); includes the voice guard
 - `npm run lint` – Biome checks (recommended before PRs)
 
 ## Architecture
@@ -42,6 +42,8 @@ Personal portfolio site built with Astro 7, React islands, and Tailwind CSS v4, 
 - Analytics: Rybbit is loaded once in `Layout.astro` from `PUBLIC_RYBBIT_SCRIPT_URL` / `PUBLIC_RYBBIT_SITE_ID`, with fallback site id `fafd29329cd3` and `/analytics/script.js`.
 
 ### Conventions
+
+- **Voice:** reader-facing copy follows `docs/voice-and-tone.md` — first person, plain-spoken, specific, opinionated. No em dashes, no corporate language, no third-person self-reference. `tests/voice.test.ts` enforces this in CI; run `npm test` after copy changes.
 
 - JavaScript/TypeScript + Astro components; 2-space indentation, consistent semicolons.
 - Components and files PascalCase; hooks/helpers camelCase.
