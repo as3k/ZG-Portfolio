@@ -1,24 +1,10 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
-  "formatter": {
-    "enabled": false
-  },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true
-    }
-  },
+  "formatter": { "enabled": false },
+  "linter": { "enabled": true, "rules": { "recommended": true } },
   "files": {
     "ignoreUnknown": true,
-    "includes": [
-      "src/**/*.{js,jsx,ts,tsx}",
-      "*.js",
-      "*.mjs",
-      "biome.json",
-      "!**/.next",
-      "!**/node_modules",
-      "!**/.vercel"
-    ]
-  }
+    "includes": ["src/**/*.{js,jsx,ts,tsx}", "tests/**/*.{js,ts}", "!**/dist", "!**/.astro", "!**/node_modules", "!**/.vercel", "!**/reference", "!**/graphify-out", "!**/docs", "!**/.worktrees", "!**/.claude", "!**/.omc", "!**/.omo", "!**/.opencode"]
+  },
+  "overrides": [{ "includes": ["src/**/*.astro"], "linter": { "enabled": false } }]
 }

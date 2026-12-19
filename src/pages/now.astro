@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/ui/FadeIn.astro';
+import { absoluteUrl } from '../config';
+import { createBreadcrumbSchema } from '../lib/schema';
+
+const title = 'Now | Zachary Guerrero';
+const description = 'What Zachary Guerrero is working on right now.';
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: absoluteUrl('/') },
+  { name: 'Now', url: absoluteUrl('/now') },
+]);
+---
+
+<Layout title={title} description={description} ogType="website" active="/now" schema={breadcrumbSchema}>
+  <div class="container mx-auto px-4 my-12 lg:my-16">
+    <div class="max-w-3xl mx-auto">
+      <FadeIn>
+        <header class="mb-12">
+          <h1 class="text-heading-1-bold text-white mb-2">Now</h1>
+          <p class="text-microcopy-1 text-gray-400">Updated December 19, 2026 from Riverside, California</p>
+        </header>
+      </FadeIn>
+
+      <FadeIn delay={100}>
+        <section class="mb-12">
+          <h2 class="text-heading-5-semibold text-white mb-4">Building</h2>
+          <p class="text-body-1 text-gray-400 mb-6">
+            Local service websites. Programmatic site builds of 170+ pages, designed so local
+            services get found, trusted, and chosen. See
+            <a href="https://pestassassinco.com" target="_blank" rel="noopener noreferrer" class="text-zg-teal hover:text-zg-coral transition-colors" data-track-event="external_link_click" data-track-props='{{"destination":"pestassassinco","location":"now_page"}}'>pestassassinco.com</a>
+            for an example.
+          </p>
+          <p class="text-body-1 text-gray-400 mb-6">
+            I'm a member of BNI Riverside TC chapter. That's where I met Nathan, the owner of
+            Pest Assassin.
+          </p>
+          <p class="text-body-1 text-gray-400 mb-6">
+            Splash Cards at Member Splash. Check-In 2.0. Ren and LaunchBook are paused.
+          </p>
+        </section>
+      </FadeIn>
+
+      <FadeIn delay={200}>
+        <section class="mb-12">
+          <h2 class="text-heading-5-semibold text-white mb-4">How I Work</h2>
+          <p class="text-body-1 text-gray-400 mb-6">
+            I carry features across research, interaction design, implementation, launch, and iteration while working with the people closest to the product and system. AI helps with repetitive work, but product judgment and technical review remain human responsibilities.
+          </p>
+        </section>
+      </FadeIn>
+
+      <FadeIn delay={300}>
+        <section class="mb-12">
+          <h2 class="text-heading-5-semibold text-white mb-4">Looking</h2>
+          <p class="text-body-1 text-gray-400 mb-6">
+            Design Engineer and UX Engineer roles where product design and implementation stay
+            closely connected. Also open to consulting engagements that need a product-focused
+            full-stack rebuild. Remote or SoCal hybrid.
+          </p>
+          <p class="text-body-1 text-gray-400 mb-6">
+            Also working with home services businesses whose website isn't doing enough for them.
+            Your site should be an always-on employee promoting you on Google: the only long-term
+            advertising that doesn't charge per click. I build sites for lasting findability with
+            search engines and AI tools, plus Google Business Profile work to strengthen how you
+            show up in local search.
+          </p>
+        </section>
+      </FadeIn>
+
+      <FadeIn delay={400}>
+        <section class="mb-12">
+          <h2 class="text-heading-5-semibold text-white mb-4">Using</h2>
+          <p class="text-body-1 text-gray-400 mb-6">
+            Astro is my primary tool for sites. It's faster, produces a better result, and can have
+            a CMS behind it when a project needs one. Most pages are JSON- or MDX-based. Also Neovim
+            (always tweaking), React, Vue, Python, Docker, Vercel, Cloudflare, AWS, Figma, Obsidian.
+            Way too much coffee.
+          </p>
+        </section>
+      </FadeIn>
+
+      <FadeIn delay={500}>
+        <section class="text-center pt-8 border-t border-gray-800">
+          <p class="text-microcopy-1 text-gray-400 mb-4">
+            This is a
+            <a
+              href="https://nownownow.com/about"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-zg-teal hover:text-zg-coral transition-colors"
+              data-track-event="external_link_click"
+              data-track-props='{"destination":"nownownow","location":"now_page"}'
+            >
+              /now page</a>. Updated monthly-ish.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="/about" class="text-zg-teal hover:text-zg-coral transition-colors text-body-1-semibold">About Me</a>
+            <a href="/projects" class="text-zg-teal hover:text-zg-coral transition-colors text-body-1-semibold">My Work</a>
+            <a href="/process" class="text-zg-teal hover:text-zg-coral transition-colors text-body-1-semibold">My Process</a>
+          </div>
+        </section>
+      </FadeIn>
+    </div>
+  </div>
+</Layout>

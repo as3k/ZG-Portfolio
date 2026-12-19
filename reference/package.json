@@ -1,0 +1,44 @@
+{
+  "name": "zg-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "audio:generate": "node scripts/generate-blog-audio.mjs",
+    "audio:generate:work": "node scripts/generate-blog-audio.mjs --work",
+    "audio:migrate:blob": "node scripts/migrate-audio-to-blob.mjs",
+    "audio:migrate:blob:work": "node scripts/migrate-audio-to-blob.mjs --work",
+    "prebuild": "tsx scripts/generate-resume-pdf.tsx",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check ."
+  },
+  "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@react-pdf/renderer": "^4.3.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "@tailwindcss/typography": "^0.5.15",
+    "@vercel/blob": "^2.0.0",
+    "@vercel/og": "^0.8.6",
+    "form-data": "^4.0.0",
+    "framer-motion": "^12.23.26",
+    "gray-matter": "^4.0.3",
+    "mailgun.js": "^10.2.3",
+    "next": "^16.0.10",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "@types/node": "25.0.3",
+    "@types/react": "19.2.7",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -8,7 +8,7 @@ export const resumeData = {
   website: "zacharyguerrero.com",
   websiteHref: "https://zacharyguerrero.com",
 
-  summary: `Design Engineer and UX Engineer with 10+ years across enterprise SaaS, insurance, and membership platforms. I work where product design and implementation overlap: framing workflows, designing interactions, building interfaces, and staying involved through launch. At Member Splash, I have shipped payment capabilities, redesigned member check-in, and improved the developer environment while working with Customer Success, support, and engineering. I work in React, Vue, Next.js, Python, and PHP. I ship with an AI-orchestrated development workflow: an orchestrator directing specialized subagents, with human review gates at every stage.`,
+  summary: `Design Engineer and UX Engineer with 10+ years across enterprise SaaS, insurance, and membership platforms. I work where product design and implementation overlap: framing workflows, designing interactions, building interfaces, and staying involved through launch. At Member Splash, I have shipped payment capabilities, redesigned member check-in, and improved the developer environment while working with Customer Success, support, and engineering. I work in React, Vue, Next.js, Python, and PHP. I work with AI agents on research, build, and QA, with my review as the gate before anything ships.`,
 
   skills: [
     // Design
@@ -29,7 +29,7 @@ export const resumeData = {
     "CI/CD & Deployment Pipelines",
     // Delivery
     "End to End Product Ownership",
-    "Agentic AI Development (Claude Code, orchestrator + specialized subagent workflows, Vercel AI Gateway model routing)",
+    "Agentic AI Development (Claude Code, specialized subagent workflows, Vercel AI Gateway model routing)",
   ],
 
   experience: [
@@ -56,7 +56,7 @@ export const resumeData = {
         "Built and shipped booking systems and automation flows for service providers. Intake forms, payment collection, reminder sequences, and lead routing.",
         "Designed and built Lift, the hosting and security infrastructure serving all B&F client sites. Audited and remediated vulnerabilities across 20+ properties.",
         "Serve approximately 10 ongoing clients as a solo consultancy.",
-        "Designed and built hemettowing.com using an AI-orchestrated workflow (orchestrator directing specialized subagents with human review gates); the site ranks on page 1 for 'emergency towing hemet' (September 2026).",
+        "Designed and built hemettowing.com with a team of AI agents I directed and reviewed; the site ranks on page 1 for 'emergency towing hemet' (September 2026).",
       ],
     },
     {
