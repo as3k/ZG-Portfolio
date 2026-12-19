@@ -318,7 +318,10 @@
         "Rybbit script tag reads PUBLIC_ env with fafd29329cd3 fallback",
         "vercel.json has headers + /analytics/* rewrites",
         "trailingSlash ignore; SITE_URL = https://www.zacharyguerrero.com"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:14:27Z",
+      "finishedAt": "2026-12-19T09:16:04Z",
+      "minutes": 1.6
     },
     {
       "id": "S3-home",
@@ -338,7 +341,10 @@
         "JSON-LD person/website/profile",
         "OG image endpoint wired",
         "build passes"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
     },
     {
       "id": "S4-projects",
@@ -361,7 +367,10 @@
         "all 21 case studies + archive + 2 hand pages render",
         "breadcrumbs schema",
         "build passes"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
     },
     {
       "id": "S5-blog",
@@ -381,7 +390,10 @@
         "7 posts render",
         "TOC works",
         "build passes"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
     },
     {
       "id": "S6-static-pages",
@@ -406,7 +418,10 @@
         "all static routes render",
         "metadata/canonical per page",
         "build passes"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
     },
     {
       "id": "S7-islands",
@@ -429,7 +444,10 @@
         "audio plays blob chunks",
         "3 forms POST /api/contact",
         "build passes"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:28:41Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.6
     },
     {
       "id": "S8-api",
@@ -449,7 +467,10 @@
         "contact POST validates + sends via Mailgun",
         "resume GET returns PDF",
         "featured-work returns JSON"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:28:41Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.6
     },
     {
       "id": "S9-og-sitemap",
@@ -470,7 +491,10 @@
         "3 OG endpoints return PNG",
         "sitemap lists same URLs as Next",
         "robots points to sitemap"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:28:41Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.6
     },
     {
       "id": "S10-parity",
@@ -492,13 +516,103 @@
       "doneWhen": [
         "all checklist items in plan pass",
         "diff report shows only intended changes"
-      ]
+      ],
+      "startedAt": "2026-12-19T09:31:21Z",
+      "finishedAt": "2026-12-19T09:33:41Z",
+      "minutes": 2.3
     }
   ],
-  "subagents": [],
+  "subagents": [
+    {
+      "slice": "S1-libs",
+      "runId": "del_mxu7kdxg_a05t",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:22:13Z",
+      "finishedAt": "2026-12-19T09:24:49Z",
+      "minutes": 2.6
+    },
+    {
+      "slice": "S2-ui-primitives",
+      "runId": "del_mxu7kmot_uk15",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:22:13Z",
+      "finishedAt": "2026-12-19T09:24:49Z",
+      "minutes": 2.6
+    },
+    {
+      "slice": "S3-home",
+      "runId": "del_mxu7o8le_52ma",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S4-projects",
+      "runId": "del_mxu7odxx_6b1s",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S5-blog",
+      "runId": "del_mxu7owjj_2hxu",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S6-static-pages",
+      "runId": "del_mxu7p2qp_xbgs",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S7-islands",
+      "runId": "del_mxu7t6io_dk6q",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:29:08Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.2
+    },
+    {
+      "slice": "S8-api",
+      "runId": "del_mxu7td9k_ixvl",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:29:08Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.2
+    },
+    {
+      "slice": "S9-og-sitemap",
+      "runId": "del_mxu7tiln_melt",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:29:08Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.2
+    },
+    {
+      "slice": "S10-parity",
+      "runId": "del_mxu7wj1c_h7si",
+      "agent": "reviewer",
+      "startedAt": "2026-12-19T09:31:28Z",
+      "finishedAt": "2026-12-19T09:33:41Z",
+      "minutes": 2.2
+    }
+  ],
   "summary": {
     "done": true,
+    "startedAt": "2026-12-19T09:10:17Z",
     "finishedAt": "2026-12-19T09:33:41Z",
-    "startedAt": "2026-12-19T09:14:27Z"
+    "totalMinutes": 23.4,
+    "subagentMinutes": 25.6,
+    "subagents": 10,
+    "tests": "26 pass / 0 fail",
+    "build": "54 pages + 3 api routes",
+    "astroCheck": "0 errors"
   }
 }
