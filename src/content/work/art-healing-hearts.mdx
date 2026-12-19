@@ -38,22 +38,22 @@ seo:
 
 Art Healing Hearts had a WordPress site compromised shortly before a scheduled appearance on *The Morning Blend* in Las Vegas. The appearance would send people to the organization’s website, and that site needed to accept donations before the segment aired.
 
-The job was not a broad redesign exercise. In six days, I needed to replace the site, move the public URL away from the old server, forward existing paths, make the donation flow work, and clear the Google spam warning visible on the homepage.
+This was not a redesign. In six days I had to replace the site, move the public URL off the old server, forward old paths, make the donation flow work, and clear the Google spam warning on the homepage.
 
 ## The launch constraint shaped the product
 
-The replacement focused on the information a visitor arriving from television needed: what Art Healing Hearts does and how to donate. I designed and built a focused, single-page experience with the organization’s real imagery and a direct donation path.
+The replacement carried what a visitor from TV needed: what Art Healing Hearts does and how to donate. I designed and built a single page with the organization’s real imagery and one direct donation path.
 
-I built the replacement in Next.js and hosted it on Vercel. Stripe handled donations. There was no CMS or public administrative layer, which removed the CMS and plugin dependency layer from the old WordPress setup. That reduced the externally exposed application surface; it was not a claim that the new site was immune to compromise.
+I built it in Next.js and hosted it on Vercel. Stripe handled donations. No CMS, no admin layer, so the plugin surface that got the old site compromised was gone. That shrinks the exposed surface. It does not make the site immune to anything.
 
 ## Migration, remediation, and testing
 
-I personally handled the replacement build, URL migration, forwarding, launch testing, and Google remediation. The homepage warning was removed before launch. Some legacy malicious URLs remained indexed, but they did not affect the replacement site or its public donation path.
+I did the build, the URL migration, the forwarding, the launch testing, and the Google remediation myself. The homepage warning came off before launch. Some legacy malicious URLs stayed in the index, but they never touched the replacement site or the donation path.
 
 The Stripe donation flow passed test payments before the television appearance. That made the launch condition concrete: people arriving from the segment could complete a donation rather than encounter an unavailable or untrusted site.
 
 ## Outcome
 
-Stripe data showed a substantial donation spike around the television appearance. Afterward, donations settled to roughly one or two small gifts per month, with no continued promotional campaign behind the site.
+Stripe showed a real donation spike around the appearance. Afterward it settled to one or two small gifts a month, with no campaign running behind it.
 
-This is a smaller project, but it is a good example of design engineering under a fixed deadline: focus the visitor journey, build the experience, move the production domain safely, validate the payment path, and resolve the issue that could keep people from reaching it.
+Small project, but a clean example of design engineering under a hard deadline: focus the visitor path, build the page, move the domain without breaking anything, test the payment, fix the thing that would keep people from giving.

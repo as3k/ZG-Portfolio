@@ -10,38 +10,38 @@ readingTime: "8 min"
 
 When I start a feature, I try not to open Figma.
 
-Not because screens are unimportant. I just know how easy it is to make an unresolved problem look finished. A polished screen gives everyone something to react to, even when nobody has agreed on what the system actually needs to do.
+Not because screens are unimportant. It is that a polished screen makes an unresolved problem look finished. Everyone reacts to it, even when nobody has agreed on what the system actually needs to do.
 
 I would rather start with the mess.
 
-Recently, I designed a rebuild of Member Splash's member-data import tool. The opportunity was to make it easier for organizations to bring in the files they already have, instead of asking them to reshape everything before they can get started. An onboarding specialist had been carrying a lot of the judgment manually, using spreadsheets, experience, and emerging tools to help people through the process.
+Recently I designed a rebuild of Member Splash's member-data import tool. Organizations already have their data in a file; the tool should take that file instead of making them reshape it first. An onboarding specialist had been carrying most of the judgment by hand: spreadsheets, experience, whatever tools were around.
 
-The obvious brief was “make importing easier.” The useful brief was more specific: let people start with what they already have, handle the parts the system can understand, and only ask for human judgment when it is actually needed.
+The obvious brief was "make importing easier." The useful brief was narrower: start with what people already have, let the system handle what it can understand, and ask for human judgment only where it is actually needed.
 
-That distinction is where feature design begins for me.
+That gap is where feature design starts for me.
 
 ## Start with the person carrying the problem
 
-I began with an interview with an onboarding specialist who supports people through imports. I was looking for the moments where a person had to compensate manually, and where the product could take on more of that work.
+I started with an interview with an onboarding specialist who walks people through imports. I wanted the moments where a person had to compensate by hand, and where the product could take over.
 
-The interview gave me a much better map of the problem than a generic request for “a smarter importer.” Some issues were mechanical, like inconsistent formatting. Some were structural, like several pieces of information being combined into one field. Others were semantic. A column might have a name, but what did that name actually mean to the organization using it?
+That gave me a far better map than "a smarter importer" would have. Some problems were mechanical: inconsistent formatting. Some were structural: two pieces of information crammed into one field. Some were semantic: a column has a name, but what does that name mean to this organization?
 
-Those categories matter because they call for different behavior. A formatting issue can be fixed. A combined field can be split as a suggestion, but should be shown for confirmation. An ambiguous value may need a short question in plain language.
+The three need different behavior. A formatting problem can be fixed. A combined field can be split, but the split should be shown for confirmation. An ambiguous value may need one short question in plain language.
 
-If I treat all three as the same kind of validation error, I end up asking the user to solve problems the system should have solved, while hiding the problems that really do need their judgment.
+Treat all three as the same validation error and I ask the user to solve what the system should have solved, while hiding the problems that really need them.
 
-I also wrote down the behavior around the data, not just the data itself. Many of the people doing this work are volunteers. They are fitting it into a night after work or a spare twenty minutes. They may not read every instruction. They may feel compelled to fill an optional field. They may close the tab if the tool stops them too many times.
+I wrote down the behavior around the data too, not just the data. A lot of the people doing this work are volunteers. They fit it into a night after work or a spare twenty minutes. They do not read every instruction. They fill an optional field because it is there. They close the tab if the tool stops them too often.
 
-That became the real design brief: assume limited time, limited technical confidence, and incomplete information.
+That became the real brief: limited time, limited technical confidence, incomplete information.
 
 ## Split the problem before designing the interface
 
-At first, the import problem looked like one large automation problem. Once I spent time with it, I saw two different jobs:
+At first the import problem looked like one big automation problem. After time with it, I saw two jobs:
 
 1. Understand what each piece of incoming data represents.
 2. Decide whether each value is valid, repairable, or ambiguous.
 
-That separation changed the shape of the work. Instead of designing one giant “smart import” moment, I could design a sequence that gradually reduced uncertainty:
+That split changed the shape of the work. Instead of one giant "smart import" moment, I designed a sequence that reduced uncertainty step by step:
 
 - Start with the file the organization already has.
 - Help the person clarify what the columns mean.
@@ -51,31 +51,31 @@ That separation changed the shape of the work. Instead of designing one giant �
 - Ask focused questions only where interpretation is required.
 - Give the person one clear review point before completion.
 
-I also stopped thinking of AI as one universal solution. Some decisions have a known set of possible answers and should use a constrained mechanism. Other decisions need a conversational explanation or a question. Those are different jobs.
+I also stopped treating AI as one universal solution. Some decisions have a known set of answers and should use a constrained mechanism. Others need a conversation or a question. Different jobs.
 
-I didn't want to use the same tool for every problem just because the feature contained the word “AI.” That feels obvious now, but it was useful to write down early.
+I did not want the same tool for every problem just because the feature had the word "AI" in it. That feels obvious now. It was useful to write down early.
 
-The same principle applies to the interface. If a problem has a safe rule, the interface should not turn it into a question. If it needs human judgment, the interface should not pretend that a confidence number can replace it.
+Same for the interface. If a problem has a safe rule, do not turn it into a question. If it needs judgment, do not pretend a confidence number can replace it.
 
 ## Make ambiguity visible before it spreads
 
-The most important design risk was not a failed validation. It was an ambiguous success.
+The most important risk was not a failed validation. It was an ambiguous success.
 
-If an incoming category did not match an organization's existing configuration, the system needed a clearer way to help the person resolve that difference. Otherwise, the resulting records could become harder to interpret later. The redesign made that decision explicit before the rest of the review began.
+If an incoming category did not match the organization's configuration, the system needed a clearer way for the person to resolve the difference. Otherwise the records get harder to interpret later. The redesign made that choice explicit before the rest of the review began.
 
-This is the kind of decision that can feel like implementation detail until you look at it from the person's side. From their perspective, they are not configuring a data model. They are trying to answer a simple question: “What should this value mean here?”
+That kind of decision feels like implementation detail until you look at it from the person's side. They are not configuring a data model. They are answering one question: "What should this value mean here?"
 
-That's the job of the interface. Surface the choice at the point where it can prevent downstream confusion.
+That is the interface's job. Surface the choice where it can prevent confusion downstream.
 
-The same thinking shaped required information. Details needed to create a usable record are required. Helpful-but-incomplete details are not. A missing value should not be disguised as a precise value just to make a form look complete.
+The same thinking shaped required fields. What is needed for a usable record is required. Helpful-but-incomplete details are not. A missing value should not be disguised as a precise one just so the form looks done.
 
-If the system can generate a safe answer, generate it. If the information is genuinely optional, make the empty state look intentional. I don't want people inventing data because the interface made an empty field feel like a failure.
+If the system can generate a safe answer, generate it. If the information is genuinely optional, make the empty state look intentional. Nobody should invent data because the interface made an empty field feel like a failure.
 
 ## Prototype the decisions, not just the happy path
 
-I built an interactive prototype that covered the full journey: starting with a file, clarifying its meaning, reviewing the results, completing the work, and deciding what happened afterward. I wanted it to be specific enough that engineering could challenge the state model, not just react to the visual direction.
+I built an interactive prototype that covered the whole flow: start with a file, clarify its meaning, review the results, finish, and decide what happens after. I wanted it specific enough that engineering could challenge the state model, not just react to the visuals.
 
-I can't share the prototype screens or process-flow diagrams publicly because they contain confidential product and operational details. The examples here describe the design reasoning and review process rather than reproducing those private artifacts.
+I cannot share the prototype screens or flow diagrams: confidential product and operational details. The examples here describe the reasoning, not the private artifacts.
 
 The most useful part of the prototype was not the visual polish. It was making consequences visible. Automatic fixes showed what the file said and what the system would use. Ambiguous values became a short queue of questions. An “I don't know, just handle it” answer gave the person a safe way forward instead of a dead end.
 

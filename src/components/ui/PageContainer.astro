@@ -1,0 +1,16 @@
+---
+interface Props {
+  as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav';
+  size?: 'default' | 'wide' | 'prose';
+  class?: string;
+}
+
+const { as: Tag = 'section', size = 'default', class: className } = Astro.props;
+
+const sizeClass =
+  size === 'wide' ? 'max-w-7xl' : size === 'prose' ? 'max-w-3xl' : 'max-w-6xl';
+---
+
+<Tag class:list={['mx-auto px-4', sizeClass, className]}>
+  <slot />
+</Tag>

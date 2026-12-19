@@ -1,0 +1,618 @@
+{
+  "project": "zgportfolio-astro-migration",
+  "branch": "feat/astro-migration",
+  "startedAt": "2026-12-19T09:10:17Z",
+  "events": [
+    {
+      "at": "2026-12-19T09:10:17Z",
+      "type": "build_start",
+      "detail": "slice planning started"
+    },
+    {
+      "at": "2026-12-19T09:14:27Z",
+      "type": "decision",
+      "detail": "trailingSlash 'never' + build.format 'directory' (no-slash canonicals, matches prod /about/ 308 -> /about)"
+    },
+    {
+      "at": "2026-12-19T09:14:27Z",
+      "type": "slice_start",
+      "slice": "S0-scaffold"
+    },
+    {
+      "at": "2026-12-19T09:16:04Z",
+      "type": "slice_finish",
+      "slice": "S0-scaffold",
+      "detail": "astro build OK, npm test 13/13 pass, commit a1f47b0"
+    },
+    {
+      "at": "2026-12-19T09:21:50Z",
+      "type": "decision",
+      "detail": "Astro build lives in self-contained astro/ subfolder; Next app at root untouched as reference/rollback until cutover"
+    },
+    {
+      "at": "2026-12-19T09:21:50Z",
+      "type": "slice_start",
+      "slice": "S0-scaffold",
+      "detail": "restarted in astro/ subfolder"
+    },
+    {
+      "at": "2026-12-19T09:21:50Z",
+      "type": "slice_finish",
+      "slice": "S0-scaffold",
+      "detail": "in astro/: build OK, 13/13 tests, commit"
+    },
+    {
+      "at": "2026-12-19T09:21:55Z",
+      "type": "slice_start",
+      "slice": "S1-libs"
+    },
+    {
+      "at": "2026-12-19T09:21:55Z",
+      "type": "slice_start",
+      "slice": "S2-ui-primitives"
+    },
+    {
+      "at": "2026-12-19T09:22:13Z",
+      "type": "subagent_start",
+      "slice": "S1-libs",
+      "runId": "del_mxu7kdxg_a05t",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:22:13Z",
+      "type": "subagent_start",
+      "slice": "S2-ui-primitives",
+      "runId": "del_mxu7kmot_uk15",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "subagent_finish",
+      "slice": "S1-libs",
+      "runId": "del_mxu7kdxg_a05t",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "subagent_finish",
+      "slice": "S2-ui-primitives",
+      "runId": "del_mxu7kmot_uk15",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "slice_finish",
+      "slice": "S1-libs",
+      "detail": "15/15 tests, build OK, content collections validate 14 work + 7 blog"
+    },
+    {
+      "at": "2026-12-19T09:24:49Z",
+      "type": "slice_finish",
+      "slice": "S2-ui-primitives",
+      "detail": "12 primitives, astro check 0 errors after QA fixes, build OK"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S3-home"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S4-projects"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S5-blog"
+    },
+    {
+      "at": "2026-12-19T09:24:53Z",
+      "type": "slice_start",
+      "slice": "S6-static-pages"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S3-home",
+      "runId": "del_mxu7o8le_52ma",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S4-projects",
+      "runId": "del_mxu7odxx_6b1s",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S5-blog",
+      "runId": "del_mxu7owjj_2hxu",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:25:41Z",
+      "type": "subagent_start",
+      "slice": "S6-static-pages",
+      "runId": "del_mxu7p2qp_xbgs",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S3-home",
+      "runId": "del_mxu7o8le_52ma",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S3-home",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S4-projects",
+      "runId": "del_mxu7odxx_6b1s",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S4-projects",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S5-blog",
+      "runId": "del_mxu7owjj_2hxu",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S5-blog",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "subagent_finish",
+      "slice": "S6-static-pages",
+      "runId": "del_mxu7p2qp_xbgs",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:28:34Z",
+      "type": "slice_finish",
+      "slice": "S6-static-pages",
+      "detail": "build 54 pages, astro check 0 errors, 15/15 tests"
+    },
+    {
+      "at": "2026-12-19T09:28:41Z",
+      "type": "slice_start",
+      "slice": "S7-islands"
+    },
+    {
+      "at": "2026-12-19T09:28:41Z",
+      "type": "slice_start",
+      "slice": "S8-api"
+    },
+    {
+      "at": "2026-12-19T09:28:41Z",
+      "type": "slice_start",
+      "slice": "S9-og-sitemap"
+    },
+    {
+      "at": "2026-12-19T09:29:08Z",
+      "type": "subagent_start",
+      "slice": "S7-islands",
+      "runId": "del_mxu7t6io_dk6q",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:29:08Z",
+      "type": "subagent_start",
+      "slice": "S8-api",
+      "runId": "del_mxu7td9k_ixvl",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:29:08Z",
+      "type": "subagent_start",
+      "slice": "S9-og-sitemap",
+      "runId": "del_mxu7tiln_melt",
+      "agent": "worker"
+    },
+    {
+      "at": "2026-12-19T09:31:19Z",
+      "type": "subagent_finish",
+      "slice": "S7-islands",
+      "runId": "del_mxu7t6io_dk6q",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:31:19Z",
+      "type": "slice_finish",
+      "slice": "S7-islands"
+    },
+    {
+      "at": "2026-12-19T09:31:19Z",
+      "type": "subagent_finish",
+      "slice": "S8-api",
+      "runId": "del_mxu7td9k_ixvl",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:31:19Z",
+      "type": "slice_finish",
+      "slice": "S8-api"
+    },
+    {
+      "at": "2026-12-19T09:31:19Z",
+      "type": "subagent_finish",
+      "slice": "S9-og-sitemap",
+      "runId": "del_mxu7tiln_melt",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:31:19Z",
+      "type": "slice_finish",
+      "slice": "S9-og-sitemap"
+    },
+    {
+      "at": "2026-12-19T09:31:21Z",
+      "type": "slice_start",
+      "slice": "S10-parity"
+    },
+    {
+      "at": "2026-12-19T09:31:28Z",
+      "type": "subagent_start",
+      "slice": "S10-parity",
+      "runId": "del_mxu7wj1c_h7si",
+      "agent": "reviewer"
+    },
+    {
+      "at": "2026-12-19T09:33:41Z",
+      "type": "subagent_finish",
+      "slice": "S10-parity",
+      "runId": "del_mxu7wj1c_h7si",
+      "exit": 0
+    },
+    {
+      "at": "2026-12-19T09:33:41Z",
+      "type": "slice_finish",
+      "slice": "S10-parity",
+      "detail": "P0 none; fixed P1 breadcrumb apex + blog audio position; P2 404 canonical + /og content-type"
+    }
+  ],
+  "slices": [
+    {
+      "id": "S0-scaffold",
+      "title": "Astro scaffold + config + Tailwind v4 theme + env plumbing",
+      "phase": 0,
+      "dependsOn": [],
+      "parallel": false,
+      "files": [
+        "package.json",
+        "astro.config.ts",
+        "tsconfig.json",
+        "src/config.ts",
+        "src/styles/global.css",
+        "vercel.json",
+        ".gitignore",
+        "src/layouts/Layout.astro",
+        "src/pages/index.astro",
+        "src/components/Header.astro",
+        "src/components/Footer.astro",
+        "src/lib/rybbit.ts",
+        "public/robots.txt"
+      ],
+      "doneWhen": [
+        "astro build succeeds",
+        "astro check passes",
+        "home page renders header+footer+skip link",
+        "Rybbit script tag reads PUBLIC_ env with fafd29329cd3 fallback",
+        "vercel.json has headers + /analytics/* rewrites",
+        "trailingSlash ignore; SITE_URL = https://www.zacharyguerrero.com"
+      ],
+      "startedAt": "2026-12-19T09:14:27Z",
+      "finishedAt": "2026-12-19T09:16:04Z",
+      "minutes": 1.6
+    },
+    {
+      "id": "S3-home",
+      "title": "Home page port (/)",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/index.astro",
+        "src/components/home/*"
+      ],
+      "doneWhen": [
+        "home renders all sections",
+        "JSON-LD person/website/profile",
+        "OG image endpoint wired",
+        "build passes"
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
+    },
+    {
+      "id": "S4-projects",
+      "title": "Projects index + [slug] + archive + launchbook + ren",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/projects/*",
+        "src/components/ProjectCard.astro",
+        "src/components/ArchiveProjectCard.astro",
+        "src/components/ProjectBadge.astro",
+        "src/components/ProjectNavigation.astro",
+        "src/components/CaseStudyNavigation.astro"
+      ],
+      "doneWhen": [
+        "all 21 case studies + archive + 2 hand pages render",
+        "breadcrumbs schema",
+        "build passes"
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
+    },
+    {
+      "id": "S5-blog",
+      "title": "Blog index + [slug] + TOC",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/blog/*",
+        "src/components/BlogTableOfContents.astro",
+        "src/components/BlogIndex.astro"
+      ],
+      "doneWhen": [
+        "7 posts render",
+        "TOC works",
+        "build passes"
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
+    },
+    {
+      "id": "S6-static-pages",
+      "title": "About, Process, Consulting, Now, LetsTalk shell, Resume shell, Privacy, 404",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/about.astro",
+        "src/pages/process.astro",
+        "src/pages/consulting.astro",
+        "src/pages/now.astro",
+        "src/pages/lets-talk.astro",
+        "src/pages/resume.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/404.astro"
+      ],
+      "doneWhen": [
+        "all static routes render",
+        "metadata/canonical per page",
+        "build passes"
+      ],
+      "startedAt": "2026-12-19T09:24:53Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 3.7
+    },
+    {
+      "id": "S7-islands",
+      "title": "Interactive islands: BlogAudioPlayer + 3 forms (React via @astrojs/react)",
+      "phase": 3,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives",
+        "S3-home",
+        "S5-blog"
+      ],
+      "parallel": false,
+      "files": [
+        "src/components/islands/BlogAudioPlayer.tsx",
+        "src/components/islands/ContactForm.tsx",
+        "src/components/islands/FTEForm.tsx",
+        "src/components/islands/ConsultingForm.tsx"
+      ],
+      "doneWhen": [
+        "audio plays blob chunks",
+        "3 forms POST /api/contact",
+        "build passes"
+      ],
+      "startedAt": "2026-12-19T09:28:41Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.6
+    },
+    {
+      "id": "S8-api",
+      "title": "API endpoints: contact (Mailgun), resume (react-pdf), featured-work",
+      "phase": 4,
+      "dependsOn": [
+        "S1-libs",
+        "S6-static-pages"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/api/contact.ts",
+        "src/pages/api/resume.ts",
+        "src/pages/api/featured-work.ts"
+      ],
+      "doneWhen": [
+        "contact POST validates + sends via Mailgun",
+        "resume GET returns PDF",
+        "featured-work returns JSON"
+      ],
+      "startedAt": "2026-12-19T09:28:41Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.6
+    },
+    {
+      "id": "S9-og-sitemap",
+      "title": "OG images (root, projects, project slug), sitemap, robots, JSON-LD page wiring",
+      "phase": 2,
+      "dependsOn": [
+        "S1-libs",
+        "S2-ui-primitives",
+        "S4-projects"
+      ],
+      "parallel": true,
+      "files": [
+        "src/pages/og/*",
+        "astro.config.ts sitemap",
+        "src/pages/robots.txt.ts"
+      ],
+      "doneWhen": [
+        "3 OG endpoints return PNG",
+        "sitemap lists same URLs as Next",
+        "robots points to sitemap"
+      ],
+      "startedAt": "2026-12-19T09:28:41Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.6
+    },
+    {
+      "id": "S10-parity",
+      "title": "Parity verification: route diff, headers, SEO, forms, audio, resume, analytics",
+      "phase": 5,
+      "dependsOn": [
+        "S3-home",
+        "S4-projects",
+        "S5-blog",
+        "S6-static-pages",
+        "S7-islands",
+        "S8-api",
+        "S9-og-sitemap"
+      ],
+      "parallel": false,
+      "files": [
+        "docs/astro-parity-report.md"
+      ],
+      "doneWhen": [
+        "all checklist items in plan pass",
+        "diff report shows only intended changes"
+      ],
+      "startedAt": "2026-12-19T09:31:21Z",
+      "finishedAt": "2026-12-19T09:33:41Z",
+      "minutes": 2.3
+    }
+  ],
+  "subagents": [
+    {
+      "slice": "S1-libs",
+      "runId": "del_mxu7kdxg_a05t",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:22:13Z",
+      "finishedAt": "2026-12-19T09:24:49Z",
+      "minutes": 2.6
+    },
+    {
+      "slice": "S2-ui-primitives",
+      "runId": "del_mxu7kmot_uk15",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:22:13Z",
+      "finishedAt": "2026-12-19T09:24:49Z",
+      "minutes": 2.6
+    },
+    {
+      "slice": "S3-home",
+      "runId": "del_mxu7o8le_52ma",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S4-projects",
+      "runId": "del_mxu7odxx_6b1s",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S5-blog",
+      "runId": "del_mxu7owjj_2hxu",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S6-static-pages",
+      "runId": "del_mxu7p2qp_xbgs",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:25:41Z",
+      "finishedAt": "2026-12-19T09:28:34Z",
+      "minutes": 2.9
+    },
+    {
+      "slice": "S7-islands",
+      "runId": "del_mxu7t6io_dk6q",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:29:08Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.2
+    },
+    {
+      "slice": "S8-api",
+      "runId": "del_mxu7td9k_ixvl",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:29:08Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.2
+    },
+    {
+      "slice": "S9-og-sitemap",
+      "runId": "del_mxu7tiln_melt",
+      "agent": "worker",
+      "startedAt": "2026-12-19T09:29:08Z",
+      "finishedAt": "2026-12-19T09:31:19Z",
+      "minutes": 2.2
+    },
+    {
+      "slice": "S10-parity",
+      "runId": "del_mxu7wj1c_h7si",
+      "agent": "reviewer",
+      "startedAt": "2026-12-19T09:31:28Z",
+      "finishedAt": "2026-12-19T09:33:41Z",
+      "minutes": 2.2
+    }
+  ],
+  "summary": {
+    "done": true,
+    "startedAt": "2026-12-19T09:10:17Z",
+    "finishedAt": "2026-12-19T09:33:41Z",
+    "totalMinutes": 23.4,
+    "subagentMinutes": 25.6,
+    "subagents": 10,
+    "tests": "26 pass / 0 fail",
+    "build": "54 pages + 3 api routes",
+    "astroCheck": "0 errors"
+  }
+}

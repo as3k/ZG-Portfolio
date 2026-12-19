@@ -1,0 +1,95 @@
+---
+const year = new Date().getFullYear();
+const navLinks = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/process', label: 'Process' },
+  { href: '/resume', label: 'Resume' },
+  { href: '/lets-talk', label: 'Contact' },
+];
+---
+<footer class="mt-24 lg:mt-32 pt-12 pb-8 border-t border-gray-800">
+  <div class="container mx-auto px-4 flex flex-col items-center gap-8">
+    <div class="grid w-full justify-items-center gap-8 md:grid-cols-2 md:justify-items-start lg:flex lg:items-center lg:justify-between">
+      <div class="flex items-center gap-3 md:col-span-2 lg:col-auto">
+        <span class="text-heading-4-bold text-white">ZG<span class="text-zg-teal">.</span></span>
+        <div>
+          <p class="text-body-1-semibold text-white">Zachary Guerrero</p>
+          <p class="text-microcopy-1 text-gray-400">Design Engineer · UX Engineer</p>
+        </div>
+      </div>
+
+      <div class="flex w-full flex-col gap-6 md:col-span-2 md:gap-8 md:border-t md:border-gray-800 md:pt-6 lg:col-auto lg:w-auto lg:flex-row lg:flex-nowrap lg:items-center lg:gap-10 lg:border-t-0 lg:pt-0">
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-microcopy-1 md:justify-start" aria-label="Footer navigation">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="text-gray-400 hover:text-zg-teal transition-colors"
+              data-track-event="footer_nav_click"
+              data-track-props={JSON.stringify({ destination: link.label })}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-3 text-microcopy-1 md:justify-start">
+          <a
+            href="https://linkedin.com/in/zacharyafguerrero"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-zg-teal transition-colors"
+            data-track-event="external_link_click"
+            data-track-props='{"destination":"linkedin","location":"footer"}'
+          >
+            LinkedIn
+          </a>
+          <a
+            href="mailto:zack@zkg.io"
+            class="text-gray-400 hover:text-zg-teal transition-colors"
+            data-track-event="external_link_click"
+            data-track-props='{"destination":"email","location":"footer"}'
+          >
+            Email
+          </a>
+          <a
+            href="/api/resume"
+            class="text-gray-400 hover:text-zg-teal transition-colors"
+            data-track-event="resume_download_click"
+            data-track-props='{"location":"footer","format":"pdf"}'
+          >
+            Download Resume
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-center text-microcopy-2 text-gray-400">
+      <p>&copy; {year} Zachary Guerrero</p>
+      <span aria-hidden="true">•</span>
+      <span>Based in California</span>
+      <span aria-hidden="true">•</span>
+      <span>Open to remote roles</span>
+      <span aria-hidden="true">•</span>
+      <a
+        href="https://www.beetleandfrog.com/"
+        class="hover:text-zg-teal transition-colors"
+        data-track-event="external_link_click"
+        data-track-props='{"destination":"beetle-and-frog","location":"footer"}'
+      >
+        Portfolio by Beetle & Frog
+      </a>
+      <span aria-hidden="true">•</span>
+      <a href="/privacy-policy" class="hover:text-zg-teal transition-colors">Privacy Policy</a>
+    </div>
+  </div>
+  <a
+    href="https://www.thelosangelesseo.company/"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="The Los Angeles SEO Company"
+    class="text-[8px] leading-none text-gray-600 hover:text-zg-teal transition-colors"
+  >
+    LA SEO
+  </a>
+</footer>

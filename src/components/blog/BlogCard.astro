@@ -1,0 +1,105 @@
+---
+/**
+ * Blog post card used on the blog index. Ports the old Next `PostCard` from
+ * `src/components/BlogIndex.js`: linked card with hero image, tag/date/reading
+ * time meta row, title, excerpt, and a "Read article" affordance. The first
+ * post renders as a wide featured card spanning both grid columns.
+ *
+ * Click tracking uses `data-track-event`/`data-track-props`, bound globally by
+ * `Layout.astro`.
+ */
+import { formatBlogDate } from '../../lib/blog-date';
+
+interface Props {
+  post: {
+    slug: string;
+    meta: {
+      title: string;
+      excerpt: string;
+      heroImage: string;
+      tags?: string[];
+      date: string;
+      readingTime: string;
+    };
+  };
+  featured?: boolean;
+  location?: string;
+}
+
+const { post, featured = false, location = 'blog_index' } = Astro.props;
+const { slug, meta } = post;
+const href = `/blog/${slug}`;
+const trackProps = JSON.stringify({ post_slug: slug, location });
+const primaryTag = meta.tags?.[0] || 'notes';
+---
+
+{
+  featured ? (
+    <article class="group overflow-hidden rounded-lg border border-gray-800 bg-zg-dark-0 md:col-span-2">
+      <a href={href} class="block aspect-16/10 overflow-hidden" data-track-event="blog_post_click" data-track-props={trackProps}>
+        <img
+          src={meta.heroImage}
+          alt={`Cover art for ${meta.title}`}
+          width="1080"
+          height="675"
+          loading="eager"
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      </a>
+      <div class="p-7 sm:p-9 lg:p-10">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-microcopy-2 text-gray-400">
+          <span class="text-zg-teal">{primaryTag}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={meta.date}>{formatBlogDate(meta.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{meta.readingTime}</span>
+        </div>
+        <h2 class="mt-4 text-heading-3-bold text-white transition-colors duration-300 group-hover:text-zg-teal">
+          <a href={href}>{meta.title}</a>
+        </h2>
+        <p class="mt-4 text-body-2 text-gray-400">{meta.excerpt}</p>
+        <a
+          href={href}
+          class="mt-6 inline-flex w-fit items-center gap-2 text-body-2-semibold text-zg-teal hover:text-zg-teal-light"
+          data-track-event="blog_post_click"
+          data-track-props={trackProps}
+        >
+          Read article <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  ) : (
+    <article class="group overflow-hidden rounded-lg border border-gray-800 bg-zg-dark-0">
+      <a href={href} class="block" data-track-event="blog_post_click" data-track-props={trackProps}>
+        <div class="aspect-16/10 overflow-hidden bg-zg-dark-0">
+          <img
+            src={meta.heroImage}
+            alt={`Cover art for ${meta.title}`}
+            width="1080"
+            height="675"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="p-6 sm:p-7">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-microcopy-2 text-gray-400">
+            <span class="text-zg-teal">{primaryTag}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={meta.date}>{formatBlogDate(meta.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{meta.readingTime}</span>
+          </div>
+          <h2 class="mt-3 text-heading-5-semibold text-white transition-colors duration-300 group-hover:text-zg-teal">
+            {meta.title}
+          </h2>
+          <p class="mt-3 text-body-2 text-gray-400">{meta.excerpt}</p>
+          <span class="mt-5 inline-flex items-center gap-2 text-body-2-semibold text-zg-teal">
+            Read article <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      </a>
+    </article>
+  )
+}

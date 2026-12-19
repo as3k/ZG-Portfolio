@@ -1,0 +1,356 @@
+{
+  "slug": "how-i-run-feature-design",
+  "contentHash": "42e38b84e7018423",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 4629573,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/000.mp3",
+      "bytes": 21549,
+      "duration": 3.5
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/001.mp3",
+      "bytes": 86349,
+      "duration": 14.3
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/002.mp3",
+      "bytes": 13917,
+      "duration": 2.225
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/003.mp3",
+      "bytes": 146973,
+      "duration": 24.4
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/004.mp3",
+      "bytes": 86205,
+      "duration": 14.275
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/005.mp3",
+      "bytes": 22845,
+      "duration": 3.7
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/006.mp3",
+      "bytes": 16941,
+      "duration": 2.725
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/007.mp3",
+      "bytes": 76125,
+      "duration": 12.6
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/008.mp3",
+      "bytes": 132573,
+      "duration": 22
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/009.mp3",
+      "bytes": 92973,
+      "duration": 15.4
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/010.mp3",
+      "bytes": 71229,
+      "duration": 11.775
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/011.mp3",
+      "bytes": 123933,
+      "duration": 20.55
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/012.mp3",
+      "bytes": 47613,
+      "duration": 7.825958
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/013.mp3",
+      "bytes": 19677,
+      "duration": 3.175
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/014.mp3",
+      "bytes": 48621,
+      "duration": 8
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/015.mp3",
+      "bytes": 49917,
+      "duration": 8.225
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/016.mp3",
+      "bytes": 64317,
+      "duration": 10.625
+    },
+    {
+      "index": 17,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/017.mp3",
+      "bytes": 142797,
+      "duration": 23.7
+    },
+    {
+      "index": 18,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/018.mp3",
+      "bytes": 97005,
+      "duration": 16.075
+    },
+    {
+      "index": 19,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/019.mp3",
+      "bytes": 62733,
+      "duration": 10.35
+    },
+    {
+      "index": 20,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/020.mp3",
+      "bytes": 84045,
+      "duration": 13.9
+    },
+    {
+      "index": 21,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/021.mp3",
+      "bytes": 17661,
+      "duration": 2.85
+    },
+    {
+      "index": 22,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/022.mp3",
+      "bytes": 37389,
+      "duration": 6.125
+    },
+    {
+      "index": 23,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/023.mp3",
+      "bytes": 116733,
+      "duration": 19.35
+    },
+    {
+      "index": 24,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/024.mp3",
+      "bytes": 90093,
+      "duration": 14.925
+    },
+    {
+      "index": 25,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/025.mp3",
+      "bytes": 41277,
+      "duration": 6.775
+    },
+    {
+      "index": 26,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/026.mp3",
+      "bytes": 94701,
+      "duration": 15.675
+    },
+    {
+      "index": 27,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/027.mp3",
+      "bytes": 89085,
+      "duration": 14.75
+    },
+    {
+      "index": 28,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/028.mp3",
+      "bytes": 20685,
+      "duration": 3.35
+    },
+    {
+      "index": 29,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/029.mp3",
+      "bytes": 113277,
+      "duration": 18.775
+    },
+    {
+      "index": 30,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/030.mp3",
+      "bytes": 101181,
+      "duration": 16.775
+    },
+    {
+      "index": 31,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/031.mp3",
+      "bytes": 122781,
+      "duration": 20.375
+    },
+    {
+      "index": 32,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/032.mp3",
+      "bytes": 130701,
+      "duration": 21.675
+    },
+    {
+      "index": 33,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/033.mp3",
+      "bytes": 34509,
+      "duration": 5.65
+    },
+    {
+      "index": 34,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/034.mp3",
+      "bytes": 169293,
+      "duration": 28.125
+    },
+    {
+      "index": 35,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/035.mp3",
+      "bytes": 76845,
+      "duration": 12.7
+    },
+    {
+      "index": 36,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/036.mp3",
+      "bytes": 67485,
+      "duration": 11.15
+    },
+    {
+      "index": 37,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/037.mp3",
+      "bytes": 15933,
+      "duration": 2.55
+    },
+    {
+      "index": 38,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/038.mp3",
+      "bytes": 94989,
+      "duration": 15.725
+    },
+    {
+      "index": 39,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/039.mp3",
+      "bytes": 117453,
+      "duration": 19.475
+    },
+    {
+      "index": 40,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/040.mp3",
+      "bytes": 18957,
+      "duration": 3.05
+    },
+    {
+      "index": 41,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/041.mp3",
+      "bytes": 425757,
+      "duration": 70.85
+    },
+    {
+      "index": 42,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/042.mp3",
+      "bytes": 143373,
+      "duration": 23.8
+    },
+    {
+      "index": 43,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/043.mp3",
+      "bytes": 66765,
+      "duration": 11.025
+    },
+    {
+      "index": 44,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/044.mp3",
+      "bytes": 21117,
+      "duration": 3.425
+    },
+    {
+      "index": 45,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/045.mp3",
+      "bytes": 47757,
+      "duration": 7.85
+    },
+    {
+      "index": 46,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/046.mp3",
+      "bytes": 96285,
+      "duration": 15.95
+    },
+    {
+      "index": 47,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/047.mp3",
+      "bytes": 117597,
+      "duration": 19.5
+    },
+    {
+      "index": 48,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/048.mp3",
+      "bytes": 43437,
+      "duration": 7.15
+    },
+    {
+      "index": 49,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/049.mp3",
+      "bytes": 16077,
+      "duration": 2.575
+    },
+    {
+      "index": 50,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/050.mp3",
+      "bytes": 61725,
+      "duration": 10.2
+    },
+    {
+      "index": 51,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/051.mp3",
+      "bytes": 129261,
+      "duration": 21.45
+    },
+    {
+      "index": 52,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/052.mp3",
+      "bytes": 17373,
+      "duration": 2.8
+    },
+    {
+      "index": 53,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/053.mp3",
+      "bytes": 152013,
+      "duration": 25.225958
+    },
+    {
+      "index": 54,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/054.mp3",
+      "bytes": 46029,
+      "duration": 7.575
+    },
+    {
+      "index": 55,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/055.mp3",
+      "bytes": 115725,
+      "duration": 19.2
+    },
+    {
+      "index": 56,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/how-i-run-feature-design/056.mp3",
+      "bytes": 49917,
+      "duration": 8.225
+    }
+  ],
+  "totalDuration": 765.9519160000001,
+  "provider": "blob"
+}

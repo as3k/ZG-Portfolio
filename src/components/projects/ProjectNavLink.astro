@@ -1,0 +1,28 @@
+---
+/**
+ * Previous/next project navigation tile. Ports `ProjectNavLink` from the old
+ * Next `src/components/ProjectNavigation.js`, with Rybbit tracking via
+ * `data-track-*` attributes (bound by `Layout.astro`).
+ */
+interface Props {
+  href: string;
+  direction: 'previous' | 'next';
+  fromProject: string;
+  toProject: string;
+}
+
+const { href, direction, fromProject, toProject } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group p-4 rounded-lg bg-zg-dark-0 hover:bg-zg-dark-1 transition-colors"
+  data-track-event="project_navigation_click"
+  data-track-props={JSON.stringify({
+    direction,
+    from_project: fromProject,
+    to_project: toProject,
+  })}
+>
+  <slot />
+</a>

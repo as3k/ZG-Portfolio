@@ -1,0 +1,199 @@
+---
+/**
+ * Blog post page. Ports the old Next `src/app/blog/[slug]/page.js`: hero
+ * (back link, meta, title, excerpt, cover, tags/links), MDX article with
+ * table of contents (mobile disclosure + sticky desktop aside), and
+ * prev/next + "All Posts" footer. Article JSON-LD is defined locally —
+ * `src/lib/schema.ts` has no blog-posting helper.
+ */
+import Layout from '../../layouts/Layout.astro';
+import BlogHero from '../../components/blog/BlogHero.astro';
+import BlogTableOfContents from '../../components/blog/BlogTableOfContents.astro';
+import BlogAudioPlayer from '../../components/islands/BlogAudioPlayer';
+import { getAllPosts } from '../../lib/content-astro';
+import { getBlogAudioManifest } from '../../lib/blog-audio.js';
+import { extractBlogHeadings } from '../../lib/blog-outline';
+import { createBreadcrumbSchema } from '../../lib/schema';
+import { SITE_NAME, absoluteUrl } from '../../config';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      prevPost: index > 0 ? posts[index - 1] : null,
+      nextPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { slug, meta, content } = post;
+const audioManifest = getBlogAudioManifest(slug);
+const headings = extractBlogHeadings(content);
+
+// Render the MDX body through the content layer; the lib item only carries
+// the raw body, so look the entry back up by slug.
+const entry = (await getCollection('blog')).find(
+  (candidate) => candidate.data.slug === slug || candidate.id === slug,
+);
+if (!entry) throw new Error(`Blog entry not found for slug: ${slug}`);
+const { Content } = await render(entry);
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: absoluteUrl('/') },
+  { name: 'Blog', url: absoluteUrl('/blog') },
+  { name: meta.title, url: absoluteUrl(`/blog/${slug}`) },
+]);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': absoluteUrl(`/blog/${slug}`),
+  headline: meta.title,
+  description: meta.excerpt,
+  author: { '@type': 'Person', name: SITE_NAME },
+  datePublished: meta.date,
+  publisher: { '@type': 'Person', name: SITE_NAME },
+  image: meta.heroImage ? absoluteUrl(meta.heroImage) : undefined,
+};
+---
+
+<Layout
+  title={`${meta.title} | ${SITE_NAME}`}
+  description={meta.excerpt}
+  ogImage={meta.heroImage}
+  ogType="article"
+  active="/blog"
+  schema={[articleSchema, breadcrumbSchema]}
+>
+  <BlogHero meta={meta}>
+    {audioManifest && (
+      <div slot="after-header" class="mx-auto mb-10 max-w-5xl">
+        <BlogAudioPlayer client:visible manifest={audioManifest} contentType="blog" slug={slug} />
+      </div>
+    )}
+  </BlogHero>
+
+  <div>
+    <BlogTableOfContents headings={headings} variant="mobile" />
+
+    <div class="mx-auto max-w-6xl xl:grid xl:grid-cols-[minmax(0,42rem)_10rem] xl:justify-center xl:gap-10">
+      <article
+        class="prose prose-invert max-w-none
+          prose-headings:font-semibold prose-headings:text-white
+          prose-h2:mb-4 prose-h2:mt-10 prose-h2:text-2xl prose-h2:lg:text-3xl
+          prose-h3:mb-3 prose-h3:mt-8 prose-h3:text-xl
+          prose-p:mb-5 prose-p:text-base prose-p:leading-relaxed prose-p:text-gray-400 prose-p:lg:text-lg
+          prose-strong:font-semibold prose-strong:text-white
+          prose-a:text-zg-teal prose-a:no-underline hover:prose-a:underline
+          prose-ul:mb-5 prose-ul:text-gray-400
+          prose-ol:mb-5 prose-ol:text-gray-400
+          prose-li:text-base prose-li:lg:text-lg
+          prose-blockquote:my-8 prose-blockquote:border-l-zg-teal prose-blockquote:pl-5 prose-blockquote:text-lg prose-blockquote:italic prose-blockquote:text-gray-300
+          prose-code:rounded prose-code:bg-zg-dark-0 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:text-zg-teal
+          prose-pre:mb-5 prose-pre:rounded-lg prose-pre:bg-zg-dark-0 prose-pre:p-4
+          prose-hr:my-10 prose-hr:border-gray-700"
+      >
+        <Content />
+      </article>
+
+      <BlogTableOfContents headings={headings} variant="desktop" />
+    </div>
+  </div>
+
+  <footer class="mx-auto mt-16 max-w-6xl border-t border-gray-800 px-5 pt-8 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      {
+        nextPost ? (
+          <a href={`/blog/${nextPost.slug}`} class="group text-left">
+            <span class="mb-1 block text-microcopy-2 text-gray-400">Next Post</span>
+            <span class="text-body-1-semibold text-white transition-colors group-hover:text-zg-teal">
+              {nextPost.meta.title}
+            </span>
+          </a>
+        ) : (
+          <div />
+        )
+      }
+      {
+        prevPost && (
+          <a href={`/blog/${prevPost.slug}`} class="group text-left md:text-right">
+            <span class="mb-1 block text-microcopy-2 text-gray-400">Previous Post</span>
+            <span class="text-body-1-semibold text-white transition-colors group-hover:text-zg-teal">
+              {prevPost.meta.title}
+            </span>
+          </a>
+        )
+      }
+    </div>
+
+    <div class="mt-12 pb-12 text-center">
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-2 text-body-1-semibold text-zg-teal transition-colors hover:text-zg-coral"
+        data-track-event="blog_back_to_index"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        All Posts
+      </a>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* Custom MDX element classes from the old `MDXComponents.js`, applied via
+     CSS since Astro MDX renders raw elements without a component map. */
+  article :global(h1) {
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    font-size: 2.25rem;
+    line-height: 115%;
+    font-weight: 800;
+  }
+  article :global(h2) {
+    scroll-margin-top: 8rem;
+  }
+  article :global(h3) {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.4375rem;
+    line-height: 150%;
+    font-weight: 800;
+  }
+  article :global(h4) {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 150%;
+    font-weight: 800;
+  }
+  article :global(em) {
+    color: var(--color-gray-300, #d1d5db);
+  }
+  article :global(a) {
+    text-decoration-line: underline;
+  }
+  article :global(ul) {
+    list-style: disc inside;
+  }
+  article :global(ol) {
+    list-style: decimal inside;
+  }
+  article :global(ul > li),
+  article :global(ol > li) {
+    margin-top: 0.5rem;
+  }
+  article :global(img) {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 0.5rem;
+    width: 100%;
+    height: auto;
+  }
+</style>

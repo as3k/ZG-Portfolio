@@ -1,0 +1,19 @@
+---
+interface Props {
+  as?: 'div' | 'section' | 'article' | 'aside' | 'li';
+  class?: string;
+  hover?: boolean;
+}
+
+const { as: Tag = 'div', class: className, hover = false } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    'rounded-xl border border-gray-800 bg-zg-dark-1/60 p-6',
+    hover && 'hover:border-zg-teal/60 transition-colors',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

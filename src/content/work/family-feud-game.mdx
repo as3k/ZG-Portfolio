@@ -39,7 +39,7 @@ technologies: ["Vite", "React", "InstantDB", "Real-Time Database", "Mobile-First
 roles: ["Product Designer", "Full-Stack Developer", "UX Designer"]
 links:
   demo: "https://family-feud-demo.vercel.app"
-  github: "https://github.com/yourusername/family-feud"
+  github: "https://github.com/as3k/family-feud"
 seo:
   metaTitle: "Family Feud Game - Real-Time Multiplayer | Zachary Guerrero"
   metaDescription: "Weekend project: Built a browser-based Family Feud game with real-time sync, mobile buzzers, and live scoreboard. 20+ players, zero issues."
@@ -60,7 +60,7 @@ The physical board game version had issues:
 - Buzzing in was unfair (whoever sat closest won)
 - The host fumbled through answer cards
 
-I needed to design something that worked for a live party—no room for confusion or technical failures with 20+ people watching.
+I needed to design something that worked for a live party - no room for confusion or technical failures with 20+ people watching.
 
 ---
 
@@ -68,11 +68,11 @@ I needed to design something that worked for a live party—no room for confusio
 
 I designed three interfaces that work together in real-time:
 
-**1. Host Dashboard** – Control panel for running the game without fumbling through cards
-**2. Player Buzzers** – Mobile phones become the buzzers (fair for everyone, wherever they're sitting)
-**3. Big Board Display** – TV screen everyone can see from across the room
+**1. Host Dashboard:** the control panel for running the game without fumbling through cards
+**2. Player Buzzers:** phones as buzzers, fair for everyone no matter where they sit
+**3. Big Board Display:** a TV everyone can see from across the room
 
-The key constraint: everything had to sync instantly. When the host reveals an answer, it appears on the big board immediately. When someone buzzes in, everyone sees who got there first.
+The constraint: everything had to sync instantly. Host reveals an answer, it is on the big board. Someone buzzes, everyone sees who got there first.
 
 ---
 
@@ -80,36 +80,36 @@ The key constraint: everything had to sync instantly. When the host reveals an a
 
 ### 1. Designing the Mobile Buzzers
 
-**The challenge:** People needed to buzz in fast under pressure. Small buttons wouldn't work.
+**The challenge:** people need to buzz fast, under pressure. Small buttons do not work.
 
-**The solution:** I made the buzz button massive—minimum 80px tap target following iOS guidelines. Added haptic feedback so players got immediate tactile confirmation their buzz registered.
+**The solution:** the buzz button is huge, 80px minimum tap target per iOS guidelines, with haptic feedback so you feel the buzz register.
 
-**Design tradeoff:** What if two people hit buzz at the exact same moment?
+**The tradeoff:** what if two people hit buzz at the same instant?
 
-I designed clear visual feedback for both outcomes:
-- **You buzzed first:** Button turns green, shows "You got it!"
-- **Other team buzzed first:** Button turns red, shows "Red team buzzed!"
+Both outcomes get clear visual feedback:
+- **You buzzed first:** button turns green, "You got it!"
+- **Other team buzzed first:** button turns red, "Red team buzzed!"
 
-This eliminated the anxiety of "did my tap count?" Everyone knew immediately whose buzz won.
+That kills the "did my tap count?" anxiety. Everyone knows immediately whose buzz won.
 
 ### 2. Optimizing the Host Experience
 
-**The challenge:** The host needed to keep the game moving without fumbling through menus or getting confused.
+**The challenge:** the host needs to keep the game moving without fumbling through menus.
 
-**The solution:** Single-screen interface with clear visual hierarchy:
+**The solution:** a single-screen interface with a clear hierarchy:
 - **Top:** Current question
 - **Center:** Answer grid (tap to reveal)
 - **Bottom:** Point controls
 
 No scrolling. No modals. No confirmation dialogs. Just tap to reveal, tap to award points, tap to add strikes.
 
-**Why this matters:** The host is performing for a crowd. Any friction (scrolling, searching for buttons, navigating menus) breaks the flow and makes the game feel amateur.
+**Why it matters:** the host is performing for a crowd. Any friction (scrolling, hunting for buttons, a menu) breaks the flow and makes the game feel amateur.
 
 ### 3. Making the Big Board Readable
 
-**The challenge:** People needed to read answers from across a room while standing, sitting, drinking, chatting.
+**The challenge:** people need to read answers from across the room while standing, sitting, drinking, and talking.
 
-**Design constraints:**
+**Constraints:**
 - Minimum 48px font size for body text
 - 72px+ for scores and important numbers
 - High contrast (white text on dark background)
@@ -122,16 +122,16 @@ No scrolling. No modals. No confirmation dialogs. Just tap to reveal, tap to awa
 
 ### 4. Handling Real-Time Synchronization
 
-**The UX challenge:** In multi-device games, lag kills trust. If the host reveals an answer but it takes 2 seconds to appear on the big board, players assume something broke.
+**The challenge:** in a multi-device game, lag kills trust. If the host reveals an answer and it takes two seconds to show on the big board, players assume something broke.
 
-**The solution:** Designed for optimistic updates—when someone takes an action, it shows immediately on their screen, then syncs to everyone else within milliseconds.
+**The solution:** optimistic updates. An action shows on your screen immediately, then syncs to everyone else within milliseconds.
 
 When the host taps "reveal answer":
 1. Answer flips on host's screen (instant feedback)
 2. Big board updates (< 50ms later)
 3. Player phones update (< 50ms later)
 
-Players never wondered if something was broken because feedback was instant.
+Nobody had to wonder if something was broken. Feedback was instant.
 
 ---
 
@@ -155,62 +155,53 @@ Players never wondered if something was broken because feedback was instant.
 
 ### What Worked
 
-**1. The buzzer feedback loop**
-Haptic + visual + instant confirmation made buzzing feel satisfying. Players trusted the system immediately.
+**1. The buzzer feedback loop.** Haptic, visual, and instant confirmation made buzzing feel good. Players trusted it right away.
 
-**2. Host interface simplicity**
-No fumbling, no confusion. The host stayed focused on the game, not the tech.
+**2. A simple host screen.** No fumbling, no confusion. The host stays on the game, not the tech.
 
-**3. Big board presentation**
-Large text and smooth animations made it feel polished and TV-quality.
+**3. The big board.** Large text and smooth animations made it feel TV-quality.
 
-**4. Zero-setup deployment**
-Just share three URLs (host, buzzer, big board). No apps to download, no accounts to create.
+**4. Zero-setup deployment.** Share three URLs (host, buzzer, big board). No app to download, no account to create.
 
 ### What I'd Improve
 
-**1. Add internationalization**
-Multiple people requested Spanish support. Would add i18n with toggle between languages.
+**1. Internationalization.** Several people asked for Spanish. A language toggle is the obvious next step.
 
-**2. Custom question editor**
-Currently questions are hardcoded. Build a CMS-style interface for hosts to create custom games.
+**2. Custom question editor.** Questions are hardcoded now. A host-side editor would let people build their own games.
 
-**3. Sound effects**
-Buzzer sounds, correct/incorrect chimes, reveal sound effects—audio would add to the experience.
+**3. Sound effects.** Buzzer, right/wrong chimes, reveal sounds. Audio would add a lot.
 
-**4. Tournament mode**
-Track multiple rounds, show winner at the end, save game history.
+**4. Tournament mode.** Track multiple rounds, show a winner at the end, save game history.
 
-**5. Spectator mode**
-Let other party guests join as viewers without buzzing capability.
+**5. Spectator mode.** Let other guests watch without a buzzer.
 
 ---
 
 ## Lessons Learned
 
 ### 1. Designing for live, synchronous interactions is different
-In most apps, a 1-2 second delay is fine. In a party game, any lag kills the energy. Every action needed instant visual feedback to prevent the "did that work?" anxiety that breaks flow.
+In most apps a one or two second delay is fine. In a party game any lag kills the energy. Every action needed instant visual feedback so nobody sits there thinking "did that work?" 
 
 ### 2. Mobile-first isn't optional for party games
-Most interaction happened on phones. Designing for thumb zones, large tap targets, and one-handed use wasn't nice-to-have—it was make-or-break.
+Most of the interaction happened on phones. Thumb zones, large tap targets, one-handed use: not nice-to-have, make-or-break.
 
 ### 3. The host is performing, not just clicking buttons
-The host interface couldn't require thinking. Any friction (scrolling, searching for buttons, modal confirmations) would make them look unprepared in front of 20 people. Single-screen, tap-to-reveal flow kept them in control.
+The host screen could not require thinking. Any friction (scrolling, hunting for buttons, a modal confirmation) makes them look unprepared in front of 20 people. One screen, tap to reveal, keep control.
 
 ### 4. Constraints force ruthless prioritization
-One weekend timeline meant I couldn't build everything. I shipped what was needed for the party to work—no custom question editor, no tournament mode, no sound effects. It still worked perfectly.
+One weekend meant I could not build everything. I shipped what the party needed: no question editor, no tournament mode, no sound effects. It worked.
 
 ### 5. Real usage reveals what matters
-Watching 20 people play showed me things I'd never catch in testing. The Spanish translation request came from actual need, not a hypothetical "what if." User feedback beats assumptions every time.
+Watching 20 people play showed me things I would never catch in testing. The Spanish request came from an actual need, not a hypothetical "what if." Feedback beats assumptions.
 
 ---
 
 ## How It Works
 
-Built with Vite + React for the frontend and InstantDB for real-time database sync. All three interfaces (host, buzzer, big board) share the same data source—when one updates, the others sync instantly. Deployed to Vercel for zero-config hosting.
+Vite and React on the front end, InstantDB for real-time sync. All three interfaces (host, buzzer, big board) share one data source: one changes, the others update instantly. Deployed on Vercel, zero config.
 
-The entire system runs in the browser with no app downloads required. Just share three URLs and start playing.
+The whole thing runs in the browser. No downloads. Share three URLs and play.
 
 ---
 
-*Built in one weekend for a Christmas party. Played by 20+ people. Zero bugs. Just fun.*
+*Built in one weekend for a Christmas party. Played by 20+ people. Zero bugs.*

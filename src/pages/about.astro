@@ -1,0 +1,493 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/ui/FadeIn.astro';
+import FadeInStagger from '../components/ui/FadeInStagger.astro';
+import { absoluteUrl } from '../config';
+import { aboutPageSchema, createBreadcrumbSchema } from '../lib/schema';
+
+const title = 'About | Zachary Guerrero';
+const description =
+  'Learn about Zachary Guerrero, a Design Engineer and UX Engineer with experience in product design, design systems, and frontend development.';
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: absoluteUrl('/') },
+  { name: 'About', url: absoluteUrl('/about') },
+]);
+
+const patterns = [
+  "People visit, but don't take action",
+  'Users start, but don\'t finish',
+  "The process feels confusing even though all the information is there",
+  "We're spending money on traffic, but conversions are flat",
+];
+
+const skills = [
+  {
+    path: 'm6.75 7.5 3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z',
+    title: 'Full-Stack Architecture',
+    description:
+      'Architecting and building production systems across React, Next.js, Vue, Python, PHP, Supabase, and PostgreSQL. I pick the stack that fits the problem.',
+  },
+  {
+    path: 'M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z',
+    title: 'DevOps & Infrastructure',
+    description:
+      'Docker, CI/CD, Cloudflare, Vercel, and Linux server management. I contribute to delivery paths that make releases easier to understand and maintain.',
+  },
+  {
+    path: 'm21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9',
+    title: 'AI-Assisted Workflows',
+    description:
+      'Using AI where it reduces repetitive work while keeping product judgment, technical review, and accountability with the people building the feature.',
+  },
+  {
+    path: 'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99',
+    title: 'Workflow Orchestration',
+    description:
+      'Automation pipelines, cron chains, n8n workflows. I wire systems together so processes run themselves instead of needing human babysitting.',
+  },
+  {
+    path: 'M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z',
+    title: 'Design to Production',
+    description:
+      'From first Figma sketch to live deployment. I use implementation knowledge to make design decisions more concrete and easier for teams to ship.',
+  },
+  {
+    path: 'M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
+    title: 'Security-minded delivery',
+    description:
+      'Security audits, vulnerability remediation, standards enforcement, and code review. I bring security considerations into product and implementation decisions early.',
+  },
+];
+
+const philosophy = [
+  {
+    principle: 'Scope creates room for learning.',
+    explanation:
+      'A focused release can teach a team more than an overextended plan. I use deadlines to clarify the essential interaction, the known risks, and what should wait.',
+  },
+  {
+    principle: 'Clarity makes action easier.',
+    explanation:
+      'When people cannot find the next step or understand the consequence, they hesitate. Clear language, hierarchy, and feedback reduce that effort.',
+  },
+  {
+    principle: 'Clarity beats cleverness.',
+    explanation: "Users don't need to be impressed. They need to know what to do next.",
+  },
+  {
+    principle: 'Good UX reduces avoidable effort.',
+    explanation:
+      'The job is not to remove every decision. It is to make necessary decisions understandable and keep routine work from becoming harder than it needs to be.',
+  },
+];
+
+const inPractice = [
+  'I carry feature context from early discovery through implementation',
+  'I design with implementation constraints in mind',
+  'I adjust scope based on real technical constraints, not guesses',
+  'I contribute to the delivery path alongside the feature',
+  'I can investigate issues from CSS through database queries when the work calls for it',
+  'I cut the rework by keeping design and implementation in one head',
+];
+
+const lookingFor = [
+  'Small B2B SaaS or startups where design and engineering work closely together',
+  'Fast-moving teams that ship instead of chase trends',
+  'Take ambiguous features from scope to production with clear ownership',
+  'Design, code, and infrastructure decisions made together, not in silos',
+  'Remote or hybrid in Southern California',
+];
+
+// Scroll-driven year wheel beside the timeline story. JS animates the wheel
+// from 2008 to the current year as the section scrolls; without JS the 2008
+// row stays centered as the starting state.
+const startYear = 2008;
+const endYear = new Date().getFullYear();
+const timelineYears = Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i);
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="website"
+  active="/about"
+  schema={[aboutPageSchema, breadcrumbSchema]}
+>
+  <div class="container mx-auto px-4 my-12 lg:my-16">
+    <!-- Hero Section - Two Column -->
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center mb-16 lg:mb-20">
+      <div class="lg:col-span-3">
+        <FadeIn>
+          <span class="block text-microcopy-2-semibold text-zg-teal tracking-wide mb-6">
+            About Me
+          </span>
+          <h1 class="text-heading-2-bold md:text-heading-1-bold text-white mb-4">
+            Design Engineer. UX Engineer.
+          </h1>
+          <span class="inline-block text-microcopy-1 text-zg-teal mb-4">
+            Product design, frontend engineering, and systems thinking. Full time or
+            <a href="/consulting" class="underline underline-offset-2 hover:text-zg-coral transition-colors">consulting</a>.
+          </span>
+          <p class="text-body-2 text-gray-400 mb-4">
+            I take the product problem nobody else wants to own: the workflow that makes no sense, the feature stuck in review, the thing that has to work on day one.
+          </p>
+          <p class="text-body-2 text-gray-400">
+            I started in design and learned to code because the handoff is where good ideas go to die. Today I design in Figma, build in the codebase, sit in the support queue, and stay through launch.
+          </p>
+        </FadeIn>
+      </div>
+      <FadeIn delay={200} class="lg:col-span-2">
+        <div class="relative aspect-[4/5] rounded-lg overflow-hidden">
+          <img
+            src="/images/zg-coffee-ride-profile-photo.webp"
+            alt="Zachary Guerrero"
+            width="640"
+            height="800"
+            loading="eager"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+      </FadeIn>
+    </section>
+
+    <!-- How I Got Here - Timeline -->
+    <section data-timeline class="mb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+        <!-- Year wheel - Left 1/3, driven by scroll position through the section -->
+        <div class="lg:col-span-1">
+          <div class="lg:sticky lg:top-32">
+            <div data-year-wheel class="relative h-72 overflow-hidden">
+              <div data-year-wheel-track class="absolute inset-x-0 top-0 flex flex-col items-center">
+                {timelineYears.map((year, index) => (
+                  <div
+                    data-year-wheel-item={year}
+                    class:list={[
+                      'flex h-12 shrink-0 items-center justify-center leading-none transition-[opacity,color] duration-300',
+                      year === startYear ? 'text-display-2-bold text-zg-teal' : 'text-heading-3-bold text-gray-400',
+                    ]}
+                    style={`opacity:${index === 0 ? 1 : index === 1 ? 0.4 : 0.15}`}
+                  >
+                    {year}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content - Right 2/3 -->
+        <div class="lg:col-span-2">
+          <h2 class="text-heading-4-bold text-white mb-6">From Design to the Full Stack</h2>
+          <div class="space-y-4 text-body-1 text-gray-400">
+            <p>
+              I started designing websites in 2008. I cared about how things looked, but I cared
+              more about how people used them: why someone clicked one thing and ignored another,
+              why a small change quietly changed behavior.
+            </p>
+            <p>
+              That curiosity pulled me toward UX long before I had the word for it. In 2015, at
+              ProBoards, I moved fully into UX and realized that was the work I wanted to do.
+              Not decoration, but understanding how people think, decide, and move through a
+              system.
+            </p>
+            <p>
+              Then something shifted. Designing something and handing it off felt like stopping at
+              the interesting part. So I started writing code. Then infrastructure. Then
+              automation. Step by step I became someone who does not just figure out what to build
+              and how it should work. I build it and ship it too.
+            </p>
+            <p>
+              Today I work across the boundary between product design and engineering. I take
+              features from problem framing and interaction design through implementation, launch,
+              and iteration, close enough to the technical details to know what is real.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Pattern I Keep Seeing - Quote Cards -->
+    <section class="mb-24">
+      <FadeIn>
+        <h2 class="text-heading-4-bold text-white mb-4">Same Problems, Every Industry</h2>
+        <p class="text-body-1 text-gray-400 max-w-2xl mb-8">
+          Across different companies and projects, a few patterns keep appearing:
+        </p>
+      </FadeIn>
+      <FadeInStagger class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10 mb-8" stagger={100}>
+        {patterns.map((pattern) => (
+          <div data-fade-item class="border-t border-gray-800 pt-5">
+            <p class="text-body-1 text-gray-300">&ldquo;{pattern}&rdquo;</p>
+          </div>
+        ))}
+      </FadeInStagger>
+      <FadeIn delay={400}>
+        <div class="max-w-2xl">
+          <p class="text-body-1 text-white font-semibold mb-4">
+            These aren't design problems. They're decision problems.
+          </p>
+          <p class="text-body-1 text-gray-400">
+            Most of my work is about decisions, not screens. That is why I live in booking flows, multi-step forms,
+            onboarding sequences, and information architecture: the places where people lose their way or abandon
+            a task.
+          </p>
+        </div>
+      </FadeIn>
+    </section>
+
+    <!-- Why Full Stack Ownership Matters -->
+    <FadeIn>
+      <section class="mb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+          <div>
+            <h2 class="text-heading-4-bold text-white mb-6">Design with Implementation in Mind</h2>
+            <div class="space-y-4 text-body-1 text-gray-400">
+              <p>
+                I am a designer who also writes code. React, Next.js, Vue, Python, PHP, Docker, PostgreSQL, Supabase. I have rebuilt WordPress sites into modern stacks and tracked issues from CSS through network behavior, which is how I know what is realistic to build.
+              </p>
+              <p>
+                The difference is not that I can code. It is that I understand how a design decision lands on the component, state, API, deployment, and support work around it. That context is what makes a tradeoff before the feature becomes expensive to change.
+              </p>
+              <p>
+                I use AI for synthesis and the repetitive parts. It does not replace product judgment, collaboration, or a careful review.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-body-1-semibold text-white">What this means in practice:</h3>
+            <ul class="space-y-3">
+              {inPractice.map((item) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-zg-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  </svg>
+                  <span class="text-body-1 text-gray-400">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </FadeIn>
+
+    <!-- What I Actually Do - Skill Cards -->
+    <section class="mb-24">
+      <FadeIn>
+        <h2 class="text-heading-4-bold text-white mb-4">What I Ship</h2>
+        <p class="text-body-1 text-gray-400 max-w-2xl mb-4">
+          I work across product design, frontend implementation, and the systems that support delivery. The projects I am good at are the ones where the hard part is figuring out what to build and how it fits together.
+        </p>
+        <p class="text-body-1 text-gray-400 max-w-2xl mb-8">
+          I have shipped in healthcare, fintech, ISPs, membership platforms, and infrastructure. The context changes. The job does not: <span class="text-white font-semibold">understand what matters, design it, build it with care, and learn from what ships.</span>
+        </p>
+      </FadeIn>
+      <FadeInStagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10" stagger={100}>
+        {skills.map((skill) => (
+          <div data-fade-item class="group">
+            <div class="mb-4">
+              <svg class="w-6 h-6 text-zg-teal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d={skill.path} />
+              </svg>
+            </div>
+            <h3 class="text-body-1-semibold text-white mb-3">{skill.title}</h3>
+            <p class="text-body-1 text-gray-400">{skill.description}</p>
+          </div>
+        ))}
+      </FadeInStagger>
+    </section>
+
+    <!-- Engineering Philosophy - Horizontal Cards -->
+    <section class="mb-24">
+      <FadeIn>
+        <h2 class="text-heading-4-bold text-white mb-8">How I Decide</h2>
+      </FadeIn>
+      <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={100}>
+        {philosophy.map((item) => (
+          <div data-fade-item class="border-t border-gray-800 pt-6 h-full">
+            <p class="text-body-1-semibold text-white mb-3">{item.principle}</p>
+            <p class="text-body-1 text-gray-400">{item.explanation}</p>
+          </div>
+        ))}
+      </FadeInStagger>
+      <FadeIn delay={500}>
+        <p class="text-body-1 text-gray-400 mt-6 max-w-2xl">
+          I design and build for momentum. If features keep shipping and people keep using them, the architecture holds up. If it stalls, I want to know why.
+        </p>
+      </FadeIn>
+    </section>
+
+    <!-- How I Work - Highlight Box -->
+    <FadeIn>
+      <section class="mb-24">
+        <div class="py-8 md:py-10 border-y border-gray-800">
+          <h2 class="text-heading-4-bold text-white mb-6">Scope to Ship</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
+            <div class="space-y-4 text-body-1 text-gray-400">
+              <p>
+                I take ambiguous features to production. I shape scope, design the interaction, build it, and stay after launch, working with the people who know the product and the customers best.
+              </p>
+              <p>
+                I use AI where it speeds up the repetitive work, not as the point of the process. What matters is keeping product, interaction, and implementation judgment connected.
+              </p>
+              <p>
+                I am direct about tradeoffs. I push back when something hurts the user or the architecture, then explain the consequence in terms the team can act on.
+              </p>
+            </div>
+            <div class="flex flex-col items-center justify-center space-y-3">
+              <p class="text-heading-5-bold text-white text-center">
+                Take on the messy feature.<br />
+                <span class="text-zg-teal">Ship it to production.</span>
+              </p>
+              <p class="text-body-1 text-gray-400 text-center max-w-xs">
+                Scope &rarr; Design &rarr; Build &rarr; Deploy &rarr; Iterate. Clear context across the work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </FadeIn>
+
+    <!-- What I'm Looking For -->
+    <section class="mb-24">
+      <FadeIn>
+        <h2 class="text-heading-4-bold text-white mb-4">What I'm Looking For</h2>
+      </FadeIn>
+      <FadeInStagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 mb-8" stagger={80}>
+        {lookingFor.map((item) => (
+          <div data-fade-item class="flex items-start gap-3 border-t border-gray-800 pt-4">
+            <svg class="w-5 h-5 text-zg-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span class="text-body-1 text-gray-300">{item}</span>
+          </div>
+        ))}
+      </FadeInStagger>
+      <FadeIn delay={500}>
+        <p class="text-body-1 text-gray-400 max-w-2xl">
+          I am looking for a role where design and engineering sit close enough to inform each other, and where I can carry features from problem framing through production.
+        </p>
+      </FadeIn>
+    </section>
+
+    <!-- CTA -->
+    <FadeIn>
+      <section class="bg-zg-dark-0 rounded-lg p-8 md:p-12">
+        <h2 class="text-heading-4-bold text-white mb-4">Let's Talk</h2>
+        <p class="text-body-1 text-gray-400 max-w-2xl mb-6">
+          If you have an ambiguous product problem that needs to become a clear, buildable experience, let's talk.
+        </p>
+        <div class="flex flex-wrap gap-4 mb-8">
+          <a
+            href="/lets-talk"
+            class="rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-5 py-3 text-body-1-bold"
+            data-track-event="cta_get_in_touch"
+            data-track-props='{"location":"about_page"}'
+          >
+            Get in Touch
+          </a>
+          <a
+            href="/projects"
+            class="rounded-md text-white ring-2 ring-zg-teal hover:bg-zg-teal active:scale-95 transition-all duration-300 px-5 py-3 text-body-1-bold"
+          >
+            View My Work
+          </a>
+          <a
+            href="/process"
+            class="rounded-md text-gray-400 hover:text-zg-teal transition-all duration-300 px-5 py-3 text-body-1-bold"
+          >
+            My Process
+          </a>
+        </div>
+        <p class="text-microcopy-2 text-gray-400">
+          Based in California. Open to remote or hybrid roles at product-focused companies. Also available for
+          <a href="/consulting" class="text-gray-400 hover:text-zg-teal transition-colors">consulting engagements</a>.
+        </p>
+      </section>
+    </FadeIn>
+  </div>
+</Layout>
+
+<script>
+  import { trackTimelineScroll } from '../lib/rybbit';
+
+  // Year wheel progress: the section's scroll through the viewport, mapped so
+  // the sticky phase (section top -> wheel bottom at lg:top-32) covers the
+  // full year range. 0 when the section top is at the viewport top, 1 when
+  // the section has scrolled by its height minus the wheel height (or its
+  // full height on mobile, where the wheel is not sticky).
+  const section = document.querySelector<HTMLElement>('[data-timeline]');
+  const wheel = document.querySelector<HTMLElement>('[data-year-wheel]');
+  const track = document.querySelector<HTMLElement>('[data-year-wheel-track]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (section && wheel && track) {
+    const items = Array.from(track.querySelectorAll<HTMLElement>('[data-year-wheel-item]'));
+    const lastIndex = items.length - 1;
+    let frame = 0;
+    let activeIndex = -1;
+    let lastTrackedYear: number | null = null;
+
+    const render = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      const parent = wheel.parentElement;
+      const sticky = parent !== null && window.getComputedStyle(parent).position === 'sticky';
+      const span = sticky ? Math.max(1, rect.height - wheel.offsetHeight) : Math.max(1, rect.height);
+      const progress = Math.max(0, Math.min(1, -rect.top / span));
+      const index = Math.round(progress * lastIndex);
+      const rowHeight = items[0].offsetHeight || 48;
+
+      track.style.transform = `translateY(${wheel.clientHeight / 2 - rowHeight / 2 - progress * lastIndex * rowHeight}px)`;
+      items.forEach((item, i) => {
+        const distance = Math.abs(i - index);
+        item.style.opacity = distance === 0 ? '1' : distance === 1 ? '0.4' : '0.15';
+        if (i === index && i !== activeIndex) {
+          item.classList.add('text-display-2-bold', 'text-zg-teal');
+          item.classList.remove('text-heading-3-bold', 'text-gray-400');
+        } else if (i !== index && i === activeIndex) {
+          item.classList.remove('text-display-2-bold', 'text-zg-teal');
+          item.classList.add('text-heading-3-bold', 'text-gray-400');
+        }
+      });
+
+      activeIndex = index;
+      const currentYear = Number(items[index].dataset.yearWheelItem);
+      if (currentYear % 5 === 0 && currentYear !== lastTrackedYear) {
+        lastTrackedYear = currentYear;
+        trackTimelineScroll(currentYear);
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+
+    render();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    reduceMotion.addEventListener('change', schedule);
+  }
+</script>
+
+<style>
+  [data-year-wheel-track] {
+    transition: transform 0.15s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-year-wheel-track] {
+      transition: none;
+    }
+  }
+</style>
+
+<style>
+  [data-year-wheel-track] {
+    transition: transform 0.15s ease-out;
+  }
+  [data-year-wheel-track].motion-reduced,
+  [data-year-wheel-track].motion-reduced :global([data-year-wheel-item]) {
+    transition: none;
+  }
+</style>

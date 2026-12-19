@@ -1,0 +1,40 @@
+---
+/**
+ * Compact in-page navigation for long, decision-led case studies. Ports the
+ * old Next `src/components/CaseStudyNavigation.js`: section IDs and labels are
+ * explicit content metadata (`sectionNav` frontmatter) so anchors remain
+ * stable. Astro's built-in heading slugs match these IDs.
+ */
+interface Section {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  sections?: Section[] | undefined;
+}
+
+const { sections } = Astro.props;
+---
+
+{
+  sections && sections.length > 0 && (
+    <nav aria-label="Case study sections" class="mb-12 border-y border-gray-800 py-4">
+      <p class="text-utility-micro-2-semibold text-gray-400 tracking-wide mb-3">
+        In this case study
+      </p>
+      <ol class="flex flex-wrap gap-x-5 gap-y-3">
+        {sections.map((section) => (
+          <li>
+            <a
+              href={`#${section.id}`}
+              class="text-microcopy-2 text-gray-300 hover:text-zg-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zg-teal focus-visible:ring-offset-2 focus-visible:ring-offset-zg-dark rounded transition-colors"
+            >
+              {section.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

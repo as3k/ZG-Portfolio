@@ -1,0 +1,320 @@
+{
+  "slug": "beetle-and-frog",
+  "contentHash": "f6aa0f0386b8e7c8",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 2712087,
+  "totalDuration": 446.95191600000015,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/000.mp3",
+      "bytes": 26445,
+      "duration": 4.3
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/001.mp3",
+      "bytes": 111405,
+      "duration": 18.475
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/002.mp3",
+      "bytes": 111261,
+      "duration": 18.45
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/003.mp3",
+      "bytes": 38829,
+      "duration": 6.375
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/004.mp3",
+      "bytes": 65613,
+      "duration": 10.825958
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/005.mp3",
+      "bytes": 107949,
+      "duration": 17.9
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/006.mp3",
+      "bytes": 9453,
+      "duration": 1.475
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/007.mp3",
+      "bytes": 82317,
+      "duration": 13.625
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/008.mp3",
+      "bytes": 19821,
+      "duration": 3.2
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/009.mp3",
+      "bytes": 20973,
+      "duration": 3.4
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/010.mp3",
+      "bytes": 26013,
+      "duration": 4.225958
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/011.mp3",
+      "bytes": 31773,
+      "duration": 5.2
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/012.mp3",
+      "bytes": 85197,
+      "duration": 14.1
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/013.mp3",
+      "bytes": 74397,
+      "duration": 12.3
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/014.mp3",
+      "bytes": 26877,
+      "duration": 4.375
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/015.mp3",
+      "bytes": 32781,
+      "duration": 5.375
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/016.mp3",
+      "bytes": 10749,
+      "duration": 1.7
+    },
+    {
+      "index": 17,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/017.mp3",
+      "bytes": 29757,
+      "duration": 4.85
+    },
+    {
+      "index": 18,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/018.mp3",
+      "bytes": 124365,
+      "duration": 20.625
+    },
+    {
+      "index": 19,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/019.mp3",
+      "bytes": 64029,
+      "duration": 10.575
+    },
+    {
+      "index": 20,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/020.mp3",
+      "bytes": 49341,
+      "duration": 8.125
+    },
+    {
+      "index": 21,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/021.mp3",
+      "bytes": 13341,
+      "duration": 2.125
+    },
+    {
+      "index": 22,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/022.mp3",
+      "bytes": 76701,
+      "duration": 12.675
+    },
+    {
+      "index": 23,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/023.mp3",
+      "bytes": 97005,
+      "duration": 16.075
+    },
+    {
+      "index": 24,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/024.mp3",
+      "bytes": 14205,
+      "duration": 2.275
+    },
+    {
+      "index": 25,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/025.mp3",
+      "bytes": 70797,
+      "duration": 11.7
+    },
+    {
+      "index": 26,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/026.mp3",
+      "bytes": 88509,
+      "duration": 14.65
+    },
+    {
+      "index": 27,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/027.mp3",
+      "bytes": 18957,
+      "duration": 3.05
+    },
+    {
+      "index": 28,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/028.mp3",
+      "bytes": 73389,
+      "duration": 12.125
+    },
+    {
+      "index": 29,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/029.mp3",
+      "bytes": 85629,
+      "duration": 14.175
+    },
+    {
+      "index": 30,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/030.mp3",
+      "bytes": 95853,
+      "duration": 15.875
+    },
+    {
+      "index": 31,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/031.mp3",
+      "bytes": 45885,
+      "duration": 7.55
+    },
+    {
+      "index": 32,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/032.mp3",
+      "bytes": 10317,
+      "duration": 1.625
+    },
+    {
+      "index": 33,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/033.mp3",
+      "bytes": 56829,
+      "duration": 9.375
+    },
+    {
+      "index": 34,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/034.mp3",
+      "bytes": 110685,
+      "duration": 18.35
+    },
+    {
+      "index": 35,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/035.mp3",
+      "bytes": 77709,
+      "duration": 12.85
+    },
+    {
+      "index": 36,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/036.mp3",
+      "bytes": 9165,
+      "duration": 1.425
+    },
+    {
+      "index": 37,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/037.mp3",
+      "bytes": 16221,
+      "duration": 2.6
+    },
+    {
+      "index": 38,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/038.mp3",
+      "bytes": 38685,
+      "duration": 6.35
+    },
+    {
+      "index": 39,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/039.mp3",
+      "bytes": 92973,
+      "duration": 15.4
+    },
+    {
+      "index": 40,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/040.mp3",
+      "bytes": 70653,
+      "duration": 11.675
+    },
+    {
+      "index": 41,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/041.mp3",
+      "bytes": 53517,
+      "duration": 8.825
+    },
+    {
+      "index": 42,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/042.mp3",
+      "bytes": 10461,
+      "duration": 1.65
+    },
+    {
+      "index": 43,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/043.mp3",
+      "bytes": 72957,
+      "duration": 12.05
+    },
+    {
+      "index": 44,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/044.mp3",
+      "bytes": 9885,
+      "duration": 1.55
+    },
+    {
+      "index": 45,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/045.mp3",
+      "bytes": 12333,
+      "duration": 1.95
+    },
+    {
+      "index": 46,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/046.mp3",
+      "bytes": 64893,
+      "duration": 10.725
+    },
+    {
+      "index": 47,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/047.mp3",
+      "bytes": 12477,
+      "duration": 1.975
+    },
+    {
+      "index": 48,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/048.mp3",
+      "bytes": 70653,
+      "duration": 11.675
+    },
+    {
+      "index": 49,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/049.mp3",
+      "bytes": 17805,
+      "duration": 2.875
+    },
+    {
+      "index": 50,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/work/beetle-and-frog/050.mp3",
+      "bytes": 74253,
+      "duration": 12.275
+    }
+  ],
+  "provider": "blob"
+}

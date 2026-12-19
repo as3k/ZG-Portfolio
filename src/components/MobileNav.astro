@@ -1,0 +1,120 @@
+---
+/**
+ * Mobile navigation drawer + close button. Rendered as a sibling of
+ * #page-shell (not inside it) so `position: fixed` stays viewport-relative
+ * when the shell is transformed open.
+ */
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Resume' },
+  { href: '/process', label: 'Process' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/consulting', label: 'Consulting' },
+];
+const { active = '' } = Astro.props;
+const pathname = (active || Astro.url.pathname).replace(/\/+$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<!-- Mobile navigation overlay: slide/scale card transition (framer-motion replacement) -->
+<div id="mobile-nav-root" class="fixed inset-0 z-40 lg:hidden pointer-events-none">
+  <nav
+    id="mobile-navigation"
+    class="absolute left-0 top-0 bottom-0 w-72 pt-8 px-6 opacity-0 pointer-events-none transition-opacity duration-300 bg-gradient-to-b from-zg-dark-1 via-zg-dark-1 to-zg-dark-0"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    inert
+  >
+    <div class="text-heading-3-bold text-white mb-8">
+      ZG<span class="text-zg-teal">.</span>
+    </div>
+    <ul class="space-y-1">
+      {navItems.map((item) => (
+        <li>
+          <a
+            class={`block py-3 text-body-2 transition-colors duration-300 ${
+              isActive(item.href) ? 'text-zg-teal-light' : 'text-gray-300 hover:text-white'
+            }`}
+            href={item.href}
+            data-track-event="nav_click"
+            data-track-props={JSON.stringify({ destination: item.label, nav_type: 'mobile' })}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-6 pt-6 border-t border-gray-700">
+      <a
+        class="inline-block rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 transition-all duration-300 px-4 py-3 text-body-1-semibold"
+        href="/lets-talk"
+        data-track-event="cta_lets_talk_click"
+        data-track-props='{"location":"mobile_nav"}'
+      >
+        Let's Talk
+      </a>
+    </div>
+  </nav>
+</div>
+
+<button
+  type="button"
+  id="menu-close"
+  class="fixed top-4 right-4 z-[100] p-2 text-gray-400 hover:text-white transition-opacity duration-200 lg:hidden opacity-0 pointer-events-none"
+  aria-label="Close menu"
+>
+  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+  </svg>
+</button>
+
+<script>
+
+  // Mobile nav: CSS transition replaces framer-motion spring. Locks scroll while open.
+  const toggle = document.getElementById('menu-toggle');
+  const closeBtn = document.getElementById('menu-close');
+  const nav = document.getElementById('mobile-navigation');
+  const root = document.getElementById('mobile-nav-root');
+  const shell = document.getElementById('page-shell');
+  let open = false;
+
+  function setOpen(next: boolean) {
+    if (!nav || !toggle) return;
+    open = next;
+    nav.setAttribute('aria-hidden', String(!open));
+    nav.inert = !open;
+    nav.classList.toggle('opacity-100', open);
+    nav.classList.toggle('pointer-events-auto', open);
+    nav.classList.toggle('opacity-0', !open);
+    nav.classList.toggle('pointer-events-none', !open);
+    root?.classList.toggle('pointer-events-auto', open);
+    closeBtn?.classList.toggle('opacity-0', !open);
+    closeBtn?.classList.toggle('pointer-events-none', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (shell) {
+      shell.style.transition = 'transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), border-radius 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.3s ease';
+      shell.classList.toggle('translate-x-[70%]', open);
+      shell.classList.toggle('scale-[0.8]', open);
+      shell.classList.toggle('rounded-3xl', open);
+      shell.classList.toggle('overflow-hidden', open);
+      shell.classList.toggle('shadow-[0_0_60px_rgba(0,155,166,0.3),0_0_120px_rgba(0,155,166,0.15),0_25px_50px_-12px_rgba(0,0,0,0.5)]', open);
+      shell.style.background = open ? 'linear-gradient(180deg, #0f1a24 0%, #0a1018 50%, #0f1a24 100%)' : '';
+    }
+    document.documentElement.style.overflowX = open ? 'hidden' : '';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  toggle?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setOpen(!open);
+  });
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  shell?.addEventListener('click', () => open && setOpen(false));
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && open) setOpen(false);
+  });
+</script>

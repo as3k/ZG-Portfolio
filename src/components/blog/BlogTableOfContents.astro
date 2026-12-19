@@ -1,0 +1,134 @@
+---
+/**
+ * Table of contents for blog posts. Ports the old Next
+ * `src/components/BlogTableOfContents.js`: server-rendered anchor list whose
+ * active entry follows the article's `h2` headings while scrolling. The ids
+ * are derived from `extractBlogHeadings` (`astro/src/lib/blog-outline.js`) and
+ * assigned to the rendered `article h2` elements by an inline script, which
+ * also drives the IntersectionObserver scroll-spy on `#toc a`.
+ *
+ * `variant="mobile"` renders the `<details>` disclosure shown below `xl`;
+ * `variant="desktop"` renders the sticky `<aside id="toc">` shown at `xl` and
+ * up. Active-state styling is applied via `aria-current="location"`.
+ */
+interface Props {
+  headings: { id: string; title: string }[];
+  variant: 'mobile' | 'desktop';
+}
+
+const { headings, variant } = Astro.props;
+const links = headings.map((heading) => ({
+  ...heading,
+  track: JSON.stringify({ heading_id: heading.id }),
+}));
+---
+
+{
+  headings.length > 0 && variant === 'mobile' && (
+    <details class="toc-mobile mb-10 border-y border-gray-800 py-4 xl:hidden">
+        <summary class="cursor-pointer text-microcopy-1 text-zg-teal">ON THIS PAGE</summary>
+        <nav aria-label="Table of contents" class="mt-4">
+          <ol class="space-y-3">
+            {links.map((heading) => (
+              <li>
+                <a
+                  href={`#${heading.id}`}
+                  data-toc-link
+                  class="text-microcopy-2 text-gray-400 transition-colors hover:text-white"
+                  data-track-event="blog_toc_click"
+                  data-track-props={heading.track}
+                >
+                  {heading.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+  )
+}
+
+{
+  headings.length > 0 && variant === 'desktop' && (
+    <aside id="toc" class="hidden xl:block">
+        <div class="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto border-l border-gray-800 pl-5">
+          <p class="text-microcopy-1 text-zg-teal">ON THIS PAGE</p>
+          <nav aria-label="Table of contents" class="mt-4">
+            <ol class="space-y-3">
+              {links.map((heading) => (
+                <li>
+                  <a
+                    href={`#${heading.id}`}
+                    data-toc-link
+                    class="text-microcopy-2 text-gray-400 transition-colors hover:text-white"
+                    data-track-event="blog_toc_click"
+                    data-track-props={heading.track}
+                  >
+                    {heading.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </aside>
+  )
+}
+
+<style>
+  a[data-toc-link][aria-current='location'] {
+    color: #ffffff;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  function initBlogToc() {
+    const tocLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-toc-link]');
+    const articleHeadings = document.querySelectorAll<HTMLElement>('article h2');
+
+    if (tocLinks.length === 0 || articleHeadings.length === 0) return;
+
+    // Anchor ids come from `extractBlogHeadings`; assign them to the rendered
+    // article h2 elements in document order (same as the old component).
+    const firstList = document.querySelectorAll<HTMLAnchorElement>('a[data-toc-link]:not([data-toc-bound])');
+    firstList.forEach((link, index) => {
+      const element = articleHeadings[index];
+      const id = link.hash.slice(1);
+      if (element && id) element.id = id;
+      link.setAttribute('data-toc-bound', '');
+    });
+
+    const setActive = (id: string) => {
+      tocLinks.forEach((link) => {
+        if (link.hash === `#${id}`) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const updateActiveHeading = () => {
+      const active = Array.from(articleHeadings).reduce<string>((current, element) => {
+        if (element.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+          return element.id;
+        }
+        return current;
+      }, articleHeadings[0].id);
+
+      setActive(active);
+    };
+
+    const observer = new IntersectionObserver(() => updateActiveHeading(), {
+      rootMargin: '-35% 0px -60% 0px',
+      threshold: 0,
+    });
+    articleHeadings.forEach((heading) => observer.observe(heading));
+
+    updateActiveHeading();
+    window.addEventListener('resize', updateActiveHeading, { passive: true });
+  }
+
+  initBlogToc();
+</script>

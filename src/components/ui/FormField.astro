@@ -1,0 +1,89 @@
+---
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  id: string;
+  name?: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'number' | 'search' | 'date' | 'hidden' | 'file' | undefined;
+  required?: boolean;
+  as?: 'input' | 'textarea' | 'select';
+  value?: string;
+  placeholder?: string;
+  error?: string;
+  rows?: number;
+  options?: Option[];
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  type = 'text',
+  required = false,
+  as = 'input',
+  value,
+  placeholder,
+  error,
+  rows,
+  options = [],
+  class: className,
+} = Astro.props;
+
+const fieldName = name ?? id;
+const controlClass =
+  'w-full rounded-md border-gray-700 bg-zg-dark-1 px-3 py-2 text-white placeholder:text-gray-500 focus:border-zg-teal focus:ring-zg-teal';
+const errorId = `${id}-error`;
+const describedBy = error ? errorId : undefined;
+---
+
+<div class:list={['flex flex-col gap-1.5', className]}>
+  <label for={id} class="text-microcopy-2-semibold text-gray-300">
+    {label}{required && <span class="text-zg-coral" aria-hidden="true"> *</span>}
+  </label>
+
+  {as === 'textarea' ? (
+    <textarea
+      id={id}
+      name={fieldName}
+      class={controlClass}
+      rows={rows ?? 4}
+      placeholder={placeholder}
+      required={required}
+      aria-describedby={describedBy}
+      data-form-field>{value}</textarea>
+  ) : as === 'select' ? (
+    <select
+      id={id}
+      name={fieldName}
+      class={controlClass}
+      required={required}
+      aria-describedby={describedBy}
+      data-form-field
+    >
+      {options.map((option) => (
+        <option value={option.value} selected={option.value === value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  ) : (
+    <input
+      id={id}
+      name={fieldName}
+      type={type}
+      class={controlClass}
+      value={value}
+      placeholder={placeholder}
+      required={required}
+      aria-describedby={describedBy}
+      data-form-field
+    />
+  )}
+
+  {error && <p id={errorId} class="mt-1 text-microcopy-1 text-zg-coral">{error}</p>}
+</div>

@@ -1,0 +1,59 @@
+---
+/**
+ * Home-page project card. Ported from the inline `ProjectCard` in the old
+ * Next `src/app/page.js` (no "Featured" badge, no tag chips — those live on
+ * the projects-page variant). Image loading is eager only for the Member
+ * Splash case study, matching the old LCP behavior.
+ */
+import type { WorkMeta } from '../../lib/content-astro';
+
+interface Props {
+  project: { slug: string; meta: WorkMeta };
+  location?: string;
+}
+
+const { project, location = 'homepage_showcase' } = Astro.props;
+const { slug, meta } = project;
+const isHeroCard = slug === 'member-splash';
+---
+
+<a
+  href={`/projects/${slug}`}
+  class="group block bg-zg-dark-0 rounded-lg overflow-hidden border border-gray-800 hover:border-zg-teal/50 transition-colors"
+  data-track-event="project_card_click"
+  data-track-props={JSON.stringify({ project_slug: slug, location, featured: meta.featured })}
+>
+  <div class="relative overflow-hidden aspect-video">
+    <img
+      src={meta.heroImage}
+      alt={meta.title}
+      loading={isHeroCard ? 'eager' : 'lazy'}
+      fetchpriority={isHeroCard ? 'high' : undefined}
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div
+      class="absolute inset-0 hidden group-hover:flex flex items-end justify-center pb-6"
+    >
+      <span
+        class="flex items-center gap-2 text-white text-body-1-semibold translate-y-4 group-hover:translate-y-0"
+      >
+        View Project
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </span>
+    </div>
+  </div>
+  <div class="p-6">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-microcopy-2 text-gray-400">{meta.category}</span>
+      <span class="text-gray-600">•</span>
+      <span class="text-microcopy-2 text-gray-400">{meta.year}</span>
+    </div>
+    <h3 class="text-heading-5-semibold text-white mb-3 group-hover:text-zg-teal transition-colors duration-300">
+      {meta.title}
+    </h3>
+    <p class="text-body-1 text-gray-400 line-clamp-2">{meta.excerpt}</p>
+  </div>
+</a>

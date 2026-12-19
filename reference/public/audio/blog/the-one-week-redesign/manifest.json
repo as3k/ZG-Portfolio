@@ -1,0 +1,146 @@
+{
+  "slug": "the-one-week-redesign",
+  "contentHash": "0e6b1d297cce7552",
+  "model": "kokoro-82m",
+  "voice": "af_heart",
+  "bitrate": "48k",
+  "sampleRate": 24000,
+  "channels": 1,
+  "totalBytes": 1259310,
+  "chunks": [
+    {
+      "index": 0,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/000.mp3",
+      "bytes": 23709,
+      "duration": 3.85
+    },
+    {
+      "index": 1,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/001.mp3",
+      "bytes": 51789,
+      "duration": 8.525
+    },
+    {
+      "index": 2,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/002.mp3",
+      "bytes": 106509,
+      "duration": 17.65
+    },
+    {
+      "index": 3,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/003.mp3",
+      "bytes": 11325,
+      "duration": 1.8
+    },
+    {
+      "index": 4,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/004.mp3",
+      "bytes": 11757,
+      "duration": 1.85
+    },
+    {
+      "index": 5,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/005.mp3",
+      "bytes": 48045,
+      "duration": 7.9
+    },
+    {
+      "index": 6,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/006.mp3",
+      "bytes": 32061,
+      "duration": 5.25
+    },
+    {
+      "index": 7,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/007.mp3",
+      "bytes": 68493,
+      "duration": 11.325
+    },
+    {
+      "index": 8,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/008.mp3",
+      "bytes": 9453,
+      "duration": 1.475
+    },
+    {
+      "index": 9,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/009.mp3",
+      "bytes": 211053,
+      "duration": 35.075
+    },
+    {
+      "index": 10,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/010.mp3",
+      "bytes": 9453,
+      "duration": 1.475
+    },
+    {
+      "index": 11,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/011.mp3",
+      "bytes": 115293,
+      "duration": 19.125
+    },
+    {
+      "index": 12,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/012.mp3",
+      "bytes": 9597,
+      "duration": 1.5
+    },
+    {
+      "index": 13,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/013.mp3",
+      "bytes": 50781,
+      "duration": 8.375
+    },
+    {
+      "index": 14,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/014.mp3",
+      "bytes": 66189,
+      "duration": 10.925
+    },
+    {
+      "index": 15,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/015.mp3",
+      "bytes": 12477,
+      "duration": 1.975
+    },
+    {
+      "index": 16,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/016.mp3",
+      "bytes": 50349,
+      "duration": 8.3
+    },
+    {
+      "index": 17,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/017.mp3",
+      "bytes": 105933,
+      "duration": 17.55
+    },
+    {
+      "index": 18,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/018.mp3",
+      "bytes": 93405,
+      "duration": 15.475
+    },
+    {
+      "index": 19,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/019.mp3",
+      "bytes": 68349,
+      "duration": 11.3
+    },
+    {
+      "index": 20,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/020.mp3",
+      "bytes": 73389,
+      "duration": 12.125
+    },
+    {
+      "index": 21,
+      "url": "https://unjmr6o7qozow2mj.public.blob.vercel-storage.com/audio/blog/the-one-week-redesign/021.mp3",
+      "bytes": 29901,
+      "duration": 4.875
+    }
+  ],
+  "totalDuration": 207.70000000000002,
+  "provider": "blob"
+}

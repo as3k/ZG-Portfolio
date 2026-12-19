@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/ui/FadeIn.astro';
+import { absoluteUrl } from '../config';
+import { createBreadcrumbSchema } from '../lib/schema';
+
+const title = 'Privacy Policy | Zachary Guerrero';
+const description = 'Privacy policy for the portfolio website of Zachary Guerrero.';
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: absoluteUrl('/') },
+  { name: 'Privacy Policy', url: absoluteUrl('/privacy-policy') },
+]);
+
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': absoluteUrl('/privacy-policy'),
+  name: 'Privacy Policy | Zachary Guerrero',
+  description: 'Privacy policy for the portfolio website of Zachary Guerrero.',
+  url: absoluteUrl('/privacy-policy'),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="website"
+  schema={[privacySchema, breadcrumbSchema]}
+>
+  <div class="container mx-auto px-4 flex justify-center my-24">
+    <FadeIn>
+      <div class="prose-sm md:max-w-3xl">
+        <h1 class="text-heading-1-bold text-white text-center">Privacy Policy</h1>
+
+        <p class="text-body-1 text-gray-400 mt-6">
+          I respect your privacy and am committed to protecting the personal information you share with me. This policy outlines how I collect, use, and protect your information when you visit my website.
+        </p>
+
+        <h2 class="text-heading-3-bold text-white mt-10 mb-4">1. Information I Collect</h2>
+        <p class="text-body-1 text-gray-400 mb-4">I collect two types of information:</p>
+        <ul class="list-disc pl-6 space-y-2 text-body-1 text-gray-400">
+          <li>
+            <b class="text-gray-300">Analytics Data:</b> I use analytics software to understand website traffic and content use. Depending on its configuration, this may include pages visited, referral information, and browser or device details.
+          </li>
+          <li>
+            <b class="text-gray-300">Contact Information:</b> If you choose to get in touch through my contact form, I collect your email address and any additional details you provide.
+          </li>
+        </ul>
+
+        <h2 class="text-heading-3-bold text-white mt-10 mb-4">2. How I Use Your Information</h2>
+        <ul class="list-disc pl-6 space-y-2 text-body-1 text-gray-400">
+          <li>
+            <b class="text-gray-300">Analytics:</b> I use analytics data to improve the user experience and optimize the content on my website.
+          </li>
+          <li>
+            <b class="text-gray-300">Contact:</b> I use your email address to respond to your inquiries or follow up on communication. I will never send unwanted emails or spam.
+          </li>
+        </ul>
+
+        <h2 class="text-heading-3-bold text-white mt-10 mb-4">3. Information Sharing</h2>
+        <p class="text-body-1 text-gray-400">
+          I do not sell personal information. Rybbit and other website service providers may process information only as needed to operate and understand the site.
+        </p>
+
+        <h2 class="text-heading-3-bold text-white mt-10 mb-4">4. Your Rights</h2>
+        <p class="text-body-1 text-gray-400">
+          You have the right to request the deletion of any personal information you've provided. Simply reach out to me if you have any concerns.
+        </p>
+
+        <h2 class="text-heading-3-bold text-white mt-10 mb-4">5. Changes to This Policy</h2>
+        <p class="text-body-1 text-gray-400">I may update this privacy policy from time to time. Please check back periodically for any changes.</p>
+
+        <p class="text-body-1 text-gray-400 mt-6">
+          If you have any questions or concerns, feel free to contact me at
+          <a href="mailto:zack@zkg.io" class="text-zg-teal hover:text-zg-coral transition-colors">zack@zkg.io</a>.
+        </p>
+
+        <div class="mt-8 pt-8 border-t border-gray-800">
+          <a href="/" class="text-zg-teal hover:text-zg-coral transition-colors text-body-1-semibold">&larr; Back to Home</a>
+        </div>
+      </div>
+    </FadeIn>
+  </div>
+</Layout>

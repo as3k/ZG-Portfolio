@@ -1,0 +1,70 @@
+---
+/**
+ * Blog index. Ports the old Next `src/app/blog/page.js` + `BlogIndex.js` as a
+ * static page: hero section, tag filter chips (links to `/blog/tag/<tag>`),
+ * and the post grid with a wide featured first card. The old client-side
+ * search input is dropped — filtering happens on the tag pages.
+ */
+import Layout from '../../layouts/Layout.astro';
+import BlogCard from '../../components/blog/BlogCard.astro';
+import TagChips from '../../components/blog/TagChips.astro';
+import { getAllPosts } from '../../lib/content-astro';
+import { createBreadcrumbSchema } from '../../lib/schema';
+import { SITE_NAME, absoluteUrl } from '../../config';
+
+const posts = await getAllPosts();
+
+// Distinct tags in first-seen order across the newest-first post list.
+const tags = [...new Set(posts.flatMap((post) => post.meta.tags ?? []))];
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: absoluteUrl('/') },
+  { name: 'Blog', url: absoluteUrl('/blog') },
+]);
+
+const blogPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': absoluteUrl('/blog'),
+  name: `Blog | ${SITE_NAME}`,
+  description: 'Thoughts on design, development, and building better products.',
+  url: absoluteUrl('/blog'),
+};
+---
+
+<Layout
+  title={`Blog | ${SITE_NAME}`}
+  description="Thoughts on design, development, and building better products."
+  active="/blog"
+  schema={[blogPageSchema, breadcrumbSchema]}
+>
+  <section class="border-b border-gray-800 bg-zg-dark-0/40">
+    <div class="mx-auto w-full max-w-3xl px-5 py-14 text-center sm:px-8 sm:py-20 lg:py-24">
+      <h1 class="mx-auto max-w-2xl text-heading-2-bold text-white sm:text-display-1-bold">
+        Designing products, systems, and the agents behind them.
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-body-1 text-gray-400">
+        Field notes on shipping better products, designing useful developer tools, and building AI systems people can
+        actually use.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-6xl overflow-x-hidden px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+    <div class="mb-8 lg:flex lg:items-end lg:justify-between lg:gap-12">
+      <div class="max-w-xl">
+        <p class="text-microcopy-1 text-zg-teal">LATEST WRITING</p>
+        <h2 class="mt-2 text-heading-3-bold text-white">Read the latest.</h2>
+        <p class="mt-3 text-body-2 text-gray-400">
+          Practical lessons from design decisions, production systems, and the work behind what ships.
+        </p>
+      </div>
+    </div>
+
+    <TagChips tags={tags} />
+
+    <div class="grid gap-x-10 gap-y-7 md:grid-cols-2">
+      {posts.map((post, index) => <BlogCard post={post} featured={index === 0} />)}
+    </div>
+  </section>
+</Layout>

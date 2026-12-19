@@ -1,0 +1,313 @@
+---
+import ProjectCard from '../../components/projects/ProjectCard.astro';
+import FadeIn from '../../components/ui/FadeIn.astro';
+import FadeInStagger from '../../components/ui/FadeInStagger.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getArchivedProjects, getProjectsPageProjects } from '../../lib/content-astro';
+import { SITE_URL } from '../../config';
+import { createBreadcrumbSchema, createCollectionPageSchema } from '../../lib/schema';
+
+const allProjects = await getProjectsPageProjects();
+
+// Separate projects by category.
+// Client work matches the `Local Business` tag or category so a B2B-tagged client
+// project like High Rapid Networks (which carries a Local Business tag) lands in
+// Client Projects while its factual `category` stays "B2B Tech".
+const featured = allProjects.filter((p) => p.meta.featured);
+const isClientProject = (project: (typeof allProjects)[number]) =>
+  project.meta.category === 'Local Business' ||
+  (project.meta.tags ?? []).includes('Local Business');
+const clientProjects = allProjects.filter(isClientProject);
+const supportingWork = allProjects.filter(
+  (project) => !project.meta.featured && !isClientProject(project),
+);
+const archived = await getArchivedProjects();
+
+const collectionSchema = createCollectionPageSchema(allProjects);
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: `${SITE_URL}` },
+  { name: 'Projects', url: `${SITE_URL}/projects` },
+]);
+
+const inProgress = [
+  {
+    slug: 'ren',
+    title: 'Ren',
+    image: '/images/projects/ren-cover.webp',
+    excerpt:
+      'An active React Native prototype for turning messy brain dumps into useful memory and accountability context.',
+    tags: ['React Native', 'Memory', 'Prototype'],
+  },
+  {
+    slug: 'launchbook',
+    title: 'LaunchBook',
+    image: '/images/projects/lb-cover.webp',
+    excerpt:
+      'A paused PWA proof of concept for local business owners to manage services, availability, and shareable appointment links.',
+    tags: ['Booking', 'PWA', 'Exploration'],
+    status: 'Paused',
+  },
+];
+
+const sideProjects = [
+  {
+    emoji: '🎲',
+    title: 'Othello',
+    description: 'Multiplayer Reversi game. Built for fun, shipped live.',
+    href: 'https://othello.zkg.io',
+  },
+  {
+    emoji: '💉',
+    title: 'Sliding Scale',
+    description:
+      'Blood glucose sliding scale calculator. Solved a specific clinical problem, shipped as a web tool.',
+    href: 'https://units.zkg.io',
+  },
+];
+---
+
+<Layout
+  title="Case Studies | Zachary Guerrero"
+  description="Case studies: features I owned from concept to production across B2B SaaS, local business sites, infrastructure, and side projects."
+  schema={[collectionSchema, breadcrumbSchema]}
+  active="/projects"
+>
+  <div class="container my-12 lg:my-16">
+    <FadeIn>
+      <section class="mb-16">
+        <h1 class="text-heading-2-bold md:text-heading-1-bold mb-4">Case Studies</h1>
+        <p class="text-body-2 text-gray-400 max-w-2xl">
+          Case studies across B2B SaaS, local business sites, enterprise UX, infrastructure, and
+          side projects. Each one is the problem, what I built, and what happened. Want to know how
+          I work? My
+          <a href="/process" class="text-zg-teal hover:text-zg-coral transition-colors"
+            >process</a
+          >
+          is here.
+        </p>
+      </section>
+    </FadeIn>
+
+    {
+      featured.length > 0 && (
+        <section class="mb-16">
+          <FadeIn>
+            <h2 class="text-heading-4-bold mb-6">Featured Case Studies</h2>
+          </FadeIn>
+          <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={100}>
+            {featured.map((project) => (
+              <div data-fade-item>
+                <ProjectCard project={project} />
+              </div>
+            ))}
+          </FadeInStagger>
+        </section>
+      )
+    }
+
+    {
+      supportingWork.length > 0 && (
+        <section class="mb-16">
+          <FadeIn>
+            <h2 class="text-heading-4-bold mb-6">Supporting Work</h2>
+          </FadeIn>
+          <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={100}>
+            {supportingWork.map((project) => (
+              <div data-fade-item>
+                <ProjectCard project={project} />
+              </div>
+            ))}
+          </FadeInStagger>
+        </section>
+      )
+    }
+
+    {
+      clientProjects.length > 0 && (
+        <section class="mb-16">
+          <FadeIn>
+            <h2 class="text-heading-4-bold mb-6">Client Projects</h2>
+          </FadeIn>
+          <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={100}>
+            {clientProjects.map((project) => (
+              <div data-fade-item>
+                <ProjectCard project={project} />
+              </div>
+            ))}
+          </FadeInStagger>
+          <FadeIn delay={200}>
+            <p class="text-body-1 text-gray-400 mt-6">
+              I also build websites and search presence for local service businesses. Most of that
+              work goes through
+              <a
+                href="https://beetleandfrog.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-zg-teal hover:text-zg-coral transition-colors"
+                data-track-event="external_link_click"
+                data-track-props='{"destination":"beetle-and-frog","location":"projects_page"}'
+              >
+                Beetle &amp; Frog Design
+              </a>. If your site is not pulling its weight,
+              <a href="/lets-talk" class="text-zg-teal hover:text-zg-coral transition-colors"
+                >tell me about it</a
+              >.
+            </p>
+          </FadeIn>
+        </section>
+      )
+    }
+
+    <section class="mb-16">
+      <FadeIn>
+        <h2 class="text-heading-4-bold mb-6">In Development and Explorations</h2>
+        <p class="text-body-1 text-gray-400 mb-8 max-w-2xl">
+          Current projects and documented explorations. Each page says what it is, what I
+          decided, and where it stands.
+        </p>
+      </FadeIn>
+      <FadeInStagger class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" stagger={100}>
+        {
+          inProgress.map((project) => (
+            <div data-fade-item>
+              <a
+                href={`/projects/${project.slug}`}
+                class="group block bg-zg-dark-0 rounded-lg overflow-hidden border border-gray-800 hover:border-zg-teal/50 transition-colors"
+                data-track-event="project_card_click"
+                data-track-props={JSON.stringify({ project_slug: project.slug, location: 'projects_page' })}
+              >
+                <div class="relative aspect-video overflow-hidden">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                      class="absolute inset-0 h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div class="w-full h-full bg-zg-dark-1 flex items-center justify-center">
+                      <div class="text-center p-8">
+                        <div class="w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                          <svg class="w-6 h-6 text-zg-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                          </svg>
+                        </div>
+                        <span class="text-microcopy-2 text-zg-teal">Project overview</span>
+                      </div>
+                    </div>
+                  )}
+                  <div class="absolute inset-0 hidden group-hover:flex flex items-end justify-center pb-6">
+                    <span class="flex items-center gap-2 text-white text-body-1-semibold translate-y-4 group-hover:translate-y-0">
+                      View Details
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="text-microcopy-2 text-gray-400">{project.status ?? 'In Development'}</span>
+                    <span class="text-gray-600">&bull;</span>
+                    <span class="text-microcopy-2 text-gray-400">2026</span>
+                  </div>
+                  <h3 class="text-heading-5-semibold text-white mb-3 group-hover:text-zg-teal transition-colors duration-300">
+                    {project.title}
+                  </h3>
+                  <p class="text-body-1 text-gray-400 line-clamp-2">{project.excerpt}</p>
+                  <div class="flex flex-wrap gap-x-2 gap-y-3 mt-4">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span class="text-microcopy-1 bg-zg-dark-1 text-gray-300 px-2 py-1 rounded">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            </div>
+          ))
+        }
+      </FadeInStagger>
+    </section>
+
+    {
+      archived.length > 0 && (
+        <FadeIn delay={300}>
+          <div class="flex justify-center mb-16">
+            <a
+              href="/projects/archive"
+              class="group text-body-1-semibold text-gray-400 hover:text-gray-300 transition-colors duration-300 inline-flex items-center gap-2"
+            >
+              View Archived Projects
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </FadeIn>
+      )
+    }
+
+    <FadeIn delay={400}>
+      <section class="p-6 md:p-8 lg:p-12 bg-zg-dark-0 rounded-lg text-center mb-16">
+        <h2 class="text-heading-5-semibold mb-4">Interested in working together?</h2>
+        <p class="text-body-1 text-gray-400 mb-6 max-w-xl mx-auto">
+          I'm looking for Design Engineer and UX Engineer roles where product design and
+          implementation work closely together. Also open to consulting engagements.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a
+            href="/lets-talk"
+            class="rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-5 py-3 text-body-1-bold"
+          >
+            Get in Touch
+          </a>
+          <a
+            href="/about"
+            class="rounded-md text-white ring-2 ring-zg-teal hover:bg-zg-teal active:scale-95 transition-all duration-300 px-5 py-3 text-body-1-bold"
+          >
+            About Me
+          </a>
+        </div>
+      </section>
+    </FadeIn>
+
+    <FadeIn delay={450}>
+      <section>
+        <div class="mb-8">
+          <h2 class="text-heading-4-bold mb-2">Side Projects</h2>
+          <p class="text-body-1 text-gray-400">
+            Quick builds, weekend experiments, tools I needed that didn't exist. More on the
+            <a href="/blog" class="text-zg-teal hover:text-zg-coral transition-colors">blog</a>.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {
+            sideProjects.map((project) => (
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-start gap-4 p-5 bg-zg-dark-0 rounded-lg border border-gray-800 hover:border-zg-teal/50 transition-colors duration-300"
+                data-track-event="external_link_click"
+                data-track-props={JSON.stringify({ destination: project.title, location: 'projects_page' })}
+              >
+                <span class="text-2xl flex-shrink-0 mt-0.5">{project.emoji}</span>
+                <div>
+                  <h3 class="text-body-1-semibold text-white mb-1 group-hover:text-zg-teal transition-colors">
+                    {project.title}
+                  </h3>
+                  <p class="text-body-1 text-gray-400">{project.description}</p>
+                </div>
+                <svg class="w-4 h-4 text-gray-500 flex-shrink-0 mt-1.5 group-hover:text-zg-teal transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </FadeIn>
+  </div>
+</Layout>

@@ -1,35 +1,36 @@
-# MDX Content and Routing Plan
+# MDX Content and Routing
 
-Guidance for structuring MDX content for work (case studies) and blog (articles), plus how routing should resolve those files.
+Guidance for structuring MDX content for work (case studies) and blog (articles) in the Astro app, and how routes map those files.
 
 ## Content layout
-- `src/content/work/*.mdx` for case studies; one file per project with frontmatter (title, summary, date, tags, cover).
-- `src/content/blog/*.mdx` for articles; same frontmatter shape.
-- Optional shared snippets in `src/content/partials` (callouts, reusable MDX blocks).
+
+- `src/content/work/*.mdx` for case studies; one file per project with frontmatter (title, excerpt, category, tags, heroImage, status, order).
+- `src/content/blog/*.mdx` for articles; same frontmatter shape (title, slug, date, excerpt, heroImage, tags, readingTime).
 - Slugs use the filename without `.mdx`, lowercase-kebab (example: `redesign-metrics.mdx`).
+- Schemas are defined in `src/content.config.ts` (Astro content collections, `glob` loader + Zod schemas) with shared helpers in `src/content-schemas.ts`.
 
 ## MDX rendering setup
-- Add an MDX loader in `next.config.mjs` (e.g., `@next/mdx`) or use a content helper with `next-mdx-remote`; either way, keep MDX parsing centralized.
-- Provide an `MDXComponents` mapping in `src/components/MDXComponents.js` for links, images, code blocks, and callouts.
-- Keep shared styles in Tailwind or `globals.css`; avoid inline one-offs.
 
-## Routing (App Router)
-- `/work` → `src/app/work/page.js` lists all case studies by reading `src/content/work`.
-- `/work/[slug]` → `src/app/work/[slug]/page.js` loads the matching MDX file and renders it with `useMDXComponent` (or equivalent) and `MDXComponents`.
-- `/blog` → `src/app/blog/page.js` lists all articles from `src/content/blog`.
-- `/blog/[slug]` → `src/app/blog/[slug]/page.js` renders a single article.
-- Use `generateStaticParams` in each `[slug]/page.js` to prebuild all MDX entries for static output.
+- MDX is handled by `@astrojs/mdx` (configured in `astro.config.ts`); collections are declared in `src/content.config.ts` and rendered via `entry.render()` in `[slug].astro` pages.
+- Markdown/MDX styling comes from `@tailwindcss/typography` (`prose`) plus project overrides in `src/styles/global.css`.
+- Content helpers live in `src/lib/content-astro.ts` (loaders) and `src/lib/content.js` (frontmatter helpers for cards/filters).
 
-## Data helpers
-- `src/lib/content.js` should expose `getWorkSlugs()`, `getWorkBySlug(slug)`, `getAllWork()`, `getBlogSlugs()`, `getBlogBySlug(slug)`, and `getAllPosts()`.
-- Helpers parse frontmatter (e.g., `gray-matter`) and return `{ slug, meta, content }`; index helpers sort by date for listing pages.
+## Routing (Astro file-based)
+
+- `/projects` → `src/pages/projects/index.astro` lists case studies from `src/content/work` via `getProjectsPageProjects()` / `getArchivedProjects()`.
+- `/projects/[slug]` → `src/pages/projects/[slug].astro` renders a case study with `getStaticPaths()` over the work collection.
+- `/blog` → `src/pages/blog/index.astro` lists articles from `src/content/blog`.
+- `/blog/[slug]` → `src/pages/blog/[slug].astro` renders a single article, with `getStaticPaths()` over the blog collection.
+- Static output is prerendered at build time (`build.format: 'directory'`, `trailingSlash: 'never'`).
 
 ## Routing flow
-- A request to `/work/example-case` calls `getWorkBySlug("example-case")`, returns MDX source plus metadata, and renders through the work `[slug]` page.
-- A request to `/blog/example-article` follows the same pattern using the blog helpers.
-- Index pages map over `getAllWork()` or `getAllPosts()` to render cards that link to their respective `[slug]` routes.
 
-## Next steps
-1) Scaffold the `src/content/work` and `src/content/blog` folders with sample `.mdx` files.
-2) Wire MDX support in `next.config.mjs` and add `src/components/MDXComponents.js`.
-3) Implement the content helpers in `src/lib/content.js` and the index/detail pages under `src/app/work` and `src/app/blog`.
+- `/projects/hemet-towing` → `getStaticPaths()` resolves the slug from the work collection → page renders the entry's MDX body and metadata.
+- `/blog/ship-in-code` → same pattern with the blog collection.
+- Index pages map over the collection helpers to render cards that link to their `[slug]` routes.
+
+## Adding content
+
+1. Add a new `.mdx` file under `src/content/blog/` or `src/content/work/` with valid frontmatter matching `src/content.config.ts`.
+2. Put the cover at `public/images/blog/<slug>.webp` (1080×675) or `public/images/projects/...` and reference it in `heroImage`.
+3. Run `npm run check` and `npm run build`.

@@ -1,0 +1,117 @@
+---
+/**
+ * Home-page field notes section. Ported from the old Next
+ * `src/components/FieldNotesSection.js`: one pinned/featured note plus three
+ * recent notes, driven by `selectHomepagePosts`.
+ */
+import { formatBlogDate } from '../../lib/blog-date.js';
+import type { BlogMeta } from '../../lib/content-astro';
+
+interface Props {
+  featured: { slug: string; meta: BlogMeta } | null;
+  recent: { slug: string; meta: BlogMeta }[];
+}
+
+const { featured, recent } = Astro.props;
+---
+
+<section class="order-4 mt-24 lg:mt-32" aria-labelledby="field-notes-heading">
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-microcopy-1-semibold text-zg-teal">FIELD NOTES</p>
+      <h2 id="field-notes-heading" class="mt-2 text-heading-3-bold">Field Notes</h2>
+    </div>
+    <a href="/blog" class="text-body-1-semibold text-gray-400 transition-colors hover:text-zg-teal">
+      Read all notes <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  {
+    featured && (
+      <article class="group overflow-hidden rounded-lg border border-gray-800 bg-zg-dark-0 lg:grid lg:grid-cols-2">
+        <a
+          href={`/blog/${featured.slug}`}
+          class="relative block aspect-[16/10] overflow-hidden bg-zg-dark-1 lg:aspect-auto lg:min-h-full"
+          aria-label={`Read ${featured.meta.title}`}
+        >
+          {featured.meta.heroImage && (
+            <img
+              src={featured.meta.heroImage}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+        </a>
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-microcopy-2-semibold text-zg-teal">Featured note</span>
+            <span aria-hidden="true" class="text-gray-600">·</span>
+            <time datetime={featured.meta.date} class="text-microcopy-2 text-gray-400">
+              {formatBlogDate(featured.meta.date)}
+            </time>
+          </div>
+          <h3 class="mt-3 max-w-3xl text-heading-4-semibold text-white">
+            <a href={`/blog/${featured.slug}`} class="transition-colors hover:text-zg-teal">
+              {featured.meta.title}
+            </a>
+          </h3>
+          <p class="mt-3 max-w-3xl text-body-1 text-gray-400">{featured.meta.excerpt}</p>
+          <div class="mt-5">
+            <a
+              href={`/blog/${featured.slug}`}
+              class="inline-flex items-center gap-2 text-body-1-semibold text-zg-teal transition-colors hover:text-zg-teal-light"
+            >
+              Read the note <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    )
+  }
+
+  {
+    recent.length > 0 && (
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {recent.map((post) => (
+          <article class="group overflow-hidden rounded-lg border border-gray-800 bg-zg-dark-0">
+            <a
+              href={`/blog/${post.slug}`}
+              class="relative block aspect-[16/10] overflow-hidden bg-zg-dark-1"
+              aria-label={`Read ${post.meta.title}`}
+            >
+              {post.meta.heroImage && (
+                <img
+                  src={post.meta.heroImage}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+            </a>
+            <div class="border-t border-gray-700 p-5">
+              <time datetime={post.meta.date} class="text-microcopy-2 text-gray-400">
+                {formatBlogDate(post.meta.date)}
+              </time>
+              <h3 class="mt-2 text-heading-6-semibold text-white">
+                <a href={`/blog/${post.slug}`} class="transition-colors hover:text-zg-teal">
+                  {post.meta.title}
+                </a>
+              </h3>
+              <div class="mt-3">
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="inline-flex items-center gap-2 text-body-1-semibold text-zg-teal transition-colors hover:text-zg-teal-light"
+                >
+                  Read <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    )
+  }
+</section>

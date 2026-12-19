@@ -7,8 +7,8 @@ Blog and case-study audio are pre-generated static content. The public site neve
 When editing one blog post:
 
 ```bash
-yarn audio:generate <post-slug>
-yarn build
+npm run audio:generate <post-slug>
+npm run build
 ```
 
 The generator contacts Kokoro from a machine with Tailscale access, then writes the resulting MP3 chunks and manifest to `public/audio/blog/<post-slug>/`. Commit those generated files so Vercel receives them.
@@ -16,18 +16,18 @@ The generator contacts Kokoro from a machine with Tailscale access, then writes 
 For case studies, generate all public work content or one case study:
 
 ```bash
-yarn audio:generate work
-yarn audio:generate work <case-study-slug>
+npm run audio:generate:work
+npm run audio:generate:work <case-study-slug>
 ```
 
 Case-study output is written to `public/audio/work/<case-study-slug>/`.
 
-Do not add audio generation to `yarn build`. Vercel only builds the Next.js site and serves the already-generated static files.
+Do not add audio generation to `npm run build`. Vercel only builds the Astro site and serves the already-generated static files.
 
 Run the generator without a slug only when intentionally regenerating every published blog post:
 
 ```bash
-yarn audio:generate
+npm run audio:generate
 ```
 
 ## Generation behavior
@@ -48,8 +48,8 @@ Rybbit records `audio_started`, `audio_completed`, and `audio_speed_changed` wit
 
 - [`scripts/generate-blog-audio.mjs`](../scripts/generate-blog-audio.mjs): Kokoro requests, MP3 conversion, manifest writing, and hash-based regeneration.
 - [`scripts/blog-audio.js`](../scripts/blog-audio.js): MDX prose extraction and paragraph/sentence chunking.
-- [`src/components/BlogAudioPlayer.js`](../src/components/BlogAudioPlayer.js): client-side playback queue.
-- [`src/lib/blog-audio.js`](../src/lib/blog-audio.js): shared server-side manifest lookup.
-- [`src/app/blog/[slug]/page.js`](../src/app/blog/%5Bslug%5D/page.js): page integration.
-- [`src/app/projects/[slug]/page.js`](../src/app/projects/%5Bslug%5D/page.js): case-study integration.
-- [`src/lib/rybbit.js`](../src/lib/rybbit.js): Rybbit-only analytics helpers.
+- [`src/components/islands/BlogAudioPlayer.tsx`](../src/components/islands/BlogAudioPlayer.tsx): client-side playback queue (Astro island).
+- [`src/lib/blog-audio.js`](../src/lib/blog-audio.js): shared manifest lookup (used at build time in Astro pages).
+- [`src/pages/blog/[slug].astro`](../src/pages/blog/%5Bslug%5D.astro): page integration.
+- [`src/pages/projects/[slug].astro`](../src/pages/projects/%5Bslug%5D.astro): case-study integration.
+- [`src/lib/rybbit.ts`](../src/lib/rybbit.ts): Rybbit-only analytics helpers.

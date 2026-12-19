@@ -1,0 +1,63 @@
+---
+/**
+ * Tag chips for the blog index and tag-filter pages. Ports the old Next topic
+ * filter row from `src/components/BlogIndex.js` as static links: each chip
+ * routes to its `/blog/tag/<tag>` page (an "All articles" chip routes back to
+ * `/blog`). On a tag page the active chip is highlighted.
+ *
+ * Click tracking uses `data-track-event="blog_tag_click"` with the tag as
+ * prop, bound globally by `Layout.astro`.
+ */
+interface Props {
+  tags: string[];
+  /** Tag slug of the currently active filter, if any. */
+  activeTag?: string;
+  /** Prepend an "All articles" chip linking back to /blog. */
+  includeAll?: boolean;
+}
+
+const { tags, activeTag, includeAll = false } = Astro.props;
+---
+
+<fieldset class="relative mb-9 flex w-full min-w-0 max-w-full basis-0 flex-1 gap-2 overflow-x-auto border-y border-gray-800 py-3 pr-8">
+  <legend class="sr-only">Filter articles by topic</legend>
+  {
+    includeAll && (
+      <a
+        href="/blog"
+        aria-pressed={!activeTag}
+        class:list={[
+          'whitespace-nowrap rounded-full border px-4 py-1.5 text-microcopy-2 transition-colors',
+          !activeTag
+            ? 'border-zg-teal bg-zg-teal text-zg-dark-1'
+            : 'border-gray-700 text-gray-400 hover:border-zg-teal/50 hover:text-white',
+        ]}
+        data-track-event="blog_tag_click"
+        data-track-props={JSON.stringify({ tag: 'all' })}
+      >
+        All articles
+      </a>
+    )
+  }
+  {
+    tags.map((tag) => {
+      const isActive = activeTag === tag.toLowerCase();
+      return (
+        <a
+          href={`/blog/tag/${tag.toLowerCase()}`}
+          aria-pressed={isActive}
+          class:list={[
+            'whitespace-nowrap rounded-full border px-4 py-1.5 text-microcopy-2 transition-colors',
+            isActive
+              ? 'border-zg-teal bg-zg-teal text-zg-dark-1'
+              : 'border-gray-700 text-gray-400 hover:border-zg-teal/50 hover:text-white',
+          ]}
+          data-track-event="blog_tag_click"
+          data-track-props={JSON.stringify({ tag })}
+        >
+          {tag}
+        </a>
+      );
+    })
+  }
+</fieldset>

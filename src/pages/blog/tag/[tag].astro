@@ -1,0 +1,73 @@
+---
+/**
+ * Blog tag filter page. Ports the tag-filter slice of the old Next
+ * `BlogIndex.js` to a static route: `/blog/tag/<tag>` for every distinct tag,
+ * listing the posts that carry it. Tag slugs are lowercased; chip rows let
+ * readers hop between filters or back to `/blog`.
+ */
+import Layout from '../../../layouts/Layout.astro';
+import BlogCard from '../../../components/blog/BlogCard.astro';
+import TagChips from '../../../components/blog/TagChips.astro';
+import { getAllPosts } from '../../../lib/content-astro';
+import { filterPosts } from '../../../lib/blog-filters';
+import { createBreadcrumbSchema } from '../../../lib/schema';
+import { SITE_NAME, absoluteUrl } from '../../../config';
+import type { BlogMeta } from '../../../content-schemas';
+
+type Props = {
+  tag: string;
+  posts: { slug: string; meta: BlogMeta }[];
+  allTags: string[];
+};
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const allTags = [...new Set(posts.flatMap((post) => post.meta.tags ?? []))];
+
+  return allTags.map((tag) => ({
+    params: { tag: tag.toLowerCase() },
+    props: { tag, posts: filterPosts(posts, '', tag), allTags },
+  }));
+}
+
+const { tag, posts, allTags } = Astro.props;
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: absoluteUrl('/') },
+  { name: 'Blog', url: absoluteUrl('/blog') },
+  { name: tag, url: absoluteUrl(`/blog/tag/${tag.toLowerCase()}`) },
+]);
+---
+
+<Layout
+  title={`${tag} articles | Blog | ${SITE_NAME}`}
+  description={`Blog posts tagged "${tag}" by ${SITE_NAME}.`}
+  active="/blog"
+  schema={breadcrumbSchema}
+>
+  <section class="border-b border-gray-800 bg-zg-dark-0/40">
+    <div class="mx-auto w-full max-w-3xl px-5 py-14 text-center sm:px-8 sm:py-16 lg:py-20">
+      <p class="text-microcopy-1 text-zg-teal">BLOG</p>
+      <h1 class="mx-auto mt-2 max-w-2xl text-heading-2-bold text-white">Articles tagged “{tag}”.</h1>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-6xl overflow-x-hidden px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+    <TagChips tags={allTags} activeTag={tag.toLowerCase()} includeAll />
+
+    {
+      posts.length ? (
+        <div class="grid gap-x-10 gap-y-7 md:grid-cols-2">
+          {posts.map((post) => (
+            <BlogCard post={post} location={`blog_tag_${tag}`} />
+          ))}
+        </div>
+      ) : (
+        <div class="border-y border-gray-800 py-14 text-center">
+          <h2 class="text-heading-5-semibold text-white">No articles found</h2>
+          <p class="mt-2 text-body-2 text-gray-400">Try a different topic.</p>
+        </div>
+      )
+    }
+  </section>
+</Layout>

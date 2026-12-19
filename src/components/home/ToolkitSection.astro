@@ -1,0 +1,161 @@
+---
+/**
+ * Home-page toolkit section. Ported from the old Next
+ * `src/components/ToolkitSection.js` bento grid (header + research card,
+ * tall design card with tool lists, tool icon badges, development card).
+ * The GitHub link keeps its old Rybbit event via data-track attributes.
+ */
+import { MagnifyingGlassIcon, SwatchIcon } from '@heroicons/react/24/outline';
+import FadeIn from '../ui/FadeIn.astro';
+
+const toolBadges = [
+  { name: 'Figma', src: '/images/icons/Figma Logo.png' },
+  { name: 'React', src: '/images/icons/react.png' },
+  { name: 'Next.js', src: '/images/icons/nextjs.svg' },
+  { name: 'Astro', src: '/images/icons/astro.svg' },
+  { name: 'Tailwind', src: '/images/icons/Tailwind CSS Logo.png' },
+  { name: 'Obsidian', src: '/images/icons/Obsidian_logo.svg.png' },
+];
+
+const designTools = [
+  'Figma (daily driver)',
+  'Pen & Paper (early ideation)',
+  'Whimsical (flows, maps)',
+  'FigJam (collaboration)',
+];
+
+const designWork = [
+  'Wireframing & prototyping',
+  'High-fidelity mockups',
+  'Design systems',
+  'Visual design & branding',
+];
+---
+
+<section class="mt-24 lg:mt-32">
+  <!-- Bento Grid Layout -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 auto-rows-auto">
+    <!-- Row 1: Header + Top cards -->
+    <!-- Left: Section Header with Tool Badges -->
+    <FadeIn class="md:col-span-4 md:row-span-1">
+      <div class="h-full flex flex-col justify-center">
+        <span
+          class="block text-microcopy-2-semibold text-zg-teal  mb-4 w-fit"
+        >
+          My Capabilities
+        </span>
+        <h2 class="text-heading-3-bold md:text-heading-2-bold mb-4">What's in My Toolkit</h2>
+      </div>
+    </FadeIn>
+
+    <!-- Middle-Top: Research Card -->
+    <FadeIn delay={100} class="md:col-span-4 md:row-span-1">
+      <div
+        class="h-full p-6 rounded-lg bg-zg-dark-0 border border-gray-800 hover:border-zg-teal/50 transition-colors duration-300"
+      >
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-full bg-zg-dark-1 border border-gray-700 flex items-center justify-center">
+            <MagnifyingGlassIcon className="w-4 h-4 text-white" />
+          </div>
+        </div>
+        <h3 class="text-heading-5-semibold text-white mb-3">Research & Testing</h3>
+        <p class="text-body-1 text-gray-400">
+          I use the evidence the work makes available: research sessions, operational feedback, prototypes, and
+          post-launch signals.
+        </p>
+      </div>
+    </FadeIn>
+
+    <!-- Right: Design Card (Large, tall) - moved from left -->
+    <FadeIn delay={150} class="md:col-span-4 md:row-span-2">
+      <div
+        class="h-full p-6 rounded-lg bg-zg-dark-0 border border-gray-800 hover:border-zg-teal/50 transition-colors duration-300 flex flex-col"
+      >
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg bg-zg-teal/10 flex items-center justify-center">
+            <SwatchIcon className="w-5 h-5 text-zg-teal" />
+          </div>
+          <h3 class="text-heading-5-semibold text-white">Design</h3>
+        </div>
+
+        <div class="mb-5">
+          <h4 class="text-utility-micro-2-semibold text-gray-400  mb-2">Tools I Use</h4>
+          <ul class="space-y-2.5">
+            {designTools.map((item) => (
+              <li class="text-body-1 text-gray-400 flex items-start gap-2">
+                <span class="text-zg-teal mt-1.5 text-xs">•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mb-5">
+          <h4 class="text-utility-micro-2-semibold text-gray-400  mb-2">What I Do</h4>
+          <ul class="space-y-2.5">
+            {designWork.map((item) => (
+              <li class="text-body-1 text-gray-400 flex items-start gap-2">
+                <span class="text-zg-teal mt-1.5 text-xs">•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="text-body-1 text-gray-400 mt-auto">
+          <span class="text-white font-medium">My Approach:</span> Sketch first, prototype to validate, then build
+          systems that scale.
+        </p>
+      </div>
+    </FadeIn>
+
+    <!-- Row 2: CTA Card + Development Card -->
+    <!-- Left: Tool Icons Card -->
+    <FadeIn delay={200} class="md:col-span-4 md:row-span-1">
+      <div
+        class="h-full p-6 rounded-lg bg-zg-dark-0 border border-gray-800 hover:border-gray-700 transition-colors duration-300 flex items-center justify-center"
+      >
+        <div class="flex flex-wrap justify-center gap-6">
+          {
+            toolBadges.map(({ name, src }) => (
+              <div class="relative w-14 h-14" title={name}>
+                <img src={src} alt={name} loading="lazy" decoding="async" class="object-contain w-full h-full" />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </FadeIn>
+
+    <!-- Middle: Development Card -->
+    <FadeIn delay={250} class="md:col-span-4 md:row-span-1">
+      <div
+        class="h-full p-6 rounded-lg bg-zg-dark-0 border border-gray-800 hover:border-blue-500/50 transition-colors duration-300"
+      >
+        <span
+          class="inline-block text-microcopy-2-semibold text-gray-400 border border-gray-700 rounded-full px-3 py-1 mb-4"
+        >
+          Development
+        </span>
+        <h3 class="text-heading-4-bold text-white mb-3">10+ Years Building for the Web</h3>
+        <p class="text-body-1 text-gray-400 mb-4">
+          React, Next.js, TypeScript, and Tailwind CSS. I design with implementation constraints in view and contribute
+          directly in code.
+        </p>
+        <a
+          href="https://github.com/as3k"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-body-1-semibold text-zg-teal hover:text-zg-coral transition-colors"
+          data-track-event="external_link_click"
+          data-track-props='{"destination":"github","location":"toolkit_section"}'
+        >
+          View My Code
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    </FadeIn>
+  </div>
+</section>

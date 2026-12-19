@@ -1,0 +1,35 @@
+---
+interface Props {
+  href?: string;
+  label?: string;
+  event?: string;
+  eventProps?: Record<string, string>;
+}
+
+const {
+  href = '/projects',
+  label = 'Back to projects',
+  event,
+  eventProps,
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class="group inline-flex items-center gap-2 text-microcopy-2 text-gray-400 hover:text-zg-teal transition-colors"
+  data-track-event={event ?? 'navigation_back_to_projects'}
+  data-track-props={eventProps ? JSON.stringify(eventProps) : undefined}
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke-width="2"
+    stroke="currentColor"
+    aria-hidden="true"
+    class="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
+  >
+    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"></path>
+  </svg>
+  <span>{label}</span>
+</a>
