@@ -11,37 +11,37 @@ links:
     href: "https://github.com/as3k/model-router"
 ---
 
-This morning, a cron job that needed one small tool change took more than ten minutes to debug.
+This morning a cron job that needed one small tool change took more than ten minutes to debug.
 
 The code was not the hard part. My AI system was.
 
-For four days, my model router had been technically successful. It was selecting cheap models for ordinary work, local models for quick and private tasks, and frontier models for the work that earned them.
+For four days my model router had worked, technically. Cheap models for ordinary work, local models for quick and private tasks, frontier models for the work that earned them.
 
 Then I checked the logs from that cron fix.
 
-Every turn was going back through the routing gate. Every turn could be assigned to a different model. The router was making sensible decisions one request at a time while making the task worse as a whole.
+Every turn went back through the routing gate. Every turn could get a different model. The router made sensible decisions one request at a time and made the whole task worse.
 
-That is when I realized model routing is not just a cost-optimization problem. It is a workflow and UX problem. An agent doing real work needs continuity, not a new brain every time it speaks.
+That is when I stopped seeing model routing as cost optimization. It is a workflow problem, a UX problem. An agent doing real work needs continuity, not a new brain every time it speaks.
 
-This is how I changed the system from routing individual requests to designing for the task.
+This is how I went from routing requests to designing for the task.
 
 ## The System Was Working. The Experience Wasn't.
 
-The cron needed tools added so it could make a call. It was not an especially hard problem. But the task kept dragging, and I could feel the system getting in its own way.
+The cron needed a tool added so it could make a call. Simple enough. But the task kept dragging and the system kept getting in its own way.
 
 I checked the logs.
 
-Every turn was going back through the routing gate. Every turn could be assigned to a different model. One model would start the task, another would pick it up, and a third might finish it. Technically, each routing decision was defensible. As a working session, it was a mess.
+Every turn went back through the routing gate. Every turn found a new model. One started the task, another picked it up, a third finished it. Each decision made sense on its own. As a working session it was a mess.
 
 No model had enough continuity to own the problem.
 
-The logs told the story in miniature. In one hour, a single session re-rolled the dice 25 times across three tiers: 20 turns on the cheap cloud model, 2 on the local one, 3 on the frontier model. The same tool output, classified 30 seconds apart, took two different paths through the classifier. Three consecutive frontier-model calls ran on input the complexity scores called borderline. Every turn was a new decision, and no model kept the thread.
+The logs showed it in miniature. In one hour, one session re-rolled the dice 25 times across three tiers: 20 turns on the cheap cloud model, 2 local, 3 frontier. The same tool output, classified 30 seconds apart, took two different paths. Three frontier calls in a row ran on input the complexity scores called borderline. Every turn a new decision, no model holding the thread.
 
-That is the pre-pinning failure mode. Under the new rules, that hour collapses to one classification and 25 pinned turns: one brain, no judge tax, and a consistent model for the whole session.
+That is the pre-pinning failure mode. Under the new rules, that hour collapses to one classification and 25 pinned turns: one brain, no judge tax, one model for the whole session.
 
-That is the part people miss when they talk about model routing. A long-running agent task is not a pile of isolated prompts. It has context. It has decisions already made. It has a working memory.
+That is the part people miss when they talk about model routing. A long-running agent task is not a pile of isolated prompts. It has context. It has decisions already made. It has working memory.
 
-Changing the model mid-task is a little like switching designers halfway through a flow without showing the next person the research, the constraints, or the Figma file. They might still do good work. But they are spending time reconstructing the problem instead of moving it forward.
+Switching models mid-task is like swapping designers halfway through a flow without the research, the constraints, or the Figma file. The next person might do good work. But they spend their time rebuilding the problem instead of moving it.
 
 The router was making locally sensible decisions while creating a globally worse experience.
 
@@ -97,17 +97,17 @@ They may look equally small, but one requires the accumulated context of the ses
 
 ## This Is the Same Process I Use in Product Design
 
-I did not start with a perfect architecture. I started with a problem I could observe.
+I did not start with a perfect architecture. I started with something I could see.
 
-**Understand & Research.** I ran the router across my fleet for four days, then inspected real decisions, latency, failures, and the work that actually reached each model. The cron fix made the continuity problem visible.
+**Understand and research.** I ran the router across my fleet for four days, then read real decisions, latency, failures, and what actually reached each model. The cron fix made the continuity problem visible.
 
-**Define & Strategize.** I had models with different costs, speed, privacy characteristics, and reasoning ability. I needed a system that could balance those constraints without forcing me to select a model for every request.
+**Define and strategize.** The models differed on cost, speed, privacy, and reasoning. I needed a system that balanced those without making me pick a model for every request.
 
-**Ideate & Prototype.** What should routing mean? Which models belong in which role? What should happen when a model is unsure? The first answer was request-level routing. The next answer was session pinning. The edge case created micro-delegation.
+**Ideate and prototype.** What should routing mean? Which model belongs in which role? What happens when a model is unsure? First answer: request-level routing. Next: session pinning. The edge case gave us micro-delegation.
 
-**Test & Iterate.** The ten-minute cron fix exposed the biggest flaw in the first design. Session pinning is the response. The router made 1,606 routing decisions across my fleet in its first four days for $2.25 in inference spend. Session pinning is too new for numbers that clean, but the sessions that stay pinned are already holding a single thread instead of restarting one.
+**Test and iterate.** The ten-minute cron fix exposed the biggest flaw in the first design. Session pinning is the response. The router made 1,606 routing decisions across my fleet in its first four days for $2.25 in inference spend. Pinning is too new for numbers that clean, but pinned sessions already hold one thread instead of restarting it.
 
-**Build, Deploy & Measure.** The router is running across the fleet, with decisions, latency, failures, and routing outcomes recorded for review. Each policy exists because of a behavior the system needs to support. The router is public at https://github.com/as3k/model-router.
+**Build, deploy, measure.** The router runs across the fleet, recording decisions, latency, failures, and outcomes. Each policy exists because of a behavior the system has to support. The router is public at https://github.com/as3k/model-router.
 
 This is what I mean when I say design process translates to agentic systems. The interface is not a dashboard or a button. It is the policy that decides what happens next.
 
@@ -121,11 +121,11 @@ The interesting parts of the router are not the model names. They are the rules 
 - An alert gate fails open. If the router cannot decide whether an outage matters, the human still gets the alert.
 - Requests that overflow a local context window move to a model that can fit them instead of failing.
 
-None of those rules came from a slide deck. They came from watching a real system behave badly enough to be worth fixing.
+None of those rules came from a slide deck. They came from watching a real system behave badly enough to fix.
 
 ## What I Am Learning
 
-The best AI system is not the one that uses the smartest model most often. It is the one that makes the right tradeoff without breaking the flow of the work.
+The best AI system is not the one that uses the smartest model most often. It is the one that makes the right tradeoff without breaking the flow.
 
 That is a systems problem. It is also a UX problem.
 
