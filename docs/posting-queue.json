@@ -1,0 +1,20 @@
+{
+  "cadence": { "long": "1st", "short": "15th", "time": "09:00", "tz": "America/Los_Angeles" },
+  "queue": [
+    { "slot": 1, "date": "2027-01-01", "format": "long", "tag": "design-engineering", "slug": "what-a-design-engineer-owns", "title": "What a design engineer actually owns", "status": "planned" },
+    { "slot": 2, "date": "2027-01-15", "format": "short", "tag": "ai-systems", "slug": "four-days-of-agent-logs", "title": "What four days of agent logs taught me about model routing", "status": "planned" },
+    { "slot": 3, "date": "2027-02-01", "format": "long", "tag": "ai-systems", "slug": "the-agent-that-asks-before-it-acts", "title": "The agent that asks before it acts", "status": "planned" },
+    { "slot": 4, "date": "2027-02-15", "format": "short", "tag": "design-engineering", "slug": "the-handoff-is-where-ideas-die", "title": "The handoff is where good ideas die", "status": "planned" },
+    { "slot": 5, "date": "2027-03-01", "format": "long", "tag": "performance", "slug": "measuring-the-0-6-second-bet", "title": "Measuring the 0.6 second bet", "status": "planned" },
+    { "slot": 6, "date": "2027-03-15", "format": "long", "tag": "case-study", "slug": "membersplash-the-features-that-sat-in-branches", "title": "MemberSplash: the features that sat in branches", "status": "planned" },
+    { "slot": 7, "date": "2027-04-01", "format": "short", "tag": "product-design", "slug": "scope-is-a-design-decision", "title": "Scope is a design decision", "status": "planned" },
+    { "slot": 8, "date": "2027-04-15", "format": "long", "tag": "design-engineering", "slug": "shipping-code-is-the-easy-part", "title": "Shipping code is the easy part", "status": "planned" }
+  ],
+  "clusters": {
+    "design-engineering": 5,
+    "ai-systems": 5,
+    "performance": 3,
+    "product-design": 4,
+    "case-study": 6
+  }
+}

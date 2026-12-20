@@ -72,6 +72,8 @@ export const blogSchema = z.object({
   links: z
     .array(z.object({ label: z.string(), href: z.string() }))
     .optional(),
+  /** Posting-autopilot draft stub — invisible until flipped off. */
+  draft: z.boolean().optional(),
 });
 
 export type WorkMeta = z.infer<typeof workSchema>;
