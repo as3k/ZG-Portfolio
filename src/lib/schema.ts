@@ -1,5 +1,7 @@
 import { absoluteUrl, SITE_NAME, SITE_TITLE, SITE_URL } from '@/config';
 
+export { createBlogPostingSchema, type BlogPostingSchema } from './blog-schema';
+
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const PROFILE_ID = `${SITE_URL}/#professional-profile`;

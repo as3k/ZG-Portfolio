@@ -3,8 +3,9 @@
  * Blog post page. Ports the old Next `src/app/blog/[slug]/page.js`: hero
  * (back link, meta, title, excerpt, cover, tags/links), MDX article with
  * table of contents (mobile disclosure + sticky desktop aside), and
- * prev/next + "All Posts" footer. Article JSON-LD is defined locally —
- * `src/lib/schema.ts` has no blog-posting helper.
+ * prev/next + "All Posts" footer. Article JSON-LD comes from the shared
+ * `createBlogPostingSchema` helper (`src/lib/blog-schema.ts`), published as
+ * a BlogPosting authored by the site Person entity.
  */
 import Layout from '../../layouts/Layout.astro';
 import BlogHero from '../../components/blog/BlogHero.astro';
@@ -13,8 +14,9 @@ import BlogAudioPlayer from '../../components/islands/BlogAudioPlayer';
 import { getAllPosts } from '../../lib/content-astro';
 import { getBlogAudioManifest } from '../../lib/blog-audio.js';
 import { extractBlogHeadings } from '../../lib/blog-outline';
-import { createBreadcrumbSchema } from '../../lib/schema';
-import { SITE_NAME, absoluteUrl } from '../../config';
+import { createBreadcrumbSchema, personId } from '../../lib/schema';
+import { createBlogPostingSchema } from '../../lib/blog-schema';
+import { SITE_NAME, SITE_URL, absoluteUrl } from '../../config';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -43,23 +45,34 @@ const entry = (await getCollection('blog')).find(
 if (!entry) throw new Error(`Blog entry not found for slug: ${slug}`);
 const { Content } = await render(entry);
 
+// Rough word count for the BlogPosting schema: strip fenced code blocks and
+// markdown syntax, then count whitespace-separated tokens.
+const wordCount = content
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/`[^`]*`/g, ' ')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/[#*_>\-]+/g, ' ')
+  .split(/\s+/)
+  .filter(Boolean).length;
+
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'Home', url: absoluteUrl('/') },
   { name: 'Blog', url: absoluteUrl('/blog') },
   { name: meta.title, url: absoluteUrl(`/blog/${slug}`) },
 ]);
 
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  '@id': absoluteUrl(`/blog/${slug}`),
-  headline: meta.title,
-  description: meta.excerpt,
-  author: { '@type': 'Person', name: SITE_NAME },
-  datePublished: meta.date,
-  publisher: { '@type': 'Person', name: SITE_NAME },
-  image: meta.heroImage ? absoluteUrl(meta.heroImage) : undefined,
-};
+const articleSchema = createBlogPostingSchema(
+  {
+    slug,
+    title: meta.title,
+    excerpt: meta.excerpt,
+    date: meta.date,
+    heroImage: meta.heroImage,
+    tags: meta.tags,
+  },
+  { siteUrl: SITE_URL, personId, wordCount },
+);
 ---
 
 <Layout

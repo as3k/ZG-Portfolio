@@ -13,7 +13,7 @@ export const SITE_URL = 'https://www.zacharyguerrero.com';
 export const SITE_NAME = 'Zachary Guerrero';
 export const SITE_TITLE = 'Zachary Guerrero | Design Engineer';
 export const SITE_DESCRIPTION =
-  'Design Engineer and UX Engineer working across product design, frontend engineering, and systems thinking. I take complex product work from research and interaction design through implementation and iteration.';
+  'I design and build software for B2B SaaS teams: product design, frontend engineering, and systems work in one person who ships. Riverside, CA.';
 
 /** Build an absolute URL from a site-relative path (no trailing slash). */
 export function absoluteUrl(path = '/'): string {

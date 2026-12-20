@@ -17,6 +17,18 @@ const posts = await getAllPosts();
 // Distinct tags in first-seen order across the newest-first post list.
 const tags = [...new Set(posts.flatMap((post) => post.meta.tags ?? []))];
 
+// Hub tags are the topics this blog covers at depth (2+ posts). Only hub chips
+// show on the blog index; thin one-off tags remain reachable from tag pages.
+const HUB_TAGS = [
+  'design-engineering',
+  'ai-systems',
+  'product-design',
+  'case-study',
+  'ux',
+  'infrastructure',
+];
+const hubTags = tags.filter((t) => HUB_TAGS.includes(t.toLowerCase()));
+
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'Home', url: absoluteUrl('/') },
   { name: 'Blog', url: absoluteUrl('/blog') },
@@ -26,15 +38,25 @@ const blogPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   '@id': absoluteUrl('/blog'),
-  name: `Blog | ${SITE_NAME}`,
-  description: 'Thoughts on design, development, and building better products.',
+  name: `Design Engineering Blog | ${SITE_NAME}`,
+  description:
+    'Field notes on design engineering, shipping products, AI systems, and the work behind what actually ships.',
   url: absoluteUrl('/blog'),
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: absoluteUrl(`/blog/${post.slug}`),
+      name: post.meta.title,
+    })),
+  },
 };
 ---
 
 <Layout
-  title={`Blog | ${SITE_NAME}`}
-  description="Thoughts on design, development, and building better products."
+  title={`Design Engineering Blog | ${SITE_NAME}`}
+  description="Field notes on design engineering, shipping products, AI systems, and the work behind what actually ships."
   active="/blog"
   schema={[blogPageSchema, breadcrumbSchema]}
 >
@@ -61,7 +83,7 @@ const blogPageSchema = {
       </div>
     </div>
 
-    <TagChips tags={tags} />
+    <TagChips tags={hubTags} />
 
     <div class="grid gap-x-10 gap-y-7 md:grid-cols-2">
       {posts.map((post, index) => <BlogCard post={post} featured={index === 0} />)}

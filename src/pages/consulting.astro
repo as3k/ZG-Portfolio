@@ -3,8 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/ui/FadeIn.astro';
 import FadeInStagger from '../components/ui/FadeInStagger.astro';
 import FormPlaceholder from '../components/static/FormPlaceholder.astro';
-import { absoluteUrl } from '../config';
-import { createBreadcrumbSchema } from '../lib/schema';
+import { absoluteUrl, SITE_URL } from '../config';
+import { createBreadcrumbSchema, personId } from '../lib/schema';
+import { createConsultingServiceSchema } from '../lib/consulting-schema';
 
 const title = 'Consulting | Zachary Guerrero';
 const description =
@@ -31,6 +32,14 @@ type Offer = {
   guarantee: string | null;
   convertsTo: string | null;
   featured: boolean;
+  anchor: string;
+  caseStudy: string | null;
+  schemaPrice: {
+    price?: number;
+    minPrice?: number;
+    maxPrice?: number;
+    unitText?: string;
+  };
 };
 
 const offers: Offer[] = [
@@ -44,6 +53,9 @@ const offers: Offer[] = [
     guarantee: 'Specific, actionable plan you can act on immediately. Or your money back.',
     convertsTo: 'The Rewire',
     featured: false,
+    anchor: 'diagnosis',
+    caseStudy: null,
+    schemaPrice: { price: 2500 },
   },
   {
     label: 'The Rewire',
@@ -55,6 +67,9 @@ const offers: Offer[] = [
     guarantee: null,
     convertsTo: 'Embedded',
     featured: true,
+    anchor: 'rewire',
+    caseStudy: '/projects/member-splash',
+    schemaPrice: { minPrice: 9500, maxPrice: 14000 },
   },
   {
     label: 'Embedded Product Engineer',
@@ -66,8 +81,16 @@ const offers: Offer[] = [
     guarantee: null,
     convertsTo: null,
     featured: false,
+    anchor: 'embedded',
+    caseStudy: '/projects/member-splash',
+    schemaPrice: { price: 6500, unitText: 'MONTH' },
   },
 ];
+
+const serviceSchema = createConsultingServiceSchema(
+  offers.map(({ label, schemaPrice }) => ({ label, ...schemaPrice })),
+  { siteUrl: SITE_URL, personId },
+);
 
 const expectations = [
   'I ask hard questions upfront. I need to understand the problem before I design or build anything.',
@@ -82,7 +105,7 @@ const expectations = [
   description={description}
   ogType="website"
   active="/consulting"
-  schema={breadcrumbSchema}
+  schema={[serviceSchema, breadcrumbSchema]}
 >
   <div class="container mx-auto px-4 my-12 lg:my-16">
     <!-- Hero -->
@@ -100,6 +123,9 @@ const expectations = [
           both product and implementation attention. I dig into the problem,
           design the experience, and contribute to the production work.
         </p>
+        <h2 class="text-heading-4-bold text-white mb-6">
+          Product design and engineering consulting for B2B SaaS teams
+        </h2>
         <a
           href="#contact"
           class="inline-flex items-center gap-2 rounded-md text-white bg-zg-teal hover:bg-zg-coral active:scale-95 active:brightness-90 transition-all duration-300 px-5 py-3 text-body-1-bold"
@@ -140,6 +166,7 @@ const expectations = [
       <FadeInStagger class="grid grid-cols-1 lg:grid-cols-3 gap-6" stagger={100}>
         {offers.map((offer) => (
           <div
+            id={offer.anchor}
             data-fade-item
             class:list={[
               'h-full flex flex-col rounded-lg bg-zg-dark-0 border p-6',
@@ -167,6 +194,17 @@ const expectations = [
                 <p class="text-microcopy-2 text-gray-400 pt-1">
                   {'Leads to '}
                   <span class="text-zg-teal">{offer.convertsTo}</span>
+                </p>
+              )}
+              {offer.caseStudy && (
+                <p class="text-microcopy-2 pt-1">
+                  <a
+                    href={offer.caseStudy}
+                    class="text-zg-teal hover:text-zg-coral transition-colors"
+                  >
+                    {'Read the case study '}
+                  </a>
+                  <span class="text-zg-teal">&rarr;</span>
                 </p>
               )}
             </div>

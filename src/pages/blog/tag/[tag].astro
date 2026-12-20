@@ -32,6 +32,26 @@ export async function getStaticPaths() {
 
 const { tag, posts, allTags } = Astro.props;
 
+// Hub tags get a hand-written description; other tags fall back to the plain
+// template so every tag page has usable metadata.
+const TAG_DESCRIPTIONS: Record<string, string> = {
+  'design-engineering':
+    'What it takes to own design and code at the same time: interface craft, frontend engineering, and the calls in between.',
+  'ai-systems':
+    'Notes on building AI systems that ship: routing, agents, internal tools, and what actually survives production.',
+  'product-design':
+    'Case-driven product design: feature work, scoping, and interface decisions from real B2B SaaS product teams.',
+  'case-study':
+    'End-to-end case studies: features taken from concept through production in B2B SaaS, agencies, and side projects.',
+  ux: 'Practical UX writing: accessibility, constraints, workflow design, and fixes that show up in the interface.',
+  infrastructure:
+    'Infrastructure notes from the build: performance, CLI tooling, and the systems under shipped products.',
+};
+
+// Thin tag pages (a single post) are utility redirects, not search targets.
+// Keep hubs (2+ posts) indexable; noindex the rest so they stay out of Google.
+const noindex = posts.length < 2;
+
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'Home', url: absoluteUrl('/') },
   { name: 'Blog', url: absoluteUrl('/blog') },
@@ -41,9 +61,12 @@ const breadcrumbSchema = createBreadcrumbSchema([
 
 <Layout
   title={`${tag} articles | Blog | ${SITE_NAME}`}
-  description={`Blog posts tagged "${tag}" by ${SITE_NAME}.`}
+  description={
+    TAG_DESCRIPTIONS[tag.toLowerCase()] ?? `Blog posts tagged "${tag}" by ${SITE_NAME}.`
+  }
   active="/blog"
   schema={breadcrumbSchema}
+  noindex={noindex}
 >
   <section class="border-b border-gray-800 bg-zg-dark-0/40">
     <div class="mx-auto w-full max-w-3xl px-5 py-14 text-center sm:px-8 sm:py-16 lg:py-20">
