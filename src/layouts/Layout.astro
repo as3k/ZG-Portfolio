@@ -67,6 +67,7 @@ const schemas = [
     {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <meta name="author" content={SITE_NAME} />
     {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" type="application/rss+xml" title="Zachary Guerrero | Blog" href={absoluteUrl('/blog/rss.xml')} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
     <meta property="og:site_name" content={SITE_NAME} />
