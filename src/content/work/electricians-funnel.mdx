@@ -1,0 +1,131 @@
+---
+title: "The 30-Day Reconnect: A Paid-Ad Funnel for Electricians"
+slug: "electricians-funnel"
+client: "Beetle & Frog Design"
+year: 2026
+featured: true
+order: 2
+draft: true
+status: "in-progress"
+excerpt: "A paid-ad funnel for electricians, built and reviewed before any money went into ads: tracking that can see applications, a named offer, and a calculator that prices the work in the owner's own jobs."
+category: "Growth Engineering"
+tags: ["Growth Engineering", "Conversion", "Offer Design", "Meta Ads", "Local SEO"]
+heroImage: "/images/projects/electricians-funnel/electricians-funnel-featured.webp"
+metrics:
+  - label: "Funnel fixes identified before launch"
+    value: "11"
+    type: "number"
+  - label: "Core site live"
+    value: "30"
+    unit: " days"
+    type: "speed"
+  - label: "Full site live"
+    value: "60"
+    unit: " days"
+    type: "speed"
+  - label: "Ad spend so far"
+    value: "$0"
+    type: "qualitative"
+colors:
+  primary: "#071914"
+  accent: "#00CDDB"
+technologies: ["Next.js", "Vercel", "Meta Pixel", "Neon Postgres"]
+roles: ["Growth Engineer", "Offer Designer", "UX Engineer", "Copywriter"]
+location: "Riverside, California"
+sectionNav:
+  - id: "context"
+    label: "The context"
+  - id: "funnel"
+    label: "The funnel"
+  - id: "offer"
+    label: "The offer"
+  - id: "results"
+    label: "Results"
+seo:
+  metaTitle: "The 30-Day Reconnect - Paid-Ad Funnel Case Study | Zachary Guerrero"
+  metaDescription: "How I built a paid-ad funnel for electricians before spending on ads: Meta events that see applications, a named offer, qualification, and a job value calculator."
+  keywords: ["growth engineering", "paid ad funnel", "conversion tracking", "offer design", "electricians", "Meta pixel"]
+---
+
+{/* DRAFT NOTES FOR ZACHARY. Delete this block before publishing.
+  1. This is your own business, so no client OK is needed.
+  2. VERIFY which of the 11 fixes shipped on beetleandfrog.com/electricians (I only know they were identified on Nov 21).
+  3. VERIFY whether the Job Value Calculator is built or still a plan. If it's still a plan, keep the "Planned" wording below.
+  4. VERIFY whether you settled the /electricians vs /industries/electrical-web-design overlap (noindex the funnel, or merge).
+  5. Results stay honest: no ad spend yet. Update once the first campaign runs.
+*/}
+
+## Build the funnel before you buy the traffic
+
+I won't spend a dollar on ads until the funnel can tell me where every applicant came from. Paying for clicks you can't trace teaches you nothing.
+
+Most of my Beetle & Frog work comes from referrals, and referrals don't show up on a schedule. Electricians were the first trade I built a paid-ad funnel for, because the jobs they want most, like panel upgrades and EV chargers, are high-value and people think them over before they call.
+
+## My role
+
+I owned all of it: the positioning, the offer, the page, the video script, the qualification flow, the tracking, and the implementation on beetleandfrog.com.
+
+## The funnel
+
+The path is short on purpose:
+
+**Ad → trade landing page with video → application → qualify or exit → booked call**
+
+Each trade gets its own landing page with a swappable video opener, so an electrician hears about panel upgrades in the first 15 seconds, not about websites in general. The body of the page is shared across trades.
+
+The application asks for the trade, the jobs they want more of, the service area, the current website, and timing. Someone who is not a fit gets a polite exit instead of a sales call neither of us needs.
+
+## Reviewing it like a skeptic
+
+Before any money went in, I reviewed the page as a funnel and as an offer. That review found 11 fixes. The ones that mattered most:
+
+- **The pixel only fired PageView.** Meta could not optimize for applications it couldn't see. The fix is a Lead event on form submit and a Schedule event when a call is booked.
+- **The hero described a deliverable, not an outcome.** "A website built around the jobs you want" is a feature to someone scrolling. The page needed to name the electrician and the result.
+- **The price showed up before the value.** The number appeared in the hero, before the page had shown what it covers.
+- **The offer had no name and no risk reversal.** "The Full Build" said nothing, and the page said "no guarantee" twice while offering nothing back.
+- **Two pages competed for the same search.** The funnel and an existing electrical industry page targeted the same query, so one of them needed to step aside.
+
+{/* VERIFY: change "The fix is" wording to "I shipped" for each fix that is live. */}
+
+## The offer
+
+I renamed the build the **30-Day Reconnect**: the core site live within 30 days, then the full site within 60, with pages released in waves so each one has time to get indexed and start ranking.
+
+The name carries the promise and the timeline. The ads don't name a price. They sell the outcome, and the price comes after the value is clear.
+
+Behind it is the idea I use in all of my messaging, the **Local Lead Disconnect**: the gap between the work a business does and what customers can actually see of it online.
+
+## Pricing the work in the owner's own jobs
+
+{/* VERIFY: built or planned. */}
+
+The next piece is a self-qualifying calculator that replaces the old free site read. The owner pastes their URL, finds their Google profile, and answers eight questions about their own business while the site scan runs in the background.
+
+The key move is to show the price as a number of their own jobs. "A new site costs about 9 of your jobs" is true, easy to check, and already how an owner thinks.
+
+I held the math to a higher standard than the tool I modeled it on. That tool showed lifetime value as monthly revenue, quoted one rate and calculated with another, and left a usage fee off the headline price. Answers are saved without a name, email, or IP address. Once a trade and county has enough answers, owners see local averages, so they get something back for filling it in.
+
+## Results
+
+There are no campaign results yet, because there has been no ad spend yet. That was the point. What exists now:
+
+- A trade-specific funnel with qualification built in
+- Tracking designed to report applications and booked calls, not just page views
+- A named offer with a delivery timeline I control
+- A plan for a calculator that turns the sales conversation into the owner's own numbers
+
+I'll update this page with cost per application, cost per booked call, and close rate once the first campaign runs.
+
+## Principles
+
+### If the ad platform can't see the conversion, you're buying guesses
+
+Instrument the outcome before you pay for the traffic.
+
+### Name the offer after the result
+
+A name that carries the promise does work in every ad, every page, and every call.
+
+### Honest math sells better
+
+An owner who can check your numbers against their own trusts the rest of the page.
